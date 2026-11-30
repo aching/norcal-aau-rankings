@@ -17,8 +17,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_db
 from build_db import SCHEMA
 from db_update_report import (
-    make_report, reconcile_files, render_report, report_after_update,
-    summarize_backlog, summarize_database, write_report)
+    _normalized_game_date, make_report, reconcile_files, render_report,
+    report_after_update, summarize_backlog, summarize_database, write_report)
 
 
 NOW = datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc)
@@ -41,28 +41,34 @@ class DatabaseReportTests(unittest.TestCase):
         # EE: two files and two divisions but only one event with game rows.
         self.con.execute("INSERT INTO ee_divisions VALUES ('1',1,'14U')")
         self.con.execute("INSERT INTO ee_divisions VALUES ('1',2,'13U')")
-        self.con.execute("""INSERT INTO ee_games(tournament_id, game_id, status,
-                            home_team) VALUES ('1',100,'Final','EE Home')""")
-        self.con.execute("""INSERT INTO ee_games(tournament_id, game_id, status,
-                            home_team) VALUES ('1',101,NULL,'EE Home 2')""")
+        self.con.execute("""INSERT INTO ee_games(tournament_id, game_id, date, status,
+                            home_team) VALUES ('1',100,'9/7/2026','Final','EE Home')""")
+        self.con.execute("""INSERT INTO ee_games(tournament_id, game_id, date, status,
+                            home_team) VALUES ('1',101,'9/20/2026',NULL,'EE Home 2')""")
         # BT: one explicit result and one scheduled match.
         self.con.execute("INSERT INTO bt_divisions VALUES ('2',1,'14U')")
-        self.con.execute("""INSERT INTO bt_games(event_id, match_id, has_result,
-                            home_team) VALUES (2,200,1,'BT Home')""")
-        self.con.execute("""INSERT INTO bt_games(event_id, match_id, has_result,
-                            home_team) VALUES (2,201,0,'BT Home')""")
+        self.con.execute("""INSERT INTO bt_games(event_id, match_id, date, has_result,
+                            home_team) VALUES (2,200,'2026-11-20',1,'BT Home')""")
+        self.con.execute("""INSERT INTO bt_games(event_id, match_id, date, has_result,
+                            home_team) VALUES (2,201,'2026-12-05',0,'BT Home')""")
         # FB: explicit final and scheduled states.
         self.con.execute("INSERT INTO fb_divisions VALUES ('3',1,'14U',2,1)")
-        self.con.execute("""INSERT INTO fb_games(event_id, game_id, status,
-                            home_won, home_team) VALUES ('3',300,'FINAL',1,'FB Home')""")
-        self.con.execute("""INSERT INTO fb_games(event_id, game_id, status,
-                            home_team) VALUES ('3',301,'Scheduled','FB Home')""")
+        self.con.execute("""INSERT INTO fb_games(event_id, game_id, date, status,
+                            home_won, home_team) VALUES ('3',300,'Sep 20','FINAL',1,'FB Home')""")
+        self.con.execute("""INSERT INTO fb_games(event_id, game_id, date, status,
+                            home_team) VALUES ('3',301,'Nov 15','Scheduled','FB Home')""")
         self.con.execute("INSERT INTO teams(team_id) VALUES ('one')")
         self.con.execute("INSERT INTO team_names VALUES ('Raw','14U','one','manual')")
         self.con.execute("INSERT INTO team_name_parts(raw_name,division_hint) VALUES ('Raw','14U')")
         self.con.commit()
-        self.files = {"ee": [Path("1.json"), Path("99.json")],
-                      "bt": [Path("bt_2.json")], "fb": [Path("fb_3.json")]}
+        source_dir = Path(self.temp.name) / "source_json"
+        source_dir.mkdir()
+        self.files = {"ee": [source_dir / "1.json", source_dir / "99.json"],
+                      "bt": [source_dir / "bt_2.json"], "fb": [source_dir / "fb_3.json"]}
+        for path in self.files["ee"] + self.files["bt"]:
+            path.write_text("{}")
+        self.files["fb"][0].write_text(json.dumps(
+            {"metadata": {"start_date": "2026-09-19T00:00:00.000000Z"}}))
         self.load_stats = {"ee": {"hide_scores_skipped": 7}}
 
     def test_database_metrics_distinguish_files_games_and_statuses(self):
@@ -104,6 +110,40 @@ class DatabaseReportTests(unittest.TestCase):
         bt = summary["bt"]
         self.assertEqual((bt["result_games"], bt["scheduled_games"],
                           bt["other_or_unclassified_games"]), (1, 1, 1))
+
+    def test_latest_games_normalize_dates_and_separate_later_schedules(self):
+        summary = summarize_database(self.con, self.files)["sources"]
+        ee = summary["ee"]
+        self.assertEqual(ee["latest_game"]["date"], "2026-09-20")
+        self.assertEqual(ee["latest_game"]["raw_date"], "9/20/2026")
+        self.assertEqual(ee["latest_result_game"]["date"], "2026-09-07")
+        self.assertEqual(ee["latest_game"]["matchup"], "EE Home 2 vs TBD")
+        self.assertIsNotNone(ee["latest_game"]["source_file_updated_at"])
+        bt = summary["bt"]
+        self.assertEqual(bt["latest_game"]["date"], "2026-12-05")
+        self.assertEqual(bt["latest_game"]["status"], "Scheduled")
+        self.assertEqual(bt["latest_result_game"]["date"], "2026-11-20")
+        fb = summary["fb"]
+        self.assertEqual(fb["latest_game"]["date"], "2026-11-15")
+        self.assertTrue(fb["latest_game"]["year_from_event_metadata"])
+        self.assertEqual(fb["latest_result_game"]["date"], "2026-09-20")
+        self.assertIsNotNone(fb["latest_game"]["source_file_updated_at"])
+
+    def test_game_date_parser_handles_metadata_and_full_month_name_years(self):
+        self.assertEqual(_normalized_game_date("Sep 20", 2026),
+                         ("2026-09-20", True))
+        self.assertEqual(_normalized_game_date("Nov 21, 2026"),
+                         ("2026-11-21", False))
+        self.assertIsNone(_normalized_game_date("Not a date", 2026))
+
+    def test_latest_game_orders_same_day_am_pm_times_numerically(self):
+        for game_id, value in ((302, "9:50 AM PT"), (303, "10:00 AM PT")):
+            self.con.execute("""INSERT INTO fb_games(event_id, game_id, date, time,
+                                status, home_team) VALUES ('3',?,'Nov 15',?, 'Scheduled','FB Home')""",
+                             (game_id, value))
+        latest = summarize_database(self.con, self.files)["sources"]["fb"]["latest_game"]
+        self.assertEqual(latest["game_id"], "303")
+        self.assertEqual(latest["date"], "2026-11-15")
 
     def test_backlog_buckets_scope_dates_retries_and_oldest_examples(self):
         state = {"events": {str(i): e for i, e in enumerate([
@@ -163,6 +203,10 @@ class DatabaseReportTests(unittest.TestCase):
         self.assertIn("**6 games loaded**", markdown)
         self.assertIn("Historical backlog by start year", markdown)
         self.assertIn("HideScores skipped", markdown)
+        self.assertIn("Most recent game by source", markdown)
+        self.assertIn("2026-09-20", markdown)
+        self.assertIn("2026-12-05 | BT Home vs TBD", markdown)
+        self.assertIn("2026-11-15 | FB Home vs TBD", markdown)
         self.assertIn("| TOTAL | 4 | 3 | 4 | 6 | 3 | 2 | 1 | — | — |", markdown)
         report_dir = Path(self.temp.name) / "reports"
         write_report(report, markdown, report_dir)

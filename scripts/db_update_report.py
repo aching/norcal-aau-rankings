@@ -12,8 +12,10 @@ import argparse
 from collections import Counter
 from datetime import datetime
 import glob
+from html import escape as html_escape
 import json
 from pathlib import Path
+import re
 import sqlite3
 
 from batch_scrape import is_norcal
@@ -87,6 +89,9 @@ def summarize_database(con, source_files, load_stats=None):
             "distinct_home_teams": _single(
                 con, f"SELECT count(DISTINCT home_team) FROM {games}"),
             "hide_scores_skipped_this_build": hidden_skipped,
+            "latest_game": _latest_game(con, source, source_files[source]),
+            "latest_result_game": _latest_game(con, source, source_files[source],
+                                                spec["final_sql"]),
         }
     sources["totals"] = {
         "event_files": sum(row["event_files"] for row in sources.values()),
@@ -120,6 +125,120 @@ def _file_event_key(source, path):
     stem = path.stem
     event_id = stem if source == "ee" else stem[3:]
     return f"{source}:{_normalized_id(source, event_id)}"
+
+
+def _source_path(source, event_id, paths):
+    key = f"{source}:{_normalized_id(source, event_id)}"
+    return next((path for path in paths if _file_event_key(source, path) == key), None)
+
+
+def _event_year(source, event_id, paths):
+    """FastBreak omits years; use its event metadata, never file-mtime guesswork."""
+    if source != "fb":
+        return None
+    path = _source_path(source, event_id, paths)
+    if path is None:
+        return None
+    try:
+        metadata = json.loads(path.read_text()).get("metadata") or {}
+        match = re.match(r"(\d{4})-\d{2}-\d{2}", str(metadata.get("start_date") or ""))
+        return int(match.group(1)) if match else None
+    except (OSError, TypeError, ValueError):
+        return None
+
+
+def _source_updated_at(source, event_id, paths):
+    path = _source_path(source, event_id, paths)
+    if path is None:
+        return None
+    try:
+        return datetime.fromtimestamp(path.stat().st_mtime).astimezone().isoformat(timespec="seconds")
+    except OSError:
+        return None
+
+
+def _normalized_game_date(value, event_year=None):
+    """Return (ISO date, whether the year came from event metadata)."""
+    text = str(value or "").strip()
+    if re.match(r"\d{4}-\d{2}-\d{2}(?:$|[ T])", text):
+        try:
+            return datetime.fromisoformat(text[:10]).date().isoformat(), False
+        except ValueError:
+            return None
+    for fmt, includes_year in (("%m/%d/%Y", True), ("%m/%d/%y", True),
+                               ("%b %d, %Y", True), ("%B %d, %Y", True),
+                               ("%b %d", False), ("%B %d", False)):
+        # Current Python versions reject month/day without a year directive.
+        candidate = text if includes_year else "2000 " + text
+        parse_format = fmt if includes_year else "%Y " + fmt
+        try:
+            parsed = datetime.strptime(candidate, parse_format).date()
+        except ValueError:
+            continue
+        if includes_year:
+            return parsed.isoformat(), False
+        if event_year is not None:
+            return parsed.replace(year=event_year).isoformat(), True
+    return None
+
+
+def _normalized_game_time(value):
+    text = str(value or "").strip()
+    match = re.search(r"\d{1,2}:\d{2}(?::\d{2})?(?:\s*[AP]M)?", text, re.I)
+    if not match:
+        return 0, text
+    value = match.group(0).upper()
+    for fmt in ("%H:%M:%S", "%H:%M", "%I:%M:%S %p", "%I:%M %p"):
+        try:
+            return 1, datetime.strptime(value, fmt).strftime("%H:%M:%S")
+        except ValueError:
+            pass
+    return 0, text
+
+
+def _latest_game(con, source, paths, where=""):
+    table = f"{source}_games"
+    event_col = SOURCE_SPECS[source]["id_col"]
+    game_col = "match_id" if source == "bt" else "game_id"
+    time_col = "start_hour" if source == "bt" else "time"
+    status_col = "has_result" if source == "bt" else "status"
+    suffix = f" AND ({where})" if where else ""
+    year_cache = {}
+    candidates = []
+    for event_id, raw_date in con.execute(
+            f"SELECT {event_col}, date FROM {table} WHERE date IS NOT NULL "
+            f"AND trim(date) != ''{suffix} GROUP BY {event_col}, date"):
+        if source == "fb" and event_id not in year_cache:
+            year_cache[event_id] = _event_year(source, event_id, paths)
+        normalized = _normalized_game_date(raw_date, year_cache.get(event_id))
+        if normalized:
+            candidates.append((normalized[0], event_id, raw_date, normalized[1]))
+    if not candidates:
+        return None
+    latest_date = max(candidate[0] for candidate in candidates)
+    best = None
+    for date_iso, event_id, raw_date, inferred_year in candidates:
+        if date_iso != latest_date:
+            continue
+        for home, away, time_value, status_value, game_id in con.execute(
+                f"SELECT home_team, away_team, {time_col}, {status_col}, {game_col} "
+                f"FROM {table} WHERE {event_col} = ? AND date = ?{suffix}",
+                (event_id, raw_date)):
+            value = (date_iso, _normalized_game_time(time_value),
+                     str(event_id), str(game_id))
+            if best is None or value > best[0]:
+                if source == "bt":
+                    status = {0: "Scheduled", 1: "Result"}.get(status_value, "Unspecified")
+                else:
+                    status = status_value or "Unspecified"
+                best = (value, {
+                    "date": date_iso, "raw_date": raw_date, "time": time_value,
+                    "status": status, "event_id": str(event_id), "game_id": str(game_id),
+                    "matchup": f"{home or 'TBD'} vs {away or 'TBD'}",
+                    "year_from_event_metadata": inferred_year,
+                    "source_file_updated_at": _source_updated_at(source, event_id, paths),
+                })
+    return best[1] if best else None
 
 
 def _event_date(event):
@@ -305,6 +424,32 @@ def render_report(report):
             f"{row['divisions']:,} | {row['game_rows']:,} | {row['result_games']:,} | "
             f"{row['scheduled_games']:,} | {row['other_or_unclassified_games']:,} | "
             f"{home_text} | {skipped if skipped is not None else '—'} |")
+    def md_text(value):
+        text = str(value) if value not in (None, "") else "—"
+        return html_escape(text).replace("|", "\\|").replace("\n", " ")
+
+    lines += ["", "## Most recent game by source", "",
+              "| Source | Latest game date | Matchup | Event/game | Status | Latest result | Source JSON updated |",
+              "|---|---|---|---|---|---|---|"]
+    for source, spec in SOURCE_SPECS.items():
+        row = database["sources"][source]
+        game = row["latest_game"]
+        result = row["latest_result_game"]
+        if game:
+            game_start = game["date"] + (" " + str(game["time"]) if game["time"] else "")
+            reference = f"{source}:{game['event_id']} / {game['game_id']}"
+            lines.append(
+                f"| {spec['name']} | {md_text(game_start)} | {md_text(game['matchup'])} | "
+                f"{md_text(reference)} | {md_text(game['status'])} | "
+                f"{md_text(result['date'] if result else None)} | "
+                f"{md_text(game['source_file_updated_at'])} |")
+        else:
+            lines.append(f"| {spec['name']} | — | — | — | — | "
+                         f"{md_text(result['date'] if result else None)} | — |")
+    lines.append("_Latest game uses the normalized event date and may be scheduled. "
+                 "Latest result uses explicit final/result flags. FastBreak dates missing "
+                 "a year use event metadata. Source JSON updated is the local artifact's "
+                 "last write time, not necessarily the first scrape._")
     teams = database["teams"]
     lines += ["", "## Team resolution", "",
               f"- Canonical teams: **{teams['canonical_teams']:,}**",
