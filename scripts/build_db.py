@@ -368,12 +368,15 @@ def main(db_path="data/aau.db"):
 
                 # Essential side effects happen before optional console reporting.
         # One locked/atomic ledger write avoids hundreds of full-file rewrites.
+        ledger_synced = True
         try:
             from scrape_state import mark_processed_many
 
             mark_processed_many(processed)
-        except Exception:
-            pass
+        except Exception as exc:
+            ledger_synced = False
+            print(f"WARNING: database updated, ledger processed sweep failed: {exc}",
+                  file=sys.stderr)
 
 
         print(f"teams: {n_pairs} (raw name, division) pairs resolved")
@@ -383,6 +386,21 @@ def main(db_path="data/aau.db"):
         for source in ("ee", "bt", "fb"):
             print(f"{source} distinct home teams:", distinct_home_teams[source])
         print(f"-> {db_path}")
+        try:
+            # Optional reporting must not prevent ingestion at import time.
+            from db_update_report import render_report, report_after_update
+            report = report_after_update(
+                db_path,
+                source_files={"ee": [Path(f) for f in ee_files],
+                              "bt": [Path(f) for f in bt_files],
+                              "fb": [Path(f) for f in fb_files]},
+                load_stats={"ee": {"hide_scores_skipped": ee_skip}},
+                ledger_synced=ledger_synced)
+            print(render_report(report), end="")
+        except Exception as exc:
+            # Optional diagnostics cannot invalidate an atomically replaced DB.
+            print(f"WARNING: database updated, report generation failed: {exc}",
+                  file=sys.stderr)
     finally:
         if con is not None:
             con.close()
