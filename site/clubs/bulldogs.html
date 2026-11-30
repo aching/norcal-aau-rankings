@@ -63,7 +63,19 @@ ul.why li { margin: 1px 0; }
 .confidence-low strong { color: #a04d15; }
 .confidence-note { display: block; color: var(--mut); font-size: 12px; margin-top: 3px; }
 .aliases p, .aliases li { font-size: 14px; }
+.team-meta { display: block; color: var(--mut); font-size: 12px;
+             font-weight: 400; margin-top: 2px; white-space: normal; }
+.heading-meta { color: var(--mut); font-size: .72em; font-weight: 400; }
+dl.team-identity { display: grid; grid-template-columns: max-content 1fr;
+                   gap: 6px 18px; margin: 8px 0; font-size: 14px; }
+dl.team-identity dt { color: var(--mut); }
+dl.team-identity dd { margin: 0; }
+.identity-varies { display: block; color: var(--mut); font-size: 12px; }
 table.detail { font-size: 13.5px; }
+button.time-sort { background: none; border: 0; padding: 0; font: inherit;
+                   color: inherit; text-decoration: underline; cursor: pointer; }
+button.time-sort:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+td[data-cell] { white-space: nowrap; }
 td.w { font-weight: 700; color: #0a7a2e; }
 td.l { font-weight: 700; color: #b3261e; }
 .back { display: inline-block; margin-top: 4px; font-size: 14px; }
@@ -118,22 +130,21 @@ table.hist td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical
 <a class="back" href="../clubs.html">&larr; all clubs</a>
 <header class="top">
 <h1>Bulldogs</h1>
-<p>16 squads with pages &middot; 7 ranked (best #9) &middot; cross-age links on every squad page.</p>
+<p>16 squads with pages &middot; 6 ranked (best #7) &middot; cross-age links on every squad page.</p>
 <nav class="tabs"><a href="../11u.html">11U</a><a href="../12u.html">12U/6th Grade</a><a href="../13u.html">13U/7th Grade</a><a href="../14u.html">14U/8th Grade</a><a href="../15u.html">15U/9th Grade</a><a href="../upcoming.html">Upcoming</a><a href="../organizers.html">Organizers</a></nav>
 </header>
 <table class="hist">
 <thead><tr><th>#</th><th>Squad</th><th>Score</th><th>W-L</th><th>Tier</th><th>Age</th></tr></thead>
 <tbody>
-<tr><td>9</td><td><a href="../teams/11u/bulldogs-5th-cardinal-5th.html">bulldogs 5th cardinal:5th</a></td><td>0.047</td><td>7-2 (last 9)</td><td>silver</td><td>11U</td></tr>
-<tr><td>46</td><td><a href="../teams/13u/bulldogs-7th-cardinal-7th.html">bulldogs 7th cardinal:7th</a></td><td>0.028</td><td>4-4 (last 8)</td><td>gold</td><td>13U/7th</td></tr>
-<tr><td>65</td><td><a href="../teams/13u/bulldogs-13u.html">bulldogs:13u</a></td><td>0.025</td><td>5-2 (last 7)</td><td>silver,bronze</td><td>13U/7th</td></tr>
-<tr><td>87</td><td><a href="../teams/12u/bulldogs-6th-6th.html">bulldogs 6th:6th</a></td><td>0.014</td><td>8-5 (last 13)</td><td>silver,bronze</td><td>12U/6th</td></tr>
-<tr><td>96</td><td><a href="../teams/13u/bulldogs-7th-black-7th.html">bulldogs 7th black:7th</a></td><td>0.018</td><td>6-2 (last 8)</td><td>bronze</td><td>13U/7th</td></tr>
-<tr><td>106</td><td><a href="../teams/11u/bulldogs-5th-black-5th.html">bulldogs 5th black:5th</a></td><td>0.007</td><td>3-3 (last 6)</td><td>bronze</td><td>11U</td></tr>
-<tr><td>186</td><td><a href="../teams/14u/bulldogs-8th-8th.html">bulldogs 8th:8th</a></td><td>0.007</td><td>3-6 (last 9)</td><td>bronze</td><td>14U/8th</td></tr>
+<tr><td>7</td><td><a href="../teams/11u/bulldogs-5th-cardinal-5th.html">bulldogs 5th cardinal:5th</a></td><td>0.047</td><td>7-2 (last 9)</td><td>silver</td><td>11U</td></tr>
+<tr><td>43</td><td><a href="../teams/13u/bulldogs-7th-cardinal-7th.html">bulldogs 7th cardinal:7th</a></td><td>0.028</td><td>4-4 (last 8)</td><td>gold</td><td>13U/7th</td></tr>
+<tr><td>59</td><td><a href="../teams/13u/bulldogs-13u.html">bulldogs:13u</a></td><td>0.025</td><td>5-2 (last 7)</td><td>silver,bronze</td><td>13U/7th</td></tr>
+<tr><td>83</td><td><a href="../teams/12u/bulldogs-6th-6th.html">bulldogs 6th:6th</a></td><td>0.014</td><td>8-5 (last 13)</td><td>silver,bronze</td><td>12U/6th</td></tr>
+<tr><td>89</td><td><a href="../teams/13u/bulldogs-7th-black-7th.html">bulldogs 7th black:7th</a></td><td>0.018</td><td>6-2 (last 8)</td><td>bronze</td><td>13U/7th</td></tr>
+<tr><td>173</td><td><a href="../teams/14u/bulldogs-8th-8th.html">bulldogs 8th:8th</a></td><td>0.007</td><td>3-6 (last 9)</td><td>bronze</td><td>14U/8th</td></tr>
 </tbody>
 </table>
-<section class="note"><h2>Unranked squads (9)</h2><ul><li><a href="../teams/11u/bulldogs-4th-5th-black-john-5th.html">bulldogs 4th 5th black john:5th</a> (11U, unranked)</li><li><a href="../teams/11u/bulldogs-5th-cardinal-frank-5th.html">bulldogs 5th cardinal frank:5th</a> (11U, unranked)</li><li><a href="../teams/11u/bulldogs-5th-5th.html">bulldogs 5th:5th</a> (11U, unranked)</li><li><a href="../teams/12u/bulldogs-6th-black-6th.html">bulldogs 6th black:6th</a> (12U/6th, unranked)</li><li><a href="../teams/14u/bulldogs-7th-8th-black-walsh-8th.html">bulldogs 7th 8th black walsh:8th</a> (14U/8th, unranked)</li><li><a href="../teams/13u/bulldogs-7th-7th.html">bulldogs 7th:7th</a> (13U/7th, unranked)</li><li><a href="../teams/14u/bulldogs-8th-cardinal-andre-8th.html">bulldogs 8th cardinal andre:8th</a> (14U/8th, unranked)</li><li><a href="../teams/15u/bulldogs-basketball-15u.html">bulldogs basketball:15u</a> (15U/9th, unranked)</li><li><a href="../teams/12u/bulldogs-cardinal-6th.html">bulldogs cardinal:6th</a> (12U/6th, unranked)</li></ul></section>
+<section class="note"><h2>Unranked squads (10)</h2><ul><li><a href="../teams/11u/bulldogs-4th-5th-black-john-5th.html">bulldogs 4th 5th black john:5th</a> (11U, unranked)</li><li><a href="../teams/11u/bulldogs-5th-black-5th.html">bulldogs 5th black:5th</a> (11U, unranked)</li><li><a href="../teams/11u/bulldogs-5th-cardinal-frank-5th.html">bulldogs 5th cardinal frank:5th</a> (11U, unranked)</li><li><a href="../teams/11u/bulldogs-5th-5th.html">bulldogs 5th:5th</a> (11U, unranked)</li><li><a href="../teams/12u/bulldogs-6th-black-6th.html">bulldogs 6th black:6th</a> (12U/6th, unranked)</li><li><a href="../teams/14u/bulldogs-7th-8th-black-walsh-8th.html">bulldogs 7th 8th black walsh:8th</a> (14U/8th, unranked)</li><li><a href="../teams/13u/bulldogs-7th-7th.html">bulldogs 7th:7th</a> (13U/7th, unranked)</li><li><a href="../teams/14u/bulldogs-8th-cardinal-andre-8th.html">bulldogs 8th cardinal andre:8th</a> (14U/8th, unranked)</li><li><a href="../teams/15u/bulldogs-basketball-15u.html">bulldogs basketball:15u</a> (15U/9th, unranked)</li><li><a href="../teams/12u/bulldogs-cardinal-6th.html">bulldogs cardinal:6th</a> (12U/6th, unranked)</li></ul></section>
 </div>
 </body>
 </html>

@@ -29,6 +29,7 @@ from game_time import order_games, payload as game_time_payload
 from profile_aliases import profile_aliases, render_aliases
 from rank_teams import DEFAULT_WINDOW_DAYS
 from rank_confidence import render_confidence
+from team_display import summarize, team_displays
 from upcoming_games import render_upcoming_games, upcoming_by_team
 
 HERE = Path(__file__).resolve().parent
@@ -101,6 +102,14 @@ ul.why li { margin: 1px 0; }
 .confidence-low strong { color: #a04d15; }
 .confidence-note { display: block; color: var(--mut); font-size: 12px; margin-top: 3px; }
 .aliases p, .aliases li { font-size: 14px; }
+.team-meta { display: block; color: var(--mut); font-size: 12px;
+             font-weight: 400; margin-top: 2px; white-space: normal; }
+.heading-meta { color: var(--mut); font-size: .72em; font-weight: 400; }
+dl.team-identity { display: grid; grid-template-columns: max-content 1fr;
+                   gap: 6px 18px; margin: 8px 0; font-size: 14px; }
+dl.team-identity dt { color: var(--mut); }
+dl.team-identity dd { margin: 0; }
+.identity-varies { display: block; color: var(--mut); font-size: 12px; }
 table.detail { font-size: 13.5px; }
 button.time-sort { background: none; border: 0; padding: 0; font: inherit;
                    color: inherit; text-decoration: underline; cursor: pointer; }
@@ -169,11 +178,12 @@ function filtered() {
   return DATA.filter(r =>
     (needle || r.rank) &&
     (!tier || r.tier.replace(/ STALE.*/, "") === tier) &&
-    (!needle || r.team.toLowerCase().includes(needle)));
+    (!needle || (r.search || r.team).toLowerCase().includes(needle)));
 }
 
 function cmp(a, b) {
   let x = a[sortKey], y = b[sortKey];
+  if (sortKey === "team") { x = a.display || a.team; y = b.display || b.team; }
   if (typeof x === "string") { x = x.toLowerCase(); y = String(y).toLowerCase(); }
   return (x < y ? -1 : x > y ? 1 : 0) * sortDir;
 }
@@ -212,9 +222,16 @@ function render() {
     teamTd.className = "team";
     teamTd.innerHTML = "";
     const link = document.createElement("a");
-    link.textContent = r.team;
+    link.textContent = r.primary || r.team;
+    link.title = r.team;
     link.href = r.page;
     teamTd.appendChild(link);
+    if (r.meta && r.meta.length) {
+      const meta = document.createElement("span");
+      meta.className = "team-meta";
+      meta.textContent = r.meta.join(" · ");
+      teamTd.appendChild(meta);
+    }
     if (r.titles) {
       const b = document.createElement("span");
       b.className = "badge t"; b.textContent = "🏆" + (r.titles > 1 ? "x" + r.titles : "");
@@ -299,7 +316,7 @@ TEAM_TMPL = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{team} ({cohort}) NorCal AAU</title>
+<title>{page_title} ({cohort}) NorCal AAU</title>
 <style>{css}</style>
 </head>
 <body>
@@ -310,6 +327,7 @@ TEAM_TMPL = """<!DOCTYPE html>
 <h2>{rank} {team}{titles}</h2>
 <p class="sub">{score} &middot; {alltime} all-time &middot; {statline} &middot; tier mix {tier} &middot; window {wl} &middot; SOS {sos} &middot; {gen}</p>
 </div>
+{identity_section}
 {aliases_section}
 {why_section}
 <section class="note"><h2>Titles ({ntitles})</h2><ul>{titlelist}</ul></section>
@@ -684,13 +702,55 @@ def game_time_cells(g):
     return attrs, date_cell, cell
 
 
+def render_team_heading(display):
+    heading = esc(display["primary"])
+    if display.get("meta"):
+        heading += (' <span class="heading-meta">&middot; ' +
+                    esc(" · ".join(display["meta"])) + "</span>")
+    return heading
+
+
+def _identity_text(field, value):
+    if field == "age":
+        return re.sub(r"(?<=\d)u\b", "U", value)
+    return value
+
+
+def render_identity_section(display):
+    """Render all structured fields without hiding conflicting aliases."""
+    rows = []
+    fields = (("club", "Club"), ("team_name", "Team name"),
+              ("subteam", "Subteam"), ("circuit", "Circuit"),
+              ("coach", "Coach"), ("age", "Age"), ("grade", "Grade"))
+    identity = display["identity"]
+    variations = display.get("variations", {})
+    for field, label in fields:
+        options = variations.get(field)
+        if options:
+            value = " / ".join(_identity_text(field, option)
+                               for option in options)
+            suffix = '<span class="identity-varies">Varies by source; omitted from the canonical qualifier</span>'
+        else:
+            value = identity.get(field)
+            value = _identity_text(field, value) if value else "&mdash;"
+            suffix = ""
+        # Already-emitted em dash is intentional; every other value is escaped.
+        safe = value if value == "&mdash;" else esc(value)
+        rows.append(f"<dt>{esc(label)}</dt><dd>{safe}{suffix}</dd>")
+    note = "Classification reflects source-name aliases; &mdash; means no explicit value."
+    return ('<section class="note team-identity-section"><h2>Team identity</h2>'
+            f'<dl class="team-identity">{"".join(rows)}</dl>'
+            f'<p class="confidence-note">{note}</p></section>')
+
+
 def team_page(cohort, cohort_title, r, gen, page_of, rank_of, upcoming=None,
-              circuit_log=None, scheduled_games=None, aliases=None):
+              circuit_log=None, scheduled_games=None, aliases=None, display=None):
     """Write site/teams/<cohort>/<slug>.html -- full detail page.
 
     page_of: team_id -> relative page path (for opponent links).
     rank_of: team_id -> current board rank (for the score line).
     """
+    display = display or summarize(r["team"], [])
     # Display ordering only; scores/ranking tuples were already computed.
     log = order_games(r.get("log", []))
     w = sum(1 for g in log if g.get("w"))
@@ -813,7 +873,8 @@ def team_page(cohort, cohort_title, r, gen, page_of, rank_of, upcoming=None,
     except Exception:
         club_section = ""
     page = TEAM_TMPL.format(
-        team=esc(r["team"]) + marks, cohort=esc(cohort),
+        team=render_team_heading(display) + marks,
+        page_title=esc(display["label"]), cohort=esc(cohort),
         cohort_title=esc(cohort_title), tabs=tabs, css=CSS,
         rank=head_rank, titles=" [T]" if r["titles"] else "",
         score=f"{r['score']:.3f}" if r.get("rank") else "unranked",
@@ -829,6 +890,7 @@ def team_page(cohort, cohort_title, r, gen, page_of, rank_of, upcoming=None,
         upcoming_section=upcoming_section,
         scheduled_section=render_upcoming_games(scheduled_games, page_of),
         club_section=club_section,
+        identity_section=render_identity_section(display),
         aliases_section=render_aliases(aliases),
         circuit_section=render_circuit_games(circuit_log),
         gamerows=gamerows, lastn=esc(lastn), window_days=DEFAULT_WINDOW_DAYS,
@@ -838,7 +900,8 @@ def team_page(cohort, cohort_title, r, gen, page_of, rank_of, upcoming=None,
     return page
 
 
-def build_board(cohort, title, sub, gen, scheduled_by_team=None, aliases=None):
+def build_board(cohort, title, sub, gen, scheduled_by_team=None, aliases=None,
+                displays=None):
     num = {"11u": "11", "12u": "12", "13u": "13", "14u": "14", "15u": "15"}[cohort]
     level_arg = {"11u": "11u", "12u": "12u,6th", "13u": "13u,7th", "14u": "14u,8th", "15u": "15u,9th"}[cohort]
     rows, titles, tmnote, meta, team_titles = parse_rep(f"/tmp/rep{num}.md")
@@ -899,6 +962,12 @@ def build_board(cohort, title, sub, gen, scheduled_by_team=None, aliases=None):
     # team in the build loop above: ranked = last-N slice, unranked =
     # full log). r["wlog"] carries it; popped after use.
     for r in data:
+        disp = ((displays or {}).get(r["team"]) or
+                summarize(r["team"], []))
+        r["display"] = disp["label"]
+        r["primary"] = disp["primary"]
+        r["meta"] = disp["meta"]
+        r["search"] = disp["search"]
         wlog = r.pop("wlog", r["log"])
         pf, pa, nw = [], [], 0
         for g in wlog:
@@ -971,13 +1040,14 @@ def build_board(cohort, title, sub, gen, scheduled_by_team=None, aliases=None):
             team_page(cohort, title, r, gen, page_of, rank_of, upcoming,
                       circuit_games.get(rel),
                       (scheduled_by_team or {}).get(r["team"]),
-                      aliases=(aliases or {}).get(r["team"], [])))
+                      aliases=(aliases or {}).get(r["team"], []),
+                      display=(displays or {}).get(r["team"])))
         r["page"] = rel
     if unranked:
         ulist = "\n".join(
-            f'<li><a href="{esc(page_of[r["team"]])}">{esc(r["team"])}</a>'
+            f'<li><a href="{esc(page_of[r["team"]])}">{esc(r["display"])}</a>'
             f" ({len(r['log'])}g, latest {esc(r['log'][0]['d'][:10])})</li>"
-            for r in sorted(unranked, key=lambda x: x["team"]))
+            for r in sorted(unranked, key=lambda x: x["display"]))
         (OUT / f"{cohort}-unranked.html").write_text(
             UNRANKED_TMPL.format(cohort_title=esc(title), cohort=esc(cohort),
                                  css=CSS, tabs=tabs, count=len(unranked),
@@ -1008,20 +1078,24 @@ def main():
     alias_db = sqlite3.connect("data/aau.db")
     try:
         aliases_by_team = profile_aliases(alias_db)
+        displays_by_team = team_displays(alias_db)
     finally:
         alias_db.close()
     cards = ""
     counts = {}
     for cohort, (title, num, sub) in COHORTS.items():
         n, _ = build_board(cohort, title, sub, gen,
-                           scheduled_by_team=scheduled_games, aliases=aliases_by_team)
+                           scheduled_by_team=scheduled_games, aliases=aliases_by_team,
+                           displays=displays_by_team)
         counts[cohort] = n
     for cohort, (title, num, sub) in COHORTS.items():
         first = ""
         try:
             rep_rows, _, _, _, _ = parse_rep(f"/tmp/rep{num}.md")
             if rep_rows:
-                first = esc(re.sub(r"\s*\[T\]$", "", rep_rows[0][1]).strip())
+                first_id = re.sub(r"\s*\[T\]$", "", rep_rows[0][1]).strip()
+                first = esc((displays_by_team.get(first_id) or
+                             summarize(first_id, []))["label"])
         except Exception:
             pass
         cards += (f'<a href="{cohort}.html"><h2>{esc(title)}</h2>'

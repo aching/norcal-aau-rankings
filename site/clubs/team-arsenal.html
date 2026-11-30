@@ -63,7 +63,19 @@ ul.why li { margin: 1px 0; }
 .confidence-low strong { color: #a04d15; }
 .confidence-note { display: block; color: var(--mut); font-size: 12px; margin-top: 3px; }
 .aliases p, .aliases li { font-size: 14px; }
+.team-meta { display: block; color: var(--mut); font-size: 12px;
+             font-weight: 400; margin-top: 2px; white-space: normal; }
+.heading-meta { color: var(--mut); font-size: .72em; font-weight: 400; }
+dl.team-identity { display: grid; grid-template-columns: max-content 1fr;
+                   gap: 6px 18px; margin: 8px 0; font-size: 14px; }
+dl.team-identity dt { color: var(--mut); }
+dl.team-identity dd { margin: 0; }
+.identity-varies { display: block; color: var(--mut); font-size: 12px; }
 table.detail { font-size: 13.5px; }
+button.time-sort { background: none; border: 0; padding: 0; font: inherit;
+                   color: inherit; text-decoration: underline; cursor: pointer; }
+button.time-sort:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+td[data-cell] { white-space: nowrap; }
 td.w { font-weight: 700; color: #0a7a2e; }
 td.l { font-weight: 700; color: #b3261e; }
 .back { display: inline-block; margin-top: 4px; font-size: 14px; }
@@ -118,19 +130,18 @@ table.hist td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical
 <a class="back" href="../clubs.html">&larr; all clubs</a>
 <header class="top">
 <h1>Team Arsenal</h1>
-<p>29 squads with pages &middot; 4 ranked (best #10) &middot; cross-age links on every squad page.</p>
+<p>29 squads with pages &middot; 3 ranked (best #20) &middot; cross-age links on every squad page.</p>
 <nav class="tabs"><a href="../11u.html">11U</a><a href="../12u.html">12U/6th Grade</a><a href="../13u.html">13U/7th Grade</a><a href="../14u.html">14U/8th Grade</a><a href="../15u.html">15U/9th Grade</a><a href="../upcoming.html">Upcoming</a><a href="../organizers.html">Organizers</a></nav>
 </header>
 <table class="hist">
 <thead><tr><th>#</th><th>Squad</th><th>Score</th><th>W-L</th><th>Tier</th><th>Age</th></tr></thead>
 <tbody>
-<tr><td>10</td><td><a href="../teams/14u/team-arsenal-14u.html">team arsenal:14u</a></td><td>0.067</td><td>4-0 (last 4)</td><td>gold</td><td>14U/8th</td></tr>
-<tr><td>22</td><td><a href="../teams/11u/team-arsenal-kp-11u.html">team arsenal kp:11u</a></td><td>0.031</td><td>4-0 (last 4)</td><td>open</td><td>11U</td></tr>
-<tr><td>92</td><td><a href="../teams/13u/team-arsenal-kp-13u.html">team arsenal kp:13u</a></td><td>0.019</td><td>3-1 (last 4)</td><td>open</td><td>13U/7th</td></tr>
-<tr><td>123</td><td><a href="../teams/14u/team-arsenal-dom-14u.html">team arsenal dom:14u</a></td><td>0.015</td><td>2-2 (last 4)</td><td>open,silver</td><td>14U/8th</td></tr>
+<tr><td>20</td><td><a href="../teams/11u/team-arsenal-kp-11u.html">team arsenal kp:11u</a></td><td>0.031</td><td>4-0 (last 4)</td><td>open</td><td>11U</td></tr>
+<tr><td>85</td><td><a href="../teams/13u/team-arsenal-kp-13u.html">team arsenal kp:13u</a></td><td>0.019</td><td>3-1 (last 4)</td><td>open</td><td>13U/7th</td></tr>
+<tr><td>114</td><td><a href="../teams/14u/team-arsenal-dom-14u.html">team arsenal dom:14u</a></td><td>0.015</td><td>2-2 (last 4)</td><td>open,silver</td><td>14U/8th</td></tr>
 </tbody>
 </table>
-<section class="note"><h2>Unranked squads (25)</h2><ul><li><a href="../teams/14u/team-arsenal-8th-black-14u.html">team arsenal 8th black:14u</a> (14U/8th, unranked)</li><li><a href="../teams/14u/team-arsenal-8th-grey-14u.html">team arsenal 8th grey:14u</a> (14U/8th, unranked)</li><li><a href="../teams/13u/team-arsenal-black-kareem-13u.html">team arsenal black kareem:13u</a> (13U/7th, unranked)</li><li><a href="../teams/11u/team-arsenal-black-11u.html">team arsenal black:11u</a> (11U, unranked)</li><li><a href="../teams/13u/team-arsenal-black-13u.html">team arsenal black:13u</a> (13U/7th, unranked)</li><li><a href="../teams/15u/team-arsenal-black-15u.html">team arsenal black:15u</a> (15U/9th, unranked)</li><li><a href="../teams/15u/team-arsenal-cc-15u.html">team arsenal cc:15u</a> (15U/9th, unranked)</li><li><a href="../teams/11u/team-arsenal-elite-11u.html">team arsenal elite:11u</a> (11U, unranked)</li><li><a href="../teams/13u/team-arsenal-elite-13u.html">team arsenal elite:13u</a> (13U/7th, unranked)</li><li><a href="../teams/14u/team-arsenal-elite-14u.html">team arsenal elite:14u</a> (14U/8th, unranked)</li><li><a href="../teams/14u/team-arsenal-ellite-14u.html">team arsenal ellite:14u</a> (14U/8th, unranked)</li><li><a href="../teams/12u/team-arsenal-kp-12u.html">team arsenal kp:12u</a> (12U/6th, unranked)</li><li><a href="../teams/15u/team-arsenal-mhc-15u.html">team arsenal mhc:15u</a> (15U/9th, unranked)</li><li><a href="../teams/12u/team-arsenal-miles-12u.html">team arsenal miles:12u</a> (12U/6th, unranked)</li><li><a href="../teams/11u/team-arsenal-national-kp-11u.html">team arsenal national kp:11u</a> (11U, unranked)</li><li><a href="../teams/13u/team-arsenal-national-kp-13u.html">team arsenal national kp:13u</a> (13U/7th, unranked)</li><li><a href="../teams/11u/team-arsenal-national-11u.html">team arsenal national:11u</a> (11U, unranked)</li><li><a href="../teams/13u/team-arsenal-national-13u.html">team arsenal national:13u</a> (13U/7th, unranked)</li><li><a href="../teams/14u/team-arsenal-select-kp-14u.html">team arsenal select kp:14u</a> (14U/8th, unranked)</li><li><a href="../teams/13u/team-arsenal-select-13u.html">team arsenal select:13u</a> (13U/7th, unranked)</li><li><a href="../teams/14u/team-arsenal-select-14u.html">team arsenal select:14u</a> (14U/8th, unranked)</li><li><a href="../teams/14u/team-arsenal-son-14u.html">team arsenal son:14u</a> (14U/8th, unranked)</li><li><a href="../teams/14u/team-arsenal-sun-14u.html">team arsenal sun:14u</a> (14U/8th, unranked)</li><li><a href="../teams/11u/team-arsenal-11u.html">team arsenal:11u</a> (11U, unranked)</li><li><a href="../teams/13u/team-arsenal-13u.html">team arsenal:13u</a> (13U/7th, unranked)</li></ul></section>
+<section class="note"><h2>Unranked squads (26)</h2><ul><li><a href="../teams/14u/team-arsenal-8th-black-14u.html">team arsenal 8th black:14u</a> (14U/8th, unranked)</li><li><a href="../teams/14u/team-arsenal-8th-grey-14u.html">team arsenal 8th grey:14u</a> (14U/8th, unranked)</li><li><a href="../teams/13u/team-arsenal-black-kareem-13u.html">team arsenal black kareem:13u</a> (13U/7th, unranked)</li><li><a href="../teams/11u/team-arsenal-black-11u.html">team arsenal black:11u</a> (11U, unranked)</li><li><a href="../teams/13u/team-arsenal-black-13u.html">team arsenal black:13u</a> (13U/7th, unranked)</li><li><a href="../teams/15u/team-arsenal-black-15u.html">team arsenal black:15u</a> (15U/9th, unranked)</li><li><a href="../teams/15u/team-arsenal-cc-15u.html">team arsenal cc:15u</a> (15U/9th, unranked)</li><li><a href="../teams/11u/team-arsenal-elite-11u.html">team arsenal elite:11u</a> (11U, unranked)</li><li><a href="../teams/13u/team-arsenal-elite-13u.html">team arsenal elite:13u</a> (13U/7th, unranked)</li><li><a href="../teams/14u/team-arsenal-elite-14u.html">team arsenal elite:14u</a> (14U/8th, unranked)</li><li><a href="../teams/14u/team-arsenal-ellite-14u.html">team arsenal ellite:14u</a> (14U/8th, unranked)</li><li><a href="../teams/12u/team-arsenal-kp-12u.html">team arsenal kp:12u</a> (12U/6th, unranked)</li><li><a href="../teams/15u/team-arsenal-mhc-15u.html">team arsenal mhc:15u</a> (15U/9th, unranked)</li><li><a href="../teams/12u/team-arsenal-miles-12u.html">team arsenal miles:12u</a> (12U/6th, unranked)</li><li><a href="../teams/11u/team-arsenal-national-kp-11u.html">team arsenal national kp:11u</a> (11U, unranked)</li><li><a href="../teams/13u/team-arsenal-national-kp-13u.html">team arsenal national kp:13u</a> (13U/7th, unranked)</li><li><a href="../teams/11u/team-arsenal-national-11u.html">team arsenal national:11u</a> (11U, unranked)</li><li><a href="../teams/13u/team-arsenal-national-13u.html">team arsenal national:13u</a> (13U/7th, unranked)</li><li><a href="../teams/14u/team-arsenal-select-kp-14u.html">team arsenal select kp:14u</a> (14U/8th, unranked)</li><li><a href="../teams/13u/team-arsenal-select-13u.html">team arsenal select:13u</a> (13U/7th, unranked)</li><li><a href="../teams/14u/team-arsenal-select-14u.html">team arsenal select:14u</a> (14U/8th, unranked)</li><li><a href="../teams/14u/team-arsenal-son-14u.html">team arsenal son:14u</a> (14U/8th, unranked)</li><li><a href="../teams/14u/team-arsenal-sun-14u.html">team arsenal sun:14u</a> (14U/8th, unranked)</li><li><a href="../teams/11u/team-arsenal-11u.html">team arsenal:11u</a> (11U, unranked)</li><li><a href="../teams/13u/team-arsenal-13u.html">team arsenal:13u</a> (13U/7th, unranked)</li><li><a href="../teams/14u/team-arsenal-14u.html">team arsenal:14u</a> (14U/8th, unranked)</li></ul></section>
 </div>
 </body>
 </html>
