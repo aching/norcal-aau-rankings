@@ -63,7 +63,19 @@ ul.why li { margin: 1px 0; }
 .confidence-low strong { color: #a04d15; }
 .confidence-note { display: block; color: var(--mut); font-size: 12px; margin-top: 3px; }
 .aliases p, .aliases li { font-size: 14px; }
+.team-meta { display: block; color: var(--mut); font-size: 12px;
+             font-weight: 400; margin-top: 2px; white-space: normal; }
+.heading-meta { color: var(--mut); font-size: .72em; font-weight: 400; }
+dl.team-identity { display: grid; grid-template-columns: max-content 1fr;
+                   gap: 6px 18px; margin: 8px 0; font-size: 14px; }
+dl.team-identity dt { color: var(--mut); }
+dl.team-identity dd { margin: 0; }
+.identity-varies { display: block; color: var(--mut); font-size: 12px; }
 table.detail { font-size: 13.5px; }
+button.time-sort { background: none; border: 0; padding: 0; font: inherit;
+                   color: inherit; text-decoration: underline; cursor: pointer; }
+button.time-sort:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+td[data-cell] { white-space: nowrap; }
 td.w { font-weight: 700; color: #0a7a2e; }
 td.l { font-weight: 700; color: #b3261e; }
 .back { display: inline-block; margin-top: 4px; font-size: 14px; }
@@ -118,19 +130,19 @@ table.hist td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical
 <a class="back" href="../clubs.html">&larr; all clubs</a>
 <header class="top">
 <h1>Alameda</h1>
-<p>35 squads with pages &middot; 7 ranked (best #43) &middot; cross-age links on every squad page.</p>
+<p>35 squads with pages &middot; 7 ranked (best #39) &middot; cross-age links on every squad page.</p>
 <nav class="tabs"><a href="../11u.html">11U</a><a href="../12u.html">12U/6th Grade</a><a href="../13u.html">13U/7th Grade</a><a href="../14u.html">14U/8th Grade</a><a href="../15u.html">15U/9th Grade</a><a href="../upcoming.html">Upcoming</a><a href="../organizers.html">Organizers</a></nav>
 </header>
 <table class="hist">
 <thead><tr><th>#</th><th>Squad</th><th>Score</th><th>W-L</th><th>Tier</th><th>Age</th></tr></thead>
 <tbody>
+<tr><td>39</td><td><a href="../teams/14u/alameda-vipers-14u.html">alameda vipers:14u</a></td><td>0.033</td><td>9-6 (last 15)</td><td>national,open,silver</td><td>14U/8th</td></tr>
 <tr><td>43</td><td><a href="../teams/12u/alameda-vipers-12u.html">alameda vipers:12u</a></td><td>0.026</td><td>5-2 (last 7)</td><td>open,silver</td><td>12U/6th</td></tr>
-<tr><td>44</td><td><a href="../teams/14u/alameda-vipers-14u.html">alameda vipers:14u</a></td><td>0.033</td><td>9-6 (last 15)</td><td>national,open,silver</td><td>14U/8th</td></tr>
-<tr><td>60</td><td><a href="../teams/15u/alameda-vipers-boun-15u.html">alameda vipers boun:15u</a></td><td>0.000</td><td>0-4 (last 4)</td><td>open</td><td>15U/9th</td></tr>
-<tr><td>62</td><td><a href="../teams/13u/alameda-vipers-13u.html">alameda vipers:13u</a></td><td>0.025</td><td>9-2 (last 11)</td><td>open,silver,bronze</td><td>13U/7th</td></tr>
-<tr><td>83</td><td><a href="../teams/13u/alameda-vipers-boun-13u.html">alameda vipers boun:13u</a></td><td>0.020</td><td>3-3 (last 6)</td><td>open</td><td>13U/7th</td></tr>
-<tr><td>167</td><td><a href="../teams/14u/alameda-vipers-onia-14u.html">alameda vipers onia:14u</a></td><td>0.010</td><td>2-4 (last 6)</td><td>open</td><td>14U/8th</td></tr>
-<tr><td>215</td><td><a href="../teams/13u/alameda-vipers-armstrong-13u.html">alameda vipers armstrong:13u</a></td><td>0.000</td><td>0-4 (last 4)</td><td>open</td><td>13U/7th</td></tr>
+<tr><td>56</td><td><a href="../teams/15u/alameda-vipers-boun-15u.html">alameda vipers boun:15u</a></td><td>0.000</td><td>0-4 (last 4)</td><td>open</td><td>15U/9th</td></tr>
+<tr><td>58</td><td><a href="../teams/13u/alameda-vipers-13u.html">alameda vipers:13u</a></td><td>0.025</td><td>9-2 (last 11)</td><td>open,silver,bronze</td><td>13U/7th</td></tr>
+<tr><td>76</td><td><a href="../teams/13u/alameda-vipers-boun-13u.html">alameda vipers boun:13u</a></td><td>0.020</td><td>3-3 (last 6)</td><td>open</td><td>13U/7th</td></tr>
+<tr><td>154</td><td><a href="../teams/14u/alameda-vipers-onia-14u.html">alameda vipers onia:14u</a></td><td>0.010</td><td>2-4 (last 6)</td><td>open</td><td>14U/8th</td></tr>
+<tr><td>205</td><td><a href="../teams/13u/alameda-vipers-armstrong-13u.html">alameda vipers armstrong:13u</a></td><td>0.000</td><td>0-4 (last 4)</td><td>open</td><td>13U/7th</td></tr>
 </tbody>
 </table>
 <section class="note"><h2>Unranked squads (28)</h2><ul><li><a href="../teams/13u/alameda-ronin-13u.html">alameda ronin:13u</a> (13U/7th, unranked)</li><li><a href="../teams/14u/alameda-ronin-14u.html">alameda ronin:14u</a> (14U/8th, unranked)</li><li><a href="../teams/14u/alameda-united-14u.html">alameda united:14u</a> (14U/8th, unranked)</li><li><a href="../teams/14u/alameda-vipers-13-14u.html">alameda vipers 13:14u</a> (14U/8th, unranked)</li><li><a href="../teams/12u/alameda-vipers-black-boun-12u.html">alameda vipers black boun:12u</a> (12U/6th, unranked)</li><li><a href="../teams/12u/alameda-vipers-black-rebanal-12u.html">alameda vipers black rebanal:12u</a> (12U/6th, unranked)</li><li><a href="../teams/11u/alameda-vipers-boun-11u.html">alameda vipers boun:11u</a> (11U, unranked)</li><li><a href="../teams/12u/alameda-vipers-boun-12u.html">alameda vipers boun:12u</a> (12U/6th, unranked)</li><li><a href="../teams/12u/alameda-vipers-davis-12u.html">alameda vipers davis:12u</a> (12U/6th, unranked)</li><li><a href="../teams/13u/alameda-vipers-davis-13u.html">alameda vipers davis:13u</a> (13U/7th, unranked)</li><li><a href="../teams/14u/alameda-vipers-davis-14u.html">alameda vipers davis:14u</a> (14U/8th, unranked)</li><li><a href="../teams/14u/alameda-vipers-lau-13-14u.html">alameda vipers lau 13:14u</a> (14U/8th, unranked)</li><li><a href="../teams/11u/alameda-vipers-lau-11u.html">alameda vipers lau:11u</a> (11U, unranked)</li><li><a href="../teams/13u/alameda-vipers-lau-13u.html">alameda vipers lau:13u</a> (13U/7th, unranked)</li><li><a href="../teams/14u/alameda-vipers-lau-14u.html">alameda vipers lau:14u</a> (14U/8th, unranked)</li><li><a href="../teams/13u/alameda-vipers-manabat-13u.html">alameda vipers manabat:13u</a> (13U/7th, unranked)</li><li><a href="../teams/14u/alameda-vipers-manabat-14u.html">alameda vipers manabat:14u</a> (14U/8th, unranked)</li><li><a href="../teams/15u/alameda-vipers-manabat-15u.html">alameda vipers manabat:15u</a> (15U/9th, unranked)</li><li><a href="../teams/13u/alameda-vipers-onia-13u.html">alameda vipers onia:13u</a> (13U/7th, unranked)</li><li><a href="../teams/11u/alameda-vipers-rainey-11u.html">alameda vipers rainey:11u</a> (11U, unranked)</li><li><a href="../teams/15u/alameda-vipers-rainey-15u.html">alameda vipers rainey:15u</a> (15U/9th, unranked)</li><li><a href="../teams/11u/alameda-vipers-rebanal-11u.html">alameda vipers rebanal:11u</a> (11U, unranked)</li><li><a href="../teams/12u/alameda-vipers-red-boun-12u.html">alameda vipers red boun:12u</a> (12U/6th, unranked)</li><li><a href="../teams/12u/alameda-vipers-red-rainey-12u.html">alameda vipers red rainey:12u</a> (12U/6th, unranked)</li><li><a href="../teams/11u/alameda-vipers-sun-11u.html">alameda vipers sun:11u</a> (11U, unranked)</li><li><a href="../teams/14u/alameda-vipers-urakawa-14u.html">alameda vipers urakawa:14u</a> (14U/8th, unranked)</li><li><a href="../teams/11u/alameda-vipers-11u.html">alameda vipers:11u</a> (11U, unranked)</li><li><a href="../teams/15u/alameda-vipers-15u.html">alameda vipers:15u</a> (15U/9th, unranked)</li></ul></section>

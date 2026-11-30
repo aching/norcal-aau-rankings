@@ -63,7 +63,19 @@ ul.why li { margin: 1px 0; }
 .confidence-low strong { color: #a04d15; }
 .confidence-note { display: block; color: var(--mut); font-size: 12px; margin-top: 3px; }
 .aliases p, .aliases li { font-size: 14px; }
+.team-meta { display: block; color: var(--mut); font-size: 12px;
+             font-weight: 400; margin-top: 2px; white-space: normal; }
+.heading-meta { color: var(--mut); font-size: .72em; font-weight: 400; }
+dl.team-identity { display: grid; grid-template-columns: max-content 1fr;
+                   gap: 6px 18px; margin: 8px 0; font-size: 14px; }
+dl.team-identity dt { color: var(--mut); }
+dl.team-identity dd { margin: 0; }
+.identity-varies { display: block; color: var(--mut); font-size: 12px; }
 table.detail { font-size: 13.5px; }
+button.time-sort { background: none; border: 0; padding: 0; font: inherit;
+                   color: inherit; text-decoration: underline; cursor: pointer; }
+button.time-sort:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+td[data-cell] { white-space: nowrap; }
 td.w { font-weight: 700; color: #0a7a2e; }
 td.l { font-weight: 700; color: #b3261e; }
 .back { display: inline-block; margin-top: 4px; font-size: 14px; }
@@ -125,11 +137,11 @@ table.hist td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical
 <thead><tr><th>#</th><th>Squad</th><th>Score</th><th>W-L</th><th>Tier</th><th>Age</th></tr></thead>
 <tbody>
 <tr><td>17</td><td><a href="../teams/12u/norcal-united-12u.html">norcal united:12u</a></td><td>0.042</td><td>9-5 (last 14)</td><td>gold,silver</td><td>12U/6th</td></tr>
-<tr><td>39</td><td><a href="../teams/14u/norcal-united-west-14u.html">norcal united west:14u</a></td><td>0.034</td><td>7-1 (last 8)</td><td>silver,bronze</td><td>14U/8th</td></tr>
-<tr><td>68</td><td><a href="../teams/14u/norcal-united-north-14u.html">norcal united north:14u</a></td><td>0.025</td><td>3-6 (last 9)</td><td>gold</td><td>14U/8th</td></tr>
-<tr><td>78</td><td><a href="../teams/13u/norcal-united-north-13u.html">norcal united north:13u</a></td><td>0.021</td><td>5-5 (last 10)</td><td>open,silver</td><td>13U/7th</td></tr>
-<tr><td>113</td><td><a href="../teams/13u/norcal-united-west-13u.html">norcal united west:13u</a></td><td>0.016</td><td>5-3 (last 8)</td><td>bronze</td><td>13U/7th</td></tr>
-<tr><td>129</td><td><a href="../teams/12u/norcal-united-6th-6th.html">norcal united 6th:6th</a></td><td>0.007</td><td>3-5 (last 8)</td><td>open,bronze</td><td>12U/6th</td></tr>
+<tr><td>34</td><td><a href="../teams/14u/norcal-united-west-14u.html">norcal united west:14u</a></td><td>0.034</td><td>7-1 (last 8)</td><td>silver,bronze</td><td>14U/8th</td></tr>
+<tr><td>63</td><td><a href="../teams/14u/norcal-united-north-14u.html">norcal united north:14u</a></td><td>0.025</td><td>3-6 (last 9)</td><td>gold</td><td>14U/8th</td></tr>
+<tr><td>71</td><td><a href="../teams/13u/norcal-united-north-13u.html">norcal united north:13u</a></td><td>0.021</td><td>5-5 (last 10)</td><td>open,silver</td><td>13U/7th</td></tr>
+<tr><td>105</td><td><a href="../teams/13u/norcal-united-west-13u.html">norcal united west:13u</a></td><td>0.016</td><td>5-3 (last 8)</td><td>bronze</td><td>13U/7th</td></tr>
+<tr><td>125</td><td><a href="../teams/12u/norcal-united-6th-6th.html">norcal united 6th:6th</a></td><td>0.007</td><td>3-5 (last 8)</td><td>open,bronze</td><td>12U/6th</td></tr>
 </tbody>
 </table>
 <section class="note"><h2>Unranked squads (20)</h2><ul><li><a href="../teams/11u/norcal-united-4th-5th-5th.html">norcal united 4th 5th:5th</a> (11U, unranked)</li><li><a href="../teams/11u/norcal-united-5th-5th.html">norcal united 5th:5th</a> (11U, unranked)</li><li><a href="../teams/12u/norcal-united-6th-blue-6th.html">norcal united 6th blue:6th</a> (12U/6th, unranked)</li><li><a href="../teams/12u/norcal-united-6th-green-6th.html">norcal united 6th green:6th</a> (12U/6th, unranked)</li><li><a href="../teams/13u/norcal-united-7th-blue-7th.html">norcal united 7th blue:7th</a> (13U/7th, unranked)</li><li><a href="../teams/13u/norcal-united-7th-green-7th.html">norcal united 7th green:7th</a> (13U/7th, unranked)</li><li><a href="../teams/13u/norcal-united-7th-7th.html">norcal united 7th:7th</a> (13U/7th, unranked)</li><li><a href="../teams/14u/norcal-united-8th-8th.html">norcal united 8th:8th</a> (14U/8th, unranked)</li><li><a href="../teams/15u/norcal-united-9th-9th.html">norcal united 9th:9th</a> (15U/9th, unranked)</li><li><a href="../teams/12u/norcal-united-blue-6th.html">norcal united blue:6th</a> (12U/6th, unranked)</li><li><a href="../teams/12u/norcal-united-green-6th.html">norcal united green:6th</a> (12U/6th, unranked)</li><li><a href="../teams/14u/norcal-united-north-b-14u.html">norcal united north b:14u</a> (14U/8th, unranked)</li><li><a href="../teams/12u/norcal-united-rob-12u.html">norcal united rob:12u</a> (12U/6th, unranked)</li><li><a href="../teams/13u/norcal-united-west-a-7th.html">norcal united west a:7th</a> (13U/7th, unranked)</li><li><a href="../teams/14u/norcal-united-west-b-8th.html">norcal united west b:8th</a> (14U/8th, unranked)</li><li><a href="../teams/11u/norcal-united-11u.html">norcal united:11u</a> (11U, unranked)</li><li><a href="../teams/15u/norcal-united-15u.html">norcal united:15u</a> (15U/9th, unranked)</li><li><a href="../teams/11u/norcal-united-5th.html">norcal united:5th</a> (11U, unranked)</li><li><a href="../teams/12u/norcal-united-6th.html">norcal united:6th</a> (12U/6th, unranked)</li><li><a href="../teams/14u/norcal-united-8th.html">norcal united:8th</a> (14U/8th, unranked)</li></ul></section>

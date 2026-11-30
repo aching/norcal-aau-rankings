@@ -28,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scrape_state import load as load_state
+from team_classification import classify as classify_team_name
 from team_identity import event_provider_alias, resolve as resolve_team, SUCCESSORS
 
 SCHEMA = """
@@ -49,6 +50,10 @@ CREATE TABLE scrape_content(source TEXT PRIMARY KEY, last_event_end TEXT, last_e
 CREATE TABLE teams(team_id TEXT PRIMARY KEY, program TEXT, level TEXT,
   confidence TEXT, successor_of TEXT);
 CREATE TABLE team_names(raw_name TEXT, division_hint TEXT, team_id TEXT, confidence TEXT,
+  PRIMARY KEY(raw_name, division_hint));
+CREATE TABLE team_name_parts(raw_name TEXT, division_hint TEXT,
+  club TEXT, team_name TEXT, subteam TEXT, circuit TEXT, coach TEXT,
+  age TEXT, grade TEXT, unclassified TEXT,
   PRIMARY KEY(raw_name, division_hint));
 CREATE TABLE bt_divisions(event_id INTEGER, division_id INTEGER, name TEXT,
   PRIMARY KEY(event_id, division_id));
@@ -188,6 +193,7 @@ def build_teams(cur):
 
     teams: one row per team_id (program + level split on last ':').
     team_names: the mapping actually used at query time.
+    team_name_parts: source-label components, independent of identity.
     """
     pairs = set()
     for tbl, hcol, acol, dcol in [
@@ -210,6 +216,15 @@ def build_teams(cur):
                      "curated" if conf == "override" else conf, succ))
         cur.execute("INSERT OR REPLACE INTO team_names VALUES (?,?,?,?)",
                     (raw, div, team_id, conf))
+        parts = classify_team_name(raw, div)
+        cur.execute("""
+            INSERT OR REPLACE INTO team_name_parts(
+                raw_name, division_hint, club, team_name, subteam, circuit,
+                coach, age, grade, unclassified)
+            VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                    (raw, div, parts["club"], parts["team_name"],
+                     parts["subteam"], parts["circuit"], parts["coach"],
+                     parts["age"], parts["grade"], parts["unclassified"]))
     return len(pairs)
 
 
