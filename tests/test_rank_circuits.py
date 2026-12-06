@@ -11,7 +11,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_reports import refresh_rankings
 from rank_teams import (
     DEFAULT_WINDOW_DAYS, apply_circuit_tier, filter_event_games,
-    filter_title_events, scope_games, tier_of,
+    filter_title_events, jr_eybl_season_eligible, participation_floor_score,
+    scope_games, tier_of,
 )
 
 
@@ -77,6 +78,59 @@ class CircuitTierTests(unittest.TestCase):
         self.assertEqual(filter_title_events(titles, {"261349"}),
                          {"camo": [selected]})
         self.assertIs(filter_title_events(titles, set()), titles)
+
+    def test_jr_eybl_result_premium_is_verified_and_event_specific(self):
+        junior = self.game("261349")
+        other_circuit = self.game("273271")
+        bt_collision = list(self.game("261349"))
+        bt_collision[11] = {"source": "bt", "divid": 1, "mid": 2}
+        bt_collision = tuple(bt_collision)
+        weighted = apply_circuit_tier(
+            [junior, other_circuit, bt_collision],
+            {"261349", "273271"}, {"261349"}, 1.25)
+        self.assertEqual(weighted[0][2:4], (1.25, "national"))
+        self.assertEqual(weighted[1][2:4], (1.0, "national"))
+        self.assertEqual(weighted[2], bt_collision)
+
+    def test_jr_participation_floor_never_lowers_legacy_circuit_floor(self):
+        junior = self.game("261349")
+        other = self.game("273271")
+        local = self.game("999999")
+        bt_collision = list(self.game("261349"))
+        bt_collision[11] = {"source": "bt", "divid": 1, "mid": 2}
+        self.assertEqual(participation_floor_score(
+            [junior], {"261349", "273271"}, {"261349"}, .08, .04), .08)
+        self.assertEqual(participation_floor_score(
+            [junior], {"261349"}, {"261349"}, .04, .08), .06)
+        self.assertEqual(participation_floor_score(
+            [junior], {"261349"}, {"261349"}, .04, .08, "gold"), .08)
+        self.assertEqual(participation_floor_score(
+            [junior], {"261349"}, {"261349"}, .04, .08, "silver"), .04)
+        self.assertEqual(participation_floor_score(
+            [other], {"273271"}, {"261349"}, .04, .08), .04)
+        self.assertEqual(participation_floor_score(
+            [local], {"273271"}, {"261349"}, .04, .08), 0)
+        self.assertEqual(participation_floor_score(
+            [tuple(bt_collision)], {"261349"}, {"261349"}, .04, .08), 0)
+
+    def test_jr_season_entry_requires_circuit_and_local_evidence(self):
+        junior = self.game("261349")
+        local = self.game("280000")
+        bt_collision = list(self.game("261349"))
+        bt_collision[11] = {"source": "bt", "divid": 1, "mid": 2}
+        self.assertTrue(jr_eybl_season_eligible(
+            [junior, local], {"261349"}, {"275133"}))
+        self.assertFalse(jr_eybl_season_eligible(
+            [junior], {"261349"}, {"275133"}))
+        self.assertFalse(jr_eybl_season_eligible(
+            [junior, self.game("250214")], {"261349"},
+            {"261349", "250214", "275133"}))
+        self.assertTrue(jr_eybl_season_eligible(
+            [junior], {"261349"}, {"275133"}, require_local=False))
+        self.assertFalse(jr_eybl_season_eligible(
+            [local], {"261349"}, {"275133"}))
+        self.assertFalse(jr_eybl_season_eligible(
+            [tuple(bt_collision), local], {"261349"}, {"275133"}))
 
     def test_report_refresh_synchronizes_json_and_markdown(self):
         calls = []

@@ -28,7 +28,9 @@ class EyblJuniorRankingTests(unittest.TestCase):
         self.assertEqual(command[command.index("--window-days") + 1], "0")
         self.assertEqual(command[command.index("--active-days") + 1], "0")
         self.assertEqual(command[command.index("--min-games") + 1], "1")
-        for flag in ("--include-bare", "--no-norcal-gate", "--no-decay"):
+        self.assertEqual(command[command.index("--jr-eybl-weight") + 1], "1")
+        for flag in ("--include-bare", "--no-norcal-gate", "--no-decay",
+                     "--no-circuit-floor"):
             self.assertIn(flag, command)
 
     def test_parse_rankings_keeps_thin_samples_and_titles(self):
