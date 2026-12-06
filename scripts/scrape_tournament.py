@@ -71,7 +71,17 @@ def _note(tid, status, **kw):
         pass
 
 
-def scrape_tournament(tid, slug, out_dir="data"):
+def merge_completed_divisions(existing_games, updated_games, completed_division_ids):
+    """Replace successful divisions while preserving failed/untargeted ones."""
+    completed = {str(division_id) for division_id in completed_division_ids}
+    preserved = [game for game in existing_games
+                 if str(game.get("_division_id")) not in completed]
+    return preserved + updated_games
+
+
+def scrape_tournament(tid, slug, out_dir="data", only_divisions=None):
+    only_ids = ({str(value) for value in only_divisions}
+                if only_divisions is not None else None)
     opener = make_opener()
     sched_url = f"{BASE}/{tid}/{slug}/schedule"
     games_url = f"{BASE}/{tid}/{slug}/eventgames"
@@ -95,8 +105,16 @@ def scrape_tournament(tid, slug, out_dir="data"):
           detail=f"{len(divisions)} divisions listed")
 
     all_games = []
+    completed_divisions = set()
+    if only_ids is not None:
+        available = {str(d["Id"]) for d in divisions}
+        missing = only_ids - available
+        if missing:
+            raise ValueError(f"divisions not found for {tid}: {sorted(missing)}")
     slowed = False
     for d in divisions:
+        if only_ids is not None and str(d["Id"]) not in only_ids:
+            continue
         time.sleep(RATE_LIMIT_SECONDS * (2 if slowed else 1))
         raw = None
         for attempt in range(BACKOFF_MAX_RETRIES + 1):
@@ -135,6 +153,15 @@ def scrape_tournament(tid, slug, out_dir="data"):
                 g["_division_name"] = d["Name"]
                 g["_day_group"] = grp["Name"]
                 all_games.append(g)
+        completed_divisions.add(d["Id"])
+
+    if only_ids is not None:
+        out = Path(out_dir) / f"{tid}.json"
+        existing = json.loads(out.read_text())
+        if str(existing.get("tournament_id")) != str(tid):
+            raise ValueError(f"cached event ID mismatch for {tid}")
+        all_games = merge_completed_divisions(
+            existing.get("games", []), all_games, completed_divisions)
 
     payload = {
         "tournament_id": int(tid),
@@ -158,12 +185,15 @@ def scrape_tournament(tid, slug, out_dir="data"):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3:
-        print(__doc__)
-        sys.exit(2)
-    tid = sys.argv[1]
-    slug = sys.argv[2]
-    out_dir = sys.argv[3] if len(sys.argv) > 3 else "data"
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("tournament_id")
+    parser.add_argument("slug")
+    parser.add_argument("out_dir", nargs="?", default="data")
+    parser.add_argument("--division-ids",
+                        help="comma-separated EE division IDs to retry; merge "
+                             "successful divisions into the existing event")
+    args = parser.parse_args()
     try:
         from scrape_state import throttled_since
         remaining = throttled_since("ee")
@@ -174,4 +204,6 @@ if __name__ == "__main__":
             time.sleep(remaining + 5)
     except ImportError:
         pass
-    scrape_tournament(tid, slug, out_dir)
+    only_divisions = (args.division_ids.split(",")
+                      if args.division_ids is not None else None)
+    scrape_tournament(args.tournament_id, args.slug, args.out_dir, only_divisions)
