@@ -17,6 +17,8 @@ python3 scripts/refresh.py run [--no-ee] [--no-bt] [--no-db] [--since=YYYY-MM-DD
 ```
 # Single-tournament scrapes (write data/<id>.json / data/bt_<id>.json / data/fb_<id>.json)
 python3 scripts/scrape_tournament.py <tournament_id> <slug> [out_dir]   # exposureevents
+# Target failed divisions and preserve every other saved division on retry
+python3 scripts/scrape_tournament.py <tournament_id> <slug> data --division-ids=<comma_ids>
 python3 scripts/scrape_bracketteam.py <event_id> [out_dir]              # bracketteam
 python3 scripts/scrape_fastbreak.py <event_id> <slug> [out_dir] [--base-url URL]  # fastbreak
 

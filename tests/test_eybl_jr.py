@@ -71,6 +71,7 @@ class EyblJuniorRankingTests(unittest.TestCase):
             board = (Path(tmp) / "14u.html").read_text()
             payload = json.loads((Path(tmp) / "rankings.json").read_text())
             self.assertTrue((Path(tmp) / "rankings.csv").exists())
+            self.assertNotIn(b"\r\n", (Path(tmp) / "rankings.csv").read_bytes())
         self.assertIn("2026 Jr. EYBL West Rankings", index)
         self.assertIn("not nationwide rankings", index)
         self.assertIn("Program &lt;Two&gt;", board)

@@ -216,7 +216,7 @@ def export_site(rankings, games, out_dir=OUT, displays=None, links=None):
     fields = ["cohort", "rank", "team_id", "score", "record", "tier", "sos",
               "margin", "latest", "vs_ranked", "title_holder", "why"]
     with (out_dir / "rankings.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for row in all_rows:
             writer.writerow({field: row[field] for field in fields})
