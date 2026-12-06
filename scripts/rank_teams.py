@@ -138,6 +138,7 @@ BAND_ORDER = ["national", "up", "gold", "open", "silver", "bronze", "mix"]
 
 
 DEFAULT_WINDOW_DAYS = 365
+JR_EYBL_EVENTS = frozenset({"257749", "257751", "261349"})
 
 
 def is_circuit_event_game(game, circuit_event_ids):
@@ -175,14 +176,43 @@ def filter_title_events(title_map, event_ids):
     return filtered
 
 
-def apply_circuit_tier(games, circuit_event_ids):
-    """Use the national tier for verified shoe-circuit event games only."""
+def jr_eybl_season_eligible(games, jr_eybl_event_ids, non_norcal_event_ids,
+                            require_local=True):
+    """Allow a season entry only for exact-cohort, locally linked participants."""
+    if not any(is_circuit_event_game(game, jr_eybl_event_ids) for game in games):
+        return False
+    return not require_local or any(
+        str(game[4]) not in non_norcal_event_ids
+        and not is_circuit_event_game(game, jr_eybl_event_ids)
+        for game in games)
+
+
+def apply_circuit_tier(games, circuit_event_ids, jr_eybl_event_ids=frozenset(),
+                       jr_eybl_weight=1.0):
+    """Weight verified circuit games nationally, with a Jr. EYBL premium."""
     result = []
     for game in games:
         if is_circuit_event_game(game, circuit_event_ids):
-            game = game[:2] + (tier_of("national")[1], "national") + game[4:]
+            weight = tier_of("national")[1]
+            if is_circuit_event_game(game, jr_eybl_event_ids):
+                weight *= jr_eybl_weight
+            game = game[:2] + (weight, "national") + game[4:]
         result.append(game)
     return result
+
+
+def participation_floor_score(games, circuit_event_ids, jr_eybl_event_ids,
+                              silver_floor, gold_floor, jr_eybl_floor="gold-midpoint"):
+    """Return a participation floor based on full-window circuit evidence."""
+    if any(is_circuit_event_game(game, jr_eybl_event_ids) for game in games):
+        if jr_eybl_floor == "gold":
+            return max(gold_floor, silver_floor)
+        if jr_eybl_floor == "gold-midpoint" and gold_floor > silver_floor:
+            return silver_floor + (gold_floor - silver_floor) / 2
+        return silver_floor
+    if any(is_circuit_event_game(game, circuit_event_ids) for game in games):
+        return silver_floor
+    return 0.0
 
 
 def tier_of(division):
@@ -680,6 +710,18 @@ def main():
                     help="disable the circuit floor (default: a team with "
                          "a game in a vetted shoe circuit cannot rank "
                          "below the best silver-modal team)")
+    ap.add_argument("--jr-eybl-weight", type=float, default=1.25, metavar="MULT",
+                    help="verified Jr. EYBL result premium on top of the "
+                         "circuit national tier (default 1.25; 1 = national only)")
+    ap.add_argument("--jr-eybl-floor", choices=("gold-midpoint", "gold", "silver"),
+                    default="gold-midpoint",
+                    help="full-window Jr. EYBL floor: halfway from best silver "
+                         "toward best gold (default; never below best silver), "
+                         "best gold, or legacy best silver")
+    ap.add_argument("--no-jr-eybl-season-entry", action="store_true",
+                    help="keep the normal activity cutoff for Jr. EYBL "
+                         "participants (default: admit same-cohort season "
+                         "participants with local regular-season evidence)")
     ap.add_argument("--no-norcal-gate", action="store_true",
                     help="rank circuit-only (SoCal) teams too (default: excluded)")
     ap.add_argument("--active-days", type=int, default=60,
@@ -783,10 +825,14 @@ def main():
                     if args.window_days else "")
     ranked, thin = [], []
     team_games = {}
+    team_participation = {}  # full window, before the --last form slice
     inactive = []       # no game anywhere in the last --active-days
     active_elsewhere = []  # played recently, but nothing in-region
+    season_qualified = set()  # Jr. EYBL + local evidence, exact cohort only
     for team_id, program, conf in teams:
         games = games_for_team(cur, team_id, region_cities, gender)
+        team_participation[team_id] = scope_games(
+            games, event_ids, 0, window_floor)
         games = scope_games(games, event_ids, args.last, window_floor)
         if args.active_days:
             # activity is a property of the TEAM: check the unfiltered
@@ -794,7 +840,12 @@ def main():
             # Rocklin but idle near Palo Alto is active, just unsampled).
             allg = games_for_team(cur, team_id, None, gender)
             latest_any = allg[0][0] if allg else ""
-            if not allg or latest_any < cutoff:
+            if (not args.no_jr_eybl_season_entry and jr_eybl_season_eligible(
+                    team_participation[team_id], JR_EYBL_EVENTS,
+                    NON_NORCAL_EVENTS | CIRCUIT_EVENTS,
+                    require_local=not args.no_norcal_gate)):
+                season_qualified.add(team_id)
+            if (not allg or latest_any < cutoff) and team_id not in season_qualified:
                 inactive.append((team_id, len(allg),
                                  latest_any or "never"))
                 continue
@@ -814,7 +865,8 @@ def main():
                 thin.append((team_id, len(games)))
             continue
         if not args.no_circuit_tier:
-            games = apply_circuit_tier(games, CIRCUIT_EVENTS)
+            games = apply_circuit_tier(
+                games, CIRCUIT_EVENTS, JR_EYBL_EVENTS, args.jr_eybl_weight)
         team_games[team_id] = games
 
     # Championship + prestige multipliers ("big-event wins count more").
@@ -1044,7 +1096,8 @@ def main():
         if not event_ids and args.last:
             og = og[:args.last]
         if not args.no_circuit_tier:
-            og = apply_circuit_tier(og, CIRCUIT_EVENTS)
+            og = apply_circuit_tier(
+                og, CIRCUIT_EVENTS, JR_EYBL_EVENTS, args.jr_eybl_weight)
         seed.setdefault(oid, seed_of(og, [1.0] * len(og)) * shrink(len(og)))
         # NB: outside-ranked opponents get title_mult=1 (their titles are
         # out-of-scope) but DO get margin_mult via seed_of.
@@ -1272,33 +1325,36 @@ def main():
                        h2h, len(title_map.get(team_id, []))))
     ranked.sort(key=lambda r: (r[0], r[1], r[2], r[3]), reverse=True)
 
-    # Circuit floor (user-confirmed Nov 2026): selection into a vetted
-    # shoe circuit (Jr. EYBL / 3SSB / 3Stripes) is itself a credential --
-    # a circuit team must rank above any silver team. Applied as a floor
-    # on published score: the max published score among literal
-    # silver-modal teams. NOTE: deliberately NOT the ceiling's
-    # open==silver peer rule -- most local ball is modal-open, so the
-    # peer definition would set the floor near the top of the board and
-    # leapfrog gold teams the user wants to stay ahead ("almost every
-    # gold team"). Runs AFTER the ceiling (membership outranks it by
-    # design) and BEFORE the H2H swaps so direct results still flip
-    # within the band. --no-circuit-floor disables. Records into
-    # CIRCUIT_FLOOR for the Why-line annotation below.
+    # Circuit participation is a credential computed from evidence in the
+    # full time window, before --last drops older games. Other circuits keep
+    # the original literal-silver-modal floor. The user-requested Dec 2026
+    # Jr. EYBL premium goes halfway from literal silver toward literal gold,
+    # never the much broader open==silver ceiling peer group. It runs AFTER
+    # the tier ceiling and BEFORE local H2H swaps. --no-circuit-floor disables.
     CIRCUIT_FLOOR = {}
     if not args.no_circuit_floor and not args.no_sos:
         _pos = {r[5]: i for i, r in enumerate(ranked)}
         _silver_max = 0.0
+        _gold_max = 0.0
         for r in ranked:
-            if modal.get(r[5], "open") == "silver" and r[0] > _silver_max:
+            band = modal.get(r[5], "open")
+            if band == "silver" and r[0] > _silver_max:
                 _silver_max = r[0]
-        if _silver_max > 0:
+            if band == "gold" and r[0] > _gold_max:
+                _gold_max = r[0]
+        if _silver_max > 0 or _gold_max > 0:
             for tid, games in team_games.items():
-                if any(is_circuit_event_game(g, CIRCUIT_EVENTS) for g in games):
-                    i = _pos.get(tid)
-                    if i is not None and ranked[i][0] < _silver_max:
-                        old = ranked[i][0]
-                        ranked[i] = (_silver_max,) + ranked[i][1:]
-                        CIRCUIT_FLOOR[tid] = (old, _silver_max)
+                participation = team_participation.get(tid, games)
+                floor = participation_floor_score(
+                    participation, CIRCUIT_EVENTS, JR_EYBL_EVENTS,
+                    _silver_max, _gold_max, args.jr_eybl_floor)
+                i = _pos.get(tid)
+                if floor > 0 and i is not None and ranked[i][0] < floor:
+                    old = ranked[i][0]
+                    ranked[i] = (floor,) + ranked[i][1:]
+                    is_jr = any(is_circuit_event_game(g, JR_EYBL_EVENTS)
+                                for g in participation)
+                    CIRCUIT_FLOOR[tid] = (old, floor, is_jr)
             ranked.sort(key=lambda r: (r[0], r[1], r[2], r[3]), reverse=True)
 
     # Head-to-head corrections: close scores exchange within two places.
@@ -1525,8 +1581,11 @@ def main():
             tails.append(f"capped at {_flat(CEIL_INFO[tid][0])}"
                          f" clean-best ({CEIL_INFO[tid][1]:.3f})")
         if tid in CIRCUIT_FLOOR:
-            tails.append(f"circuit floor {CIRCUIT_FLOOR[tid][0]:.3f}"
-                         f"→{CIRCUIT_FLOOR[tid][1]:.3f}")
+            floor_kind = ("Jr. EYBL" if CIRCUIT_FLOOR[tid][2] else "circuit")
+            tails.append(f"{floor_kind} floor {CIRCUIT_FLOOR[tid][0]:.3f}"
+                         f"\u2192{CIRCUIT_FLOOR[tid][1]:.3f}")
+        if tid in season_qualified:
+            tails.append("Jr. EYBL season entry")
         try:
             _age = (_date.fromisoformat(today)
                     - _date.fromisoformat(games[0][0][:10])).days
@@ -1574,12 +1633,16 @@ def main():
           f"shrink-k {args.shrink_k} (5g keeps {5/(5+args.shrink_k) if args.shrink_k else 1:.0%}, 15g keeps {15/(15+args.shrink_k) if args.shrink_k else 1:.0%}); "
           f"title x{args.title_bonus if use_title else 0} on champ-bracket wins "
           f"(runner-up final at half) + prestige x{args.prestige_mult if use_prestige else 0} "
-          f"on EVERY win at Made Hoops/G365/OGP events; "
+          f"on qualifying big-event wins; "
+          f"Jr. EYBL national-result premium x{1 if args.no_circuit_tier else args.jr_eybl_weight}; "
+          f"Jr. EYBL participation floor {'off' if args.no_circuit_floor else args.jr_eybl_floor}; "
           f"{n_titled} ranked teams hold titles; "
           f"h2h close-score swaps (max 2 places, band {args.h2h_band if H2H else 0}) "
           f"({len(h2h_swaps)} flips: "
           f"{', '.join(f'{a}>={b}' for a, b in h2h_swaps[:8]) or 'none'})")
-    print(f"# {len(ranked)} ranked, {len(thin)} below min-games, "
+    print(f"# {len(ranked)} ranked "
+          f"({sum(t in team_games for t in season_qualified)} Jr. EYBL season entries), "
+          f"{len(thin)} below min-games, "
           f"{len(inactive)} inactive (no game anywhere in last "
           f"{args.active_days}d), {len(active_elsewhere)} active elsewhere "
           f"(recent games, none in-region) "
@@ -1663,7 +1726,8 @@ def main():
             # Don't show a generic open band in the detail log when the
             # scoring engine used the verified circuit's national tier.
             if not args.no_circuit_tier:
-                full = apply_circuit_tier(full, CIRCUIT_EVENTS)
+                full = apply_circuit_tier(
+                    full, CIRCUIT_EVENTS, JR_EYBL_EVENTS, args.jr_eybl_weight)
             # Presentation only: scores/ranks above used the established game
             # ordering. Convert and sort full-record instants for the UI.
             full = order_games(full)
