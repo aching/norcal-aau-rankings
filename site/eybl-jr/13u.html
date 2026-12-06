@@ -1,0 +1,483 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="13U / 7th Grade 2026 Jr. EYBL West boys rankings from circuit games only">
+<title>13U / 7th Grade Jr. EYBL West Rankings</title><style>
+:root { --bg: #fafafa; --fg: #1a1a1a; --mut: #666; --line: #e2e2e2;
+        --acc: #0b5fff; --gold: #8a6d00; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+       background: var(--bg); color: var(--fg); margin: 0; padding: 0 16px 64px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+header.top { padding: 28px 0 8px; }
+header.top h1 { margin: 0 0 4px; font-size: 26px; }
+header.top p { margin: 4px 0; color: var(--mut); font-size: 14px; }
+nav.tabs { display: flex; gap: 8px; margin: 16px 0 4px; flex-wrap: wrap; }
+nav.tabs a { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px;
+             text-decoration: none; color: var(--fg); background: #fff; font-size: 14px; }
+nav.tabs a.on { background: var(--fg); color: #fff; border-color: var(--fg); }
+.toolbar { display: flex; gap: 12px; align-items: center; margin: 16px 0;
+           flex-wrap: wrap; position: sticky; top: 0; background: var(--bg);
+           padding: 12px 0; z-index: 5; border-bottom: 1px solid var(--line); }
+.toolbar input[type=search] { flex: 1 1 220px; padding: 9px 12px; font-size: 15px;
+           border: 1px solid var(--line); border-radius: 8px; }
+.toolbar select { padding: 9px 10px; font-size: 14px; border: 1px solid var(--line);
+           border-radius: 8px; background: #fff; }
+.toolbar .count { color: var(--mut); font-size: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: #fff; }
+thead th { position: sticky; top: 61px; background: #f2f2f2; cursor: pointer;
+           text-align: left; padding: 9px 8px; border-bottom: 2px solid #ccc;
+           white-space: nowrap; user-select: none; }
+thead th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:hover td { background: #f7faff; }
+td.team { font-weight: 600; white-space: nowrap; }
+td.team a { color: inherit; }
+td.team a:hover { color: var(--acc); }
+.tbadge { display: inline-block; font-size: 10.5px; font-weight: 700;
+          padding: 1px 8px; border-radius: 999px; margin-right: 8px;
+          text-transform: uppercase; letter-spacing: .04em; vertical-align: 1px; }
+.t-national { background: #1a1a1a; color: #ffd700; }
+.t-up { background: #4b2e83; color: #fff; }
+.t-gold { background: #b8860b; color: #fff; }
+.t-silver { background: #6c757d; color: #fff; }
+.t-bronze { background: #8c5a2b; color: #fff; }
+.t-open { background: #e2e2e2; color: #333; }
+.badge { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px;
+         background: #eee; margin-left: 6px; vertical-align: 1px; }
+.badge.t { background: #fff3bf; color: var(--gold); border: 1px solid #e6cf5c; }
+ul.why { margin: 2px 0; padding-left: 18px; }
+ul.why li { margin: 1px 0; }
+.detail-head { background: #fff; border: 1px solid var(--line); border-radius: 12px;
+          padding: 20px 24px; margin: 16px 0; }
+.detail-head h2 { margin: 0 0 4px; font-size: 22px; }
+.detail-head .sub { color: var(--mut); font-size: 14px; margin: 0; }
+.aliases summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+.confidence { font-size: 14px; margin: 7px 0; }
+.confidence strong { margin-right: 0.35em; }
+.confidence-high strong { color: #267046; }
+.confidence-medium strong { color: #7d6311; }
+.confidence-low strong { color: #a04d15; }
+.confidence-note { display: block; color: var(--mut); font-size: 12px; margin-top: 3px; }
+.aliases p, .aliases li { font-size: 14px; }
+.team-meta { display: block; color: var(--mut); font-size: 12px;
+             font-weight: 400; margin-top: 2px; white-space: normal; }
+.heading-meta { color: var(--mut); font-size: .72em; font-weight: 400; }
+dl.team-identity { display: grid; grid-template-columns: max-content 1fr;
+                   gap: 6px 18px; margin: 8px 0; font-size: 14px; }
+dl.team-identity dt { color: var(--mut); }
+dl.team-identity dd { margin: 0; }
+.identity-varies { display: block; color: var(--mut); font-size: 12px; }
+table.detail { font-size: 13.5px; }
+button.time-sort { background: none; border: 0; padding: 0; font: inherit;
+                   color: inherit; text-decoration: underline; cursor: pointer; }
+button.time-sort:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+td[data-cell] { white-space: nowrap; }
+td.w { font-weight: 700; color: #0a7a2e; }
+td.l { font-weight: 700; color: #b3261e; }
+.back { display: inline-block; margin-top: 4px; font-size: 14px; }
+section.note { margin-top: 28px; }
+section.note h2 { font-size: 17px; margin-bottom: 6px; }
+section.note p, section.note li { font-size: 14px; }
+footer.gen { margin-top: 32px; color: var(--mut); font-size: 12.5px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+         gap: 16px; margin-top: 20px; }
+.cards a { display: block; background: #fff; border: 1px solid var(--line);
+           border-radius: 12px; padding: 20px; text-decoration: none; color: var(--fg); }
+.cards a:hover { border-color: var(--acc); }
+.cards h2 { margin: 0 0 6px; font-size: 20px; }
+.cards p { margin: 4px 0; color: var(--mut); font-size: 14px; }
+.cards .big { font-size: 30px; font-weight: 700; }
+/* MOBILE */
+@media (max-width: 700px) {
+  body { padding: 0 10px 48px; }
+  header.top h1 { font-size: 22px; }
+  .toolbar { position: static; }
+  /* board tables: scroll sideways, keep key columns (#, Team, Score, W-L, Tier, STRK, L10) */
+  table:not(.detail) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12.5px; }
+  table:not(.detail) thead th { top: 0; padding: 7px 6px; }
+  table:not(.detail) tbody td { padding: 7px 6px; }
+  table:not(.detail) th:nth-child(6), table:not(.detail) td:nth-child(6),
+  table:not(.detail) th:nth-child(7), table:not(.detail) td:nth-child(7),
+  table:not(.detail) th:nth-child(8), table:not(.detail) td:nth-child(8),
+  table:not(.detail) th:nth-child(11), table:not(.detail) td:nth-child(11),
+  table:not(.detail) th:nth-child(12), table:not(.detail) td:nth-child(12),
+  table:not(.detail) th:nth-child(13), table:not(.detail) td:nth-child(13) { display: none; }
+  td.team { white-space: normal; }
+  /* team detail tables: scroll sideways */
+  table.detail { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12px; }
+  table.detail thead th { top: 0; }
+  .detail-head { padding: 16px; }
+  .detail-head h2 { font-size: 19px; }
+}
+/* /MOBILE */
+
+main{max-width:1500px;margin:auto}.intro,.method{color:var(--mut);line-height:1.6}
+.coverage{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.coverage span{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.board-tools{display:flex;align-items:center;gap:12px;margin:16px 0}.board-tools input{flex:1 1 240px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.board-tools span{color:var(--mut);font-size:14px}.table-wrap{overflow:auto}table.rankings{min-width:1050px}
+table.rankings th{cursor:default;position:static}table.rankings td:nth-child(1),table.rankings td:nth-child(3),table.rankings td:nth-child(5),table.rankings td:nth-child(6){white-space:nowrap}
+.source-list li{margin:5px 0}.method{margin:18px 0}.method summary{cursor:pointer;color:var(--fg);font-weight:600}
+@media(max-width:700px){.board-tools{align-items:flex-start;flex-direction:column}.board-tools input{width:100%;flex:auto}.coverage{gap:8px}}
+</style></head>
+<body><div class="wrap"><nav class="tabs"><a href="../index.html">NorCal Rankings</a><a href="./">Jr. EYBL West</a><a href="12u.html">12U / 6th</a><a href="13u.html" class="on">13U / 7th</a><a href="14u.html">14U / 8th</a><a href="../circuits/">Circuit Results</a></nav><main><header class="top"><h1>13U / 7th Grade Jr. EYBL West Rankings</h1>
+<p>2026 boys circuit-only form · 55 teams · generated 2026-12-05</p></header>
+<details class="method" open><summary>Coverage &amp; methodology</summary>
+<p>These are <strong>2026 Jr. EYBL West rankings, not nationwide rankings</strong>.
+Every team with at least one final in the selected events is included in its age group;
+there is no NorCal membership, recent-activity, or four-game minimum. Only these Jr. EYBL
+results count—local tournaments and other circuits do not. Source archive: 489 rows,
+475 finals across 6th, 7th, and 8th grade.</p>
+<p>The score uses the same opponent-adjusted form model as the NorCal boards. All selected games
+are used with no recency decay. Thin samples remain visible and are discounted by n/(n+8);
+championship and event-prestige credit are retained. Rank confidence is not a calibrated
+placement probability. Team names resolve to existing NorCal profiles only where the identity
+and age group match.</p><ul class="source-list"><li><a href="https://basketball.exposureevents.com/257749/2026-jr-eybl-open-west-session-1/schedule">2026 Jr. EYBL Open West (Session 1)</a>: 201 final games</li><li><a href="https://basketball.exposureevents.com/257751/2026-jr-eybl-open-west-session-2/schedule">2026 Jr. EYBL Open West (Session 2)</a>: 146 final games</li><li><a href="https://basketball.exposureevents.com/261349/2026-jr-eybl-west/schedule">2026 Jr. EYBL - West</a>: 128 final games</li></ul></details><div class="coverage"><span><strong>55</strong> ranked teams</span><span><strong>162</strong> age-group finals</span><span>All final-game participants included</span></div>
+<div class="board-tools"><input id="team-search" type="search" placeholder="Search team, club, coach, or alias" aria-label="Search Jr. EYBL teams"><span id="visible-count"></span></div>
+<div class="table-wrap"><table class="rankings"><thead><tr><th>#</th><th>Team</th><th>Score</th><th>W-L</th><th>SOS</th><th>Margin</th><th>Latest</th><th>Head-to-head</th><th>Why</th></tr></thead>
+<tbody id="ranking-body"><tr data-search="frohlich sports academy:7th frohlich sports academy frohlich sports academy:7th
+frohlich sports academy
+frohlich sports academy
+frohlich sports academy"><td class="num">1</td>
+<td class="team"><a href="../teams/13u/frohlich-sports-academy-7th.html">Frohlich Sports Academy</a></td><td class="num">0.192</td><td>5-0 (last 5)</td>
+<td>0.328</td><td>+29.8</td><td>2026-04-19</td>
+<td>beat #5Dynasty 2026-04-19; beat #9Oakland Soldiers 2026-04-19</td><td><ul class="why"><li>Form 5-0 in-band (national, 5-0 overall); 38% sample kept (5g)</li><li>Best win #5 Dynasty 54-35 (4/19, national)</li><li>Unbeaten: biggest win #50 VC Elite 68-21 (4/18)</li><li>Schedule national-leaning (national5), sos 0.328, no ghosts</li><li>Margin biggest +47 (window +29.8)</li><li>latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="az phenoms:7th az phenoms az phenoms:7th
+az phenoms
+az phenoms
+az phenoms
+az phenoms"><td class="num">2</td>
+<td class="team"><a href="../teams/13u/az-phenoms-7th.html">AZ PHENOMS <span class="badge t">T</span></a></td><td class="num">0.182</td><td>7-1 (last 8)</td>
+<td>0.380</td><td>+23.5</td><td>2026-05-17</td>
+<td>beat #15Paul George Elite Blue 2026-05-16; beat #51NW MAGIC 7TH PURPLE 2026-05-15</td><td><ul class="why"><li>Form 7-1 in-band (national, 7-1 overall); 50% sample kept (8g)</li><li>Best win #8 INLAND EMPIRE RIZE 69-27 (4/17, national)</li><li>Hardest test lost to #5 Dynasty 48-52 (5/17)</li><li>Schedule national-leaning (national8), sos 0.380, no ghosts</li><li>Margin biggest +60 / closest -4 (window +23.5)</li><li>champ Jr. Open 7th Grade (2026); latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="paul george elite:7th paul george elite paul george elite:7th
+paul george elite
+paul george elite
+paul george elite"><td class="num">3</td>
+<td class="team"><a href="../teams/13u/paul-george-elite-7th.html">Paul George Elite</a></td><td class="num">0.181</td><td>8-0 (last 8)</td>
+<td>0.223</td><td>+19.2</td><td>2026-05-17</td>
+<td>beat #34UPLAY West 2026-05-17; beat #45Team DTermined Red 2026-05-16</td><td><ul class="why"><li>Form 8-0 in-band (national, 8-0 overall); 50% sample kept (8g)</li><li>Best win #7 Oakland Soldiers Camo 69-55 (4/19, national)</li><li>Unbeaten: biggest win #47 Pluto Prospects 65-11 (4/17)</li><li>Schedule national-leaning (national8), sos 0.223, no ghosts</li><li>Margin biggest +54 (window +19.2)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="team dtermined:7th team dtermined team dtermined:7th
+team dtermined
+team dtermined
+team dtermined"><td class="num">4</td>
+<td class="team"><a href="../teams/13u/team-dtermined-7th.html">Team DTermined</a></td><td class="num">0.180</td><td>8-0 (last 8)</td>
+<td>0.199</td><td>+15.8</td><td>2026-05-17</td>
+<td>beat #6Utah Prospects 2026-05-17; beat #44Oakland Soldiers Navy 2026-05-16</td><td><ul class="why"><li>Form 8-0 in-band (national, 8-0 overall); 50% sample kept (8g)</li><li>Best win #6 Utah Prospects 52-50 (5/17, national)</li><li>Unbeaten: biggest win #47 Pluto Prospects 79-50 (4/18)</li><li>Schedule national-leaning (national8), sos 0.199, no ghosts</li><li>Margin biggest +29 (window +15.8)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="dynasty:7th dynasty dynasty:7th
+dynasty
+dynasty
+dynasty"><td class="num">5</td>
+<td class="team"><a href="../teams/13u/dynasty-7th.html">Dynasty</a></td><td class="num">0.155</td><td>7-1 (last 8)</td>
+<td>0.407</td><td>+14.5</td><td>2026-05-17</td>
+<td>beat #2AZ PHENOMS 2026-05-17; beat #49Long Beach Soldiers 2026-05-16</td><td><ul class="why"><li>Form 7-1 in-band (national, 7-1 overall); 50% sample kept (8g)</li><li>Best win #2 AZ PHENOMS 52-48 (5/17, national)</li><li>Hardest test lost to #1 Frohlich Sports Academy 35-54 (4/19)</li><li>Schedule national-leaning (national8), sos 0.407, no ghosts</li><li>Margin biggest +40 / closest -19 (window +14.5)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="utah prospects:7th utah prospects utah prospects:7th
+utah prospects
+utah prospects
+utah prospects"><td class="num">6</td>
+<td class="team"><a href="../teams/13u/utah-prospects-7th.html">Utah Prospects</a></td><td class="num">0.140</td><td>7-1 (last 8)</td>
+<td>0.215</td><td>+17.8</td><td>2026-05-17</td>
+<td>beat #47Pluto Prospects 2026-05-16; beat #30Genesis Basketball 2026-05-16</td><td><ul class="why"><li>Form 7-1 in-band (national, 7-1 overall); 50% sample kept (8g)</li><li>Best win #13 Team WhyNot 49-44 (4/18, national)</li><li>Hardest test lost to #4 Team DTermined 50-52 (5/17)</li><li>Schedule national-leaning (national8), sos 0.215, no ghosts</li><li>Margin biggest +42 / closest -2 (window +17.8)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="oakland soldiers camo:7th oakland soldiers camo oakland soldiers camo:7th
+oakland soldiers camo
+oakland soldiers camo
+oakland soldiers camo"><td class="num">7</td>
+<td class="team"><a href="../teams/13u/oakland-soldiers-camo-7th.html">Oakland Soldiers Camo</a></td><td class="num">0.126</td><td>7-1 (last 8)</td>
+<td>0.258</td><td>+7.1</td><td>2026-05-17</td>
+<td>beat #25Rose City Rebels 2026-05-17; beat #18NW Sports In Action 2026-05-16</td><td><ul class="why"><li>Form 7-1 in-band (national, 7-1 overall); 50% sample kept (8g)</li><li>Best win #17 Arizona Unity 48-40 (4/18, national)</li><li>Hardest test lost to #3 Paul George Elite 55-69 (4/19)</li><li>Schedule national-leaning (national8), sos 0.258, no ghosts</li><li>Margin biggest +25 / closest -14 (window +7.1)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="inland empire rize:7th inland empire rize inland empire rize:7th
+inland empire rize
+inland empire rize
+inland empire rize"><td class="num">8</td>
+<td class="team"><a href="../teams/13u/inland-empire-rize-7th.html">INLAND EMPIRE RIZE <span class="badge t">T</span></a></td><td class="num">0.119</td><td>4-1 (last 5)</td>
+<td>0.425</td><td>+5.4</td><td>2026-04-19</td>
+<td>beat #31Colorado Magic 2026-04-19; beat #20Team Oregon 2026-04-19</td><td><ul class="why"><li>Form 4-1 in-band (national, 4-1 overall); 38% sample kept (5g)</li><li>Best win #12 Gamespeed 49-40 (4/18, national)</li><li>Hardest test lost to #2 AZ Phenoms 27-69 (4/17)</li><li>Schedule national-leaning (national5), sos 0.425, no ghosts</li><li>Margin biggest +26 / closest -42 (window +5.4)</li><li>champ Jr. Open 7th Grade (2026); latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="oakland soldiers:7th oakland soldiers oakland soldiers:7th
+oakland soldiers
+oakland soldiers
+oakland soldiers"><td class="num">9</td>
+<td class="team"><a href="../teams/13u/oakland-soldiers-7th.html">Oakland Soldiers</a></td><td class="num">0.111</td><td>6-2 (last 8)</td>
+<td>0.243</td><td>+12.9</td><td>2026-05-16</td>
+<td>beat #26AZ Unity SEB 2026-05-16; beat #41Golden Gators 2026-05-15</td><td><ul class="why"><li>Form 6-2 in-band (national, 6-2 overall); 50% sample kept (8g)</li><li>Best win #27 Vegas Nation 53-38 (4/19, national)</li><li>Hardest test lost to #1 Frohlich Sports Academy 35-67 (4/19)</li><li>Schedule national-leaning (national8), sos 0.243, no ghosts</li><li>Margin biggest +50 / closest -2 (window +12.9)</li><li>latest 5/16 (203d ago)</li></ul></td></tr><tr data-search="city stars 2031 nationals:7th city stars 2031 nationals city stars 2031 nationals:7th
+city stars 2031 nationals
+city stars 2031 nationals
+city stars 2031 nationals"><td class="num">10</td>
+<td class="team"><a href="../teams/13u/city-stars-2031-nationals-7th.html">City Stars 2031 Nationals <span class="badge t">T</span></a></td><td class="num">0.106</td><td>3-1 (last 4)</td>
+<td>0.328</td><td>+11.0</td><td>2026-05-17</td>
+<td>beat #21CM Elite 2026-05-17; beat #49Long Beach Soldiers 2026-05-16</td><td><ul class="why"><li>Form 3-1 in-band (national, 3-1 overall); 33% sample kept (4g)</li><li>Best win #21 CM Elite 44-33 (5/17, national)</li><li>Hardest test lost to #23 GameSpeed Academy 2031 59-63 (5/15)</li><li>Schedule national-leaning (national4), sos 0.328, no ghosts</li><li>Margin biggest +28 / closest -4 (window +11.0)</li><li>champ 7th Grade Boys (2031) (2026); latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="frohlich sports academy 2031:7th frohlich sports academy 2031 frohlich sports academy 2031:7th
+frohlich sports academy 2031
+frohlich sports academy 2031
+frohlich sports academy 2031"><td class="num">11</td>
+<td class="team"><a href="../teams/13u/frohlich-sports-academy-2031-7th.html">Frohlich Sports Academy 2031</a></td><td class="num">0.095</td><td>3-0 (last 3)</td>
+<td>0.269</td><td>+25.5</td><td>2026-05-16</td>
+<td>beat #26AZ Unity SEB 2026-05-16; beat #22Reach &amp; Teach Premier 2026-05-16</td><td><ul class="why"><li>Form 3-0 in-band (national, 3-0 overall); 27% sample kept (3g)</li><li>Best win #22 Reach &amp; Teach Premier 52-33 (5/16, national)</li><li>Unbeaten: biggest win #26 AZ Unity SEB 71-39 (5/16)</li><li>Schedule national-leaning (national3), sos 0.269, no ghosts</li><li>Margin biggest +32 (window +25.5)</li><li>latest 5/16 (203d ago)</li></ul></td></tr><tr data-search="gamespeed:7th gamespeed gamespeed:7th
+gamespeed
+gamespeed
+gamespeed"><td class="num">12</td>
+<td class="team"><a href="../teams/13u/gamespeed-7th.html">Gamespeed <span class="badge t">T</span></a></td><td class="num">0.093</td><td>3-2 (last 5)</td>
+<td>0.405</td><td>+9.4</td><td>2026-04-19</td>
+<td>beat #40City Stars 2026-04-19; beat #46Team 22 2026-04-19</td><td><ul class="why"><li>Form 3-2 in-band (national, 3-2 overall); 38% sample kept (5g)</li><li>Best win #15 Paul George Elite Blue 67-30 (4/17, national)</li><li>Hardest test lost to #2 AZ Phenoms 50-55 (4/18)</li><li>Schedule national-leaning (national5), sos 0.405, no ghosts</li><li>Margin biggest +37 / closest -5 (window +9.4)</li><li>champ Jr. Open 7th Grade (2026); latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="team whynot:7th team whynot team whynot:7th
+team whynot
+team whynot
+team whynot"><td class="num">13</td>
+<td class="team"><a href="../teams/13u/team-whynot-7th.html">Team WhyNot</a></td><td class="num">0.085</td><td>5-3 (last 8)</td>
+<td>0.249</td><td>+4.0</td><td>2026-05-17</td>
+<td>beat #47Pluto Prospects 2026-05-17; beat #43Rotary Style 2026-05-16</td><td><ul class="why"><li>Form 5-3 in-band (national, 5-3 overall); 50% sample kept (8g)</li><li>Best win #28 Vegas Elite 64-59 (4/18, national)</li><li>Hardest test lost to #4 Team DTermined 34-54 (5/16)</li><li>Schedule national-leaning (national8), sos 0.249, no ghosts</li><li>Margin biggest +21 / closest -4 (window +4.0)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="sd sharks elite:7th sd sharks elite sd sharks elite:7th
+sd sharks elite
+sd sharks elite
+sd sharks elite"><td class="num">14</td>
+<td class="team"><a href="../teams/13u/sd-sharks-elite-7th.html">SD Sharks Elite <span class="badge t">T</span></a></td><td class="num">0.083</td><td>3-1 (last 4)</td>
+<td>0.344</td><td>+9.2</td><td>2026-04-19</td>
+<td>beat #36Splash Bay Black 2026-04-19; beat #40City Stars 2026-04-18</td><td><ul class="why"><li>Form 3-1 in-band (national, 3-1 overall); 33% sample kept (4g)</li><li>Best win #31 Colorado Magic 53-38 (4/18, national)</li><li>Hardest test lost to #2 AZ Phenoms 36-48 (4/19)</li><li>Schedule national-leaning (national4), sos 0.344, no ghosts</li><li>Margin biggest +22 / closest -12 (window +9.2)</li><li>runner-up Jr. Open 7th Grade (2026); latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="paul george elite blue:7th paul george elite blue paul george elite blue:7th
+paul george elite blue
+paul george elite blue
+paul george elite blue"><td class="num">15</td>
+<td class="team"><a href="../teams/13u/paul-george-elite-blue-7th.html">Paul George Elite Blue</a></td><td class="num">0.082</td><td>5-3 (last 8)</td>
+<td>0.354</td><td>-3.2</td><td>2026-05-17</td>
+<td>beat #42The PAC Team Oregon 2026-05-17; beat #35SF Work Hard Play Hard 2031 2026-05-16</td><td><ul class="why"><li>Form 5-3 in-band (national, 5-3 overall); 50% sample kept (8g)</li><li>Best win #35 SF Work Hard Play Hard ... 60-48 (5/16, national)</li><li>Hardest test lost to #2 AZ PHENOMS 25-69 (5/16)</li><li>Schedule national-leaning (national8), sos 0.354, no ghosts</li><li>Margin biggest +39 / closest -21 (window -3.2)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="lsba elite:7th lsba elite lsba elite:7th
+lsba elite
+lsba elite
+lsba elite"><td class="num">16</td>
+<td class="team"><a href="../teams/13u/lsba-elite-7th.html">LSBA Elite</a></td><td class="num">0.082</td><td>3-1 (last 4)</td>
+<td>0.226</td><td>+16.5</td><td>2026-04-19</td>
+<td>beat #46Team 22 2026-04-19; beat #55Primo Soldiers 2026-04-18</td><td><ul class="why"><li>Form 3-1 in-band (national, 3-1 overall); 33% sample kept (4g)</li><li>Best win #46 Team 22 56-20 (4/19, national)</li><li>Hardest test lost to #2 AZ Phenoms 58-62 (4/19)</li><li>Schedule national-leaning (national4), sos 0.226, no ghosts</li><li>Margin biggest +36 / closest -4 (window +16.5)</li><li>latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="arizona unity:7th arizona unity arizona unity:7th
+arizona unity
+arizona unity
+arizona unity"><td class="num">17</td>
+<td class="team"><a href="../teams/13u/arizona-unity-7th.html">Arizona Unity</a></td><td class="num">0.080</td><td>5-3 (last 8)</td>
+<td>0.257</td><td>-0.9</td><td>2026-05-17</td>
+<td>beat #18NW Sports In Action 2026-05-17; beat #34UPLAY West 2026-05-16</td><td><ul class="why"><li>Form 5-3 in-band (national, 5-3 overall); 50% sample kept (8g)</li><li>Best win #18 NW Sports In Action 62-49 (5/17, national)</li><li>Hardest test lost to #3 Paul George Elite 53-66 (4/18)</li><li>Schedule national-leaning (national8), sos 0.257, no ghosts</li><li>Margin biggest +13 / closest -8 (window -0.9)</li><li>latest 5/17 (202d ago); h2h swap vs nw sports in action:7th</li></ul></td></tr><tr data-search="nw sports in action:7th nw sports in action nw sports in action:7th
+nw sports in action
+nw sports in action
+nw sports in action"><td class="num">18</td>
+<td class="team"><a href="../teams/13u/nw-sports-in-action-7th.html">NW Sports In Action</a></td><td class="num">0.080</td><td>5-3 (last 8)</td>
+<td>0.273</td><td>+1.1</td><td>2026-05-17</td>
+<td>beat #48Utah Gold 2026-05-15; beat #45Team DTermined Red 2026-04-19</td><td><ul class="why"><li>Form 5-3 in-band (national, 5-3 overall); 50% sample kept (8g)</li><li>Best win #25 Rose City Rebels 50-48 (4/18, national)</li><li>Hardest test lost to #3 Paul George Elite 43-58 (5/16)</li><li>Schedule national-leaning (national8), sos 0.273, no ghosts</li><li>Margin biggest +13 / closest -13 (window +1.1)</li><li>latest 5/17 (202d ago); h2h swap vs arizona unity:7th</li></ul></td></tr><tr data-search="san diego soldiers:7th san diego soldiers san diego soldiers:7th
+san diego soldiers
+san diego soldiers
+san diego soldiers"><td class="num">19</td>
+<td class="team"><a href="../teams/13u/san-diego-soldiers-7th.html">San Diego Soldiers</a></td><td class="num">0.079</td><td>3-1 (last 4)</td>
+<td>0.324</td><td>+13.0</td><td>2026-04-19</td>
+<td>beat #26AZ Unity SEB 2026-04-19; beat #32SF Work Hard Play Hard 2026-04-18</td><td><ul class="why"><li>Form 3-1 in-band (national, 3-1 overall); 33% sample kept (4g)</li><li>Best win #32 SF Work Hard Play Hard 57-36 (4/18, national)</li><li>Hardest test lost to #5 Dynasty 45-53 (4/18)</li><li>Schedule national-leaning (national4), sos 0.324, no ghosts</li><li>Margin biggest +33 / closest -8 (window +13.0)</li><li>latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="team oregon:7th team oregon team oregon:7th
+team oregon
+team oregon
+team oregon"><td class="num">20</td>
+<td class="team"><a href="../teams/13u/team-oregon-7th.html">Team Oregon</a></td><td class="num">0.075</td><td>3-1 (last 4)</td>
+<td>0.225</td><td>+6.2</td><td>2026-04-19</td>
+<td>beat #49Long Beach Soldiers 2026-04-18; beat #55Primo Soldiers 2026-04-18</td><td><ul class="why"><li>Form 3-1 in-band (national, 3-1 overall); 33% sample kept (4g)</li><li>Best win #46 Team 22 37-34 (4/17, national)</li><li>Hardest test lost to #8 INLAND EMPIRE RIZE 34-47 (4/19)</li><li>Schedule national-leaning (national4), sos 0.225, no ghosts</li><li>Margin biggest +22 / closest -13 (window +6.2)</li><li>latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="cm elite:7th cm elite cm elite:7th
+cm elite
+cm elite
+cm elite"><td class="num">21</td>
+<td class="team"><a href="../teams/13u/cm-elite-7th.html">CM Elite <span class="badge t">T</span></a></td><td class="num">0.075</td><td>2-2 (last 4)</td>
+<td>0.324</td><td>+8.0</td><td>2026-05-17</td>
+<td>beat #33Team DTermined White 2026-05-16; beat #51NW MAGIC 7TH PURPLE 2026-05-16</td><td><ul class="why"><li>Form 2-2 in-band (national, 2-2 overall); 33% sample kept (4g)</li><li>Best win #33 Team DTermined White 52-35 (5/16, national)</li><li>Hardest test lost to #10 City Stars 2031 Nationals 33-44 (5/17)</li><li>Schedule national-leaning (national4), sos 0.324, no ghosts</li><li>Margin biggest +38 / closest -11 (window +8.0)</li><li>runner-up 7th Grade Boys (2031) (2026); latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="reach &amp; teach premier:7th reach &amp; teach premier reach &amp; teach premier:7th
+reach &amp; teach premier
+reach &amp; teach premier
+reach &amp; teach premier"><td class="num">22</td>
+<td class="team"><a href="../teams/13u/reach-teach-premier-7th.html">Reach &amp; Teach Premier</a></td><td class="num">0.073</td><td>3-2 (last 5)</td>
+<td>0.343</td><td>+5.0</td><td>2026-05-17</td>
+<td>beat #42The PAC Team Oregon 2026-05-17; beat #9Oakland Soldiers 2026-05-16</td><td><ul class="why"><li>Form 3-2 in-band (national, 3-2 overall); 38% sample kept (5g)</li><li>Best win #9 Oakland Soldiers 46-44 (5/16, national)</li><li>Hardest test lost to #11 Frohlich Sports Academy... 33-52 (5/16)</li><li>Schedule national-leaning (national5), sos 0.343, no ghosts</li><li>Margin biggest +32 / closest -5 (window +5.0)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="gamespeed academy 2031:7th gamespeed academy 2031 gamespeed academy 2031:7th
+gamespeed academy 2031
+gamespeed academy 2031
+gamespeed academy 2031"><td class="num">23</td>
+<td class="team"><a href="../teams/13u/gamespeed-academy-2031-7th.html">GameSpeed Academy 2031</a></td><td class="num">0.072</td><td>2-1 (last 3)</td>
+<td>0.546</td><td>+2.7</td><td>2026-05-16</td>
+<td>beat #35SF Work Hard Play Hard 2031 2026-05-16; beat #10City Stars 2031 Nationals 2026-05-15</td><td><ul class="why"><li>Form 2-1 in-band (national, 2-1 overall); 27% sample kept (3g)</li><li>Best win #10 City Stars 2031 Nationals 63-59 (5/15, national)</li><li>Hardest test lost to #5 Dynasty 52-60 (5/16)</li><li>Schedule national-leaning (national3), sos 0.546, no ghosts</li><li>Margin biggest +12 / closest -8 (window +2.7)</li><li>latest 5/16 (203d ago)</li></ul></td></tr><tr data-search="reach &amp; teach:7th reach &amp; teach reach &amp; teach:7th
+reach &amp; teach
+reach &amp; teach
+reach &amp; teach"><td class="num">24</td>
+<td class="team"><a href="../teams/13u/reach-teach-7th.html">Reach &amp; Teach</a></td><td class="num">0.071</td><td>3-1 (last 4)</td>
+<td>0.288</td><td>+3.8</td><td>2026-04-19</td>
+<td>beat #27Vegas Nation 2026-04-19; beat #38San Diego Soldiers Blue 2026-04-18</td><td><ul class="why"><li>Form 3-1 in-band (national, 3-1 overall); 33% sample kept (4g)</li><li>Best win #27 Vegas Nation 37-21 (4/19, national)</li><li>Hardest test lost to #1 Frohlich Sports Academy 52-74 (4/17)</li><li>Schedule national-leaning (national4), sos 0.288, no ghosts</li><li>Margin biggest +16 / closest -22 (window +3.8)</li><li>latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="rose city rebels:7th rose city rebels rose city rebels:7th
+rose city rebels
+rose city rebels
+rose city rebels"><td class="num">25</td>
+<td class="team"><a href="../teams/13u/rose-city-rebels-7th.html">Rose City Rebels</a></td><td class="num">0.071</td><td>4-4 (last 8)</td>
+<td>0.257</td><td>+2.9</td><td>2026-05-17</td>
+<td>beat #48Utah Gold 2026-05-16; beat #17Arizona Unity 2026-05-16</td><td><ul class="why"><li>Form 4-4 in-band (national, 4-4 overall); 50% sample kept (8g)</li><li>Best win #17 Arizona Unity 66-42 (5/16, national)</li><li>Hardest test lost to #3 Paul George Elite 62-64 (5/15)</li><li>Schedule national-leaning (national8), sos 0.257, no ghosts</li><li>Margin biggest +24 / closest -2 (window +2.9)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="az unity seb:7th az unity seb az unity seb:7th
+az unity seb
+az unity seb
+az unity seb"><td class="num">26</td>
+<td class="team"><a href="../teams/13u/az-unity-seb-7th.html">AZ Unity SEB</a></td><td class="num">0.068</td><td>4-5 (last 9)</td>
+<td>0.357</td><td>+6.1</td><td>2026-05-17</td>
+<td>beat #27Vegas Nation 2026-05-15; beat #33Team DTermined White 2026-04-19</td><td><ul class="why"><li>Form 4-5 in-band (national, 4-5 overall); 53% sample kept (9g)</li><li>Best win #27 Vegas Nation 62-38 (5/15, national)</li><li>Hardest test lost to #1 Frohlich Sports Academy 40-69 (4/18)</li><li>Schedule national-leaning (national9), sos 0.357, no ghosts</li><li>Margin biggest +33 / closest -6 (window +6.1)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="vegas nation:7th vegas nation vegas nation:7th
+vegas nation
+vegas nation
+vegas nation"><td class="num">27</td>
+<td class="team"><a href="../teams/13u/vegas-nation-7th.html">Vegas Nation</a></td><td class="num">0.067</td><td>4-4 (last 8)</td>
+<td>0.180</td><td>-2.2</td><td>2026-05-16</td>
+<td>beat #51NW MAGIC 7TH PURPLE 2026-05-16; beat #37Team 22 - 2031 2026-05-16</td><td><ul class="why"><li>Form 4-4 in-band (national, 4-4 overall); 50% sample kept (8g)</li><li>Best win #37 Team 22 - 2031 51-43 (5/16, national)</li><li>Hardest test lost to #9 Oakland Soldiers 38-53 (4/19)</li><li>Schedule national-leaning (national8), sos 0.180, no ghosts</li><li>Margin biggest +29 / closest -15 (window -2.2)</li><li>latest 5/16 (203d ago)</li></ul></td></tr><tr data-search="vegas elite:7th vegas elite vegas elite:7th
+vegas elite
+vegas elite
+vegas elite"><td class="num">28</td>
+<td class="team"><a href="../teams/13u/vegas-elite-7th.html">Vegas Elite</a></td><td class="num">0.063</td><td>4-4 (last 8)</td>
+<td>0.266</td><td>+1.2</td><td>2026-05-17</td>
+<td>beat #43Rotary Style 2026-05-17; beat #30Genesis Basketball 2026-05-16</td><td><ul class="why"><li>Form 4-4 in-band (national, 4-4 overall); 50% sample kept (8g)</li><li>Best win #30 Genesis Basketball 52-51 (5/16, national)</li><li>Hardest test lost to #4 Team DTermined 63-65 (5/15)</li><li>Schedule national-leaning (national8), sos 0.266, no ghosts</li><li>Margin biggest +40 / closest -2 (window +1.2)</li><li>latest 5/17 (202d ago); h2h swap vs genesis basketball:7th</li></ul></td></tr><tr data-search="vegas elite gold:7th vegas elite gold vegas elite gold:7th
+vegas elite gold
+vegas elite gold
+vegas elite gold"><td class="num">29</td>
+<td class="team"><a href="../teams/13u/vegas-elite-gold-7th.html">Vegas Elite Gold</a></td><td class="num">0.059</td><td>3-1 (last 4)</td>
+<td>0.353</td><td>-5.0</td><td>2026-05-17</td>
+<td>beat #22Reach &amp; Teach Premier 2026-05-17; beat #42The PAC Team Oregon 2026-05-16</td><td><ul class="why"><li>Form 3-1 in-band (national, 3-1 overall); 33% sample kept (4g)</li><li>Best win #22 Reach &amp; Teach Premier 34-29 (5/17, national)</li><li>Hardest test lost to #5 Dynasty 30-61 (5/16)</li><li>Schedule national-leaning (national4), sos 0.353, no ghosts</li><li>Margin biggest +5 / closest -31 (window -5.0)</li><li>latest 5/17 (202d ago); h2h swap vs colorado magic:7th</li></ul></td></tr><tr data-search="genesis basketball:7th genesis basketball genesis basketball:7th
+genesis basketball
+genesis basketball
+genesis basketball"><td class="num">30</td>
+<td class="team"><a href="../teams/13u/genesis-basketball-7th.html">Genesis Basketball</a></td><td class="num">0.065</td><td>4-4 (last 8)</td>
+<td>0.281</td><td>+0.2</td><td>2026-05-17</td>
+<td>beat #44Oakland Soldiers Navy 2026-05-17; beat #13Team WhyNot 2026-05-15</td><td><ul class="why"><li>Form 4-4 in-band (national, 4-4 overall); 50% sample kept (8g)</li><li>Best win #13 Team WhyNot 47-43 (5/15, national)</li><li>Hardest test lost to #4 Team DTermined 33-56 (4/18)</li><li>Schedule national-leaning (national8), sos 0.281, no ghosts</li><li>Margin biggest +20 / closest -1 (window +0.2)</li><li>latest 5/17 (202d ago); h2h swap vs vegas elite:7th</li></ul></td></tr><tr data-search="colorado magic:7th colorado magic colorado magic:7th
+colorado magic
+colorado magic
+colorado magic"><td class="num">31</td>
+<td class="team"><a href="../teams/13u/colorado-magic-7th.html">Colorado Magic <span class="badge t">T</span></a></td><td class="num">0.063</td><td>4-4 (last 8)</td>
+<td>0.375</td><td>-1.2</td><td>2026-05-17</td>
+<td>beat #33Team DTermined White 2026-05-17; beat #36Splash Bay Black 2026-05-16</td><td><ul class="why"><li>Form 4-4 in-band (national, 4-4 overall); 50% sample kept (8g)</li><li>Best win #33 Team DTermined White 60-48 (5/17, national)</li><li>Hardest test lost to #10 City Stars 2031 Nationals 46-55 (5/16)</li><li>Schedule national-leaning (national8), sos 0.375, no ghosts</li><li>Margin biggest +15 / closest -3 (window -1.2)</li><li>runner-up Jr. Open 7th Grade (2026); latest 5/17 (202d ago); h2h swap vs vegas elite gold:7th</li></ul></td></tr><tr data-search="sf work hard play hard:7th sf work hard play hard sf work hard play hard:7th
+sf work hard play hard
+sf work hard play hard
+sf work hard play hard"><td class="num">32</td>
+<td class="team"><a href="../teams/13u/sf-work-hard-play-hard-7th.html">SF Work Hard Play Hard</a></td><td class="num">0.052</td><td>2-2 (last 4)</td>
+<td>0.301</td><td>+7.8</td><td>2026-04-19</td>
+<td>beat #53NW Magic 2026-04-19; beat #39Compton Lightning 2026-04-18</td><td><ul class="why"><li>Form 2-2 in-band (national, 2-2 overall); 33% sample kept (4g)</li><li>Best win #39 Compton Lightning 66-40 (4/18, national)</li><li>Hardest test lost to #5 Dynasty 42-55 (4/17)</li><li>Schedule national-leaning (national4), sos 0.301, no ghosts</li><li>Margin biggest +39 / closest -13 (window +7.8)</li><li>latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="team dtermined white:7th team dtermined white team dtermined white:7th
+team dtermined white
+team dtermined white
+team dtermined white"><td class="num">33</td>
+<td class="team"><a href="../teams/13u/team-dtermined-white-7th.html">Team DTermined White</a></td><td class="num">0.051</td><td>3-5 (last 8)</td>
+<td>0.245</td><td>+5.2</td><td>2026-05-17</td>
+<td>beat #52Level Up Hoops Academy 2026-04-19; beat #53NW Magic 2026-04-18</td><td><ul class="why"><li>Form 3-5 in-band (national, 3-5 overall); 50% sample kept (8g)</li><li>Best win #27 Vegas Nation 56-14 (4/17, national)</li><li>Hardest test lost to #21 CM Elite 35-52 (5/16)</li><li>Schedule national-leaning (national8), sos 0.245, no ghosts</li><li>Margin biggest +42 / closest -1 (window +5.2)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="uplay west:7th uplay west uplay west:7th
+uplay west
+uplay west
+uplay west"><td class="num">34</td>
+<td class="team"><a href="../teams/13u/uplay-west-7th.html">UPLAY West</a></td><td class="num">0.048</td><td>3-5 (last 8)</td>
+<td>0.290</td><td>+3.6</td><td>2026-05-17</td>
+<td>beat #48Utah Gold 2026-05-16; beat #25Rose City Rebels 2026-04-19</td><td><ul class="why"><li>Form 3-5 in-band (national, 3-5 overall); 50% sample kept (8g)</li><li>Best win #25 Rose City Rebels 61-26 (4/19, national)</li><li>Hardest test lost to #3 Paul George Elite 60-64 (5/17)</li><li>Schedule national-leaning (national8), sos 0.290, no ghosts</li><li>Margin biggest +35 / closest -1 (window +3.6)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="sf work hard play hard 2031:7th sf work hard play hard 2031 sf work hard play hard 2031:7th
+sf work hard play hard 2031
+sf work hard play hard 2031
+sf work hard play hard 2031"><td class="num">35</td>
+<td class="team"><a href="../teams/13u/sf-work-hard-play-hard-2031-7th.html">SF Work Hard Play Hard 2031</a></td><td class="num">0.039</td><td>2-2 (last 4)</td>
+<td>0.398</td><td>-4.0</td><td>2026-05-17</td>
+<td>beat #26AZ Unity SEB 2026-05-17; beat #21CM Elite 2026-05-15</td><td><ul class="why"><li>Form 2-2 in-band (national, 2-2 overall); 33% sample kept (4g)</li><li>Best win #21 CM Elite 50-38 (5/15, national)</li><li>Hardest test lost to #23 GameSpeed Academy 2031 46-58 (5/16)</li><li>Schedule national-leaning (national4), sos 0.398, no ghosts</li><li>Margin biggest +12 / closest -12 (window -4.0)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="splash bay black:7th splash bay black splash bay black:7th
+splash bay black
+splash bay black
+splash bay black"><td class="num">36</td>
+<td class="team"><a href="../teams/13u/splash-bay-black-7th.html">Splash Bay Black</a></td><td class="num">0.038</td><td>3-5 (last 8)</td>
+<td>0.210</td><td>-7.5</td><td>2026-05-17</td>
+<td>beat #49Long Beach Soldiers 2026-05-17; beat #37Team 22 - 2031 2026-05-17</td><td><ul class="why"><li>Form 3-5 in-band (national, 3-5 overall); 50% sample kept (8g)</li><li>Best win #37 Team 22 - 2031 52-32 (5/17, national)</li><li>Hardest test lost to #14 SD Sharks Elite 38-50 (4/19)</li><li>Schedule national-leaning (national8), sos 0.210, no ghosts</li><li>Margin biggest +20 / closest -11 (window -7.5)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="team 22 2031:7th team 22 team 22 2031:7th
+team 22
+team 22
+team 22 - 2031"><td class="num">37</td>
+<td class="team"><a href="../teams/13u/team-22-2031-7th.html">Team 22</a></td><td class="num">0.033</td><td>2-3 (last 5)</td>
+<td>0.175</td><td>-7.4</td><td>2026-05-17</td>
+<td>beat #51NW MAGIC 7TH PURPLE 2026-05-17; beat #41Golden Gators 2026-05-16</td><td><ul class="why"><li>Form 2-3 in-band (national, 2-3 overall); 38% sample kept (5g)</li><li>Best win #41 Golden Gators 38-33 (5/16, national)</li><li>Hardest test lost to #22 Reach &amp; Teach Premier 32-64 (5/15)</li><li>Schedule national-leaning (national5), sos 0.175, no ghosts</li><li>Margin biggest +18 / closest -8 (window -7.4)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="san diego soldiers blue:7th san diego soldiers blue san diego soldiers blue:7th
+san diego soldiers blue
+san diego soldiers blue
+san diego soldiers blue"><td class="num">38</td>
+<td class="team"><a href="../teams/13u/san-diego-soldiers-blue-7th.html">San Diego Soldiers Blue</a></td><td class="num">0.023</td><td>1-2 (last 3)</td>
+<td>0.219</td><td>-3.7</td><td>2026-04-19</td>
+<td>beat #52Level Up Hoops Academy 2026-04-19; lost to #24Reach &amp; Teach 2026-04-18</td><td><ul class="why"><li>Form 1-2 in-band (national, 1-2 overall); 27% sample kept (3g)</li><li>Best win #52 Level Up Hoops Academy 56-19 (4/19, national)</li><li>Hardest test lost to #24 Reach &amp; Teach 42-57 (4/18)</li><li>Schedule national-leaning (national3), sos 0.219, no ghosts</li><li>Margin biggest +37 / closest -15 (window -3.7)</li><li>latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="compton lightning:7th compton lightning compton lightning:7th
+compton lightning
+compton lightning
+compton lightning"><td class="num">39</td>
+<td class="team"><a href="../teams/13u/compton-lightning-7th.html">Compton Lightning <span class="badge t">T</span></a></td><td class="num">0.022</td><td>1-3 (last 4)</td>
+<td>0.356</td><td>-23.8</td><td>2026-04-19</td>
+<td>beat #41Golden Gators 2026-04-19; lost to #32SF Work Hard Play Hard 2026-04-18</td><td><ul class="why"><li>Form 1-3 in-band (national, 1-3 overall); 33% sample kept (4g)</li><li>Best win #41 Golden Gators 51-47 (4/19, national)</li><li>Hardest test lost to #5 Dynasty 22-62 (4/18)</li><li>Schedule national-leaning (national4), sos 0.356, no ghosts</li><li>Margin biggest +4 / closest -26 (window -23.8)</li><li>champ Jr. Open 7th Grade (2026); latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="city stars:7th city stars city stars:7th
+city stars
+city stars
+city stars"><td class="num">40</td>
+<td class="team"><a href="../teams/13u/city-stars-7th.html">City Stars <span class="badge t">T</span></a></td><td class="num">0.020</td><td>1-3 (last 4)</td>
+<td>0.361</td><td>+3.2</td><td>2026-04-19</td>
+<td>beat #36Splash Bay Black 2026-04-18; lost to #31Colorado Magic 2026-04-19</td><td><ul class="why"><li>Form 1-3 in-band (national, 1-3 overall); 33% sample kept (4g)</li><li>Best win #36 Splash Bay Black 58-20 (4/18, national)</li><li>Hardest test lost to #12 Gamespeed 43-44 (4/19)</li><li>Schedule national-leaning (national4), sos 0.361, no ghosts</li><li>Margin biggest +38 / closest -1 (window +3.2)</li><li>runner-up Jr. Open 7th Grade (2026); latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="golden gators:7th golden gators golden gators:7th
+golden gators
+golden gators
+golden gators"><td class="num">41</td>
+<td class="team"><a href="../teams/13u/golden-gators-7th.html">Golden Gators <span class="badge t">T</span></a></td><td class="num">0.018</td><td>1-5 (last 6)</td>
+<td>0.286</td><td>-10.3</td><td>2026-05-17</td>
+<td>beat #51NW MAGIC 7TH PURPLE 2026-05-17; lost to #37Team 22 - 2031 2026-05-16</td><td><ul class="why"><li>Form 1-5 in-band (national, 1-5 overall); 43% sample kept (6g)</li><li>Best win #51 NW MAGIC 7TH PURPLE 57-37 (5/17, national)</li><li>Hardest test lost to #2 AZ Phenoms 46-71 (4/18)</li><li>Schedule national-leaning (national6), sos 0.286, no ghosts</li><li>Margin biggest +20 / closest -4 (window -10.3)</li><li>runner-up Jr. Open 7th Grade (2026); latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="the pac team oregon:7th the pac team oregon the pac team oregon:7th
+the pac team oregon
+the pac team oregon
+the pac team oregon"><td class="num">42</td>
+<td class="team"><a href="../teams/13u/the-pac-team-oregon-7th.html">The PAC Team Oregon</a></td><td class="num">0.016</td><td>1-3 (last 4)</td>
+<td>0.307</td><td>-3.2</td><td>2026-05-17</td>
+<td>beat #36Splash Bay Black 2026-05-15; lost to #15Paul George Elite Blue 2026-05-17</td><td><ul class="why"><li>Form 1-3 in-band (national, 1-3 overall); 33% sample kept (4g)</li><li>Best win #36 Splash Bay Black 51-40 (5/15, national)</li><li>Hardest test lost to #22 Reach &amp; Teach Premier 48-63 (5/17)</li><li>Schedule national-leaning (national4), sos 0.307, no ghosts</li><li>Margin biggest +11 / closest -3 (window -3.2)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="rotary style:7th rotary style rotary style:7th
+rotary style
+rotary style
+rotary style"><td class="num">43</td>
+<td class="team"><a href="../teams/13u/rotary-style-7th.html">Rotary Style</a></td><td class="num">0.016</td><td>1-7 (last 8)</td>
+<td>0.282</td><td>-6.1</td><td>2026-05-17</td>
+<td>beat #44Oakland Soldiers Navy 2026-05-16; lost to #28Vegas Elite 2026-05-17</td><td><ul class="why"><li>Form 1-7 in-band (national, 1-7 overall); 50% sample kept (8g)</li><li>Best win #44 Oakland Soldiers Navy 54-45 (5/16, national)</li><li>Hardest test lost to #4 Team DTermined 43-56 (4/19)</li><li>Schedule national-leaning (national8), sos 0.282, no ghosts</li><li>Margin biggest +9 / closest -3 (window -6.1)</li><li>latest 5/17 (202d ago); h2h swap vs oakland soldiers navy:7th</li></ul></td></tr><tr data-search="oakland soldiers navy:7th oakland soldiers navy oakland soldiers navy:7th
+oakland soldiers navy
+oakland soldiers navy
+oakland soldiers navy"><td class="num">44</td>
+<td class="team"><a href="../teams/13u/oakland-soldiers-navy-7th.html">Oakland Soldiers Navy</a></td><td class="num">0.016</td><td>1-7 (last 8)</td>
+<td>0.282</td><td>-13.9</td><td>2026-05-17</td>
+<td>beat #47Pluto Prospects 2026-05-15; lost to #30Genesis Basketball 2026-05-17</td><td><ul class="why"><li>Form 1-7 in-band (national, 1-7 overall); 50% sample kept (8g)</li><li>Best win #47 Pluto Prospects 59-41 (5/15, national)</li><li>Hardest test lost to #4 Team DTermined 45-58 (5/16)</li><li>Schedule national-leaning (national8), sos 0.282, no ghosts</li><li>Margin biggest +18 / closest -9 (window -13.9)</li><li>latest 5/17 (202d ago); h2h swap vs rotary style:7th</li></ul></td></tr><tr data-search="team dtermined red:7th team dtermined red team dtermined red:7th
+team dtermined red
+team dtermined red
+team dtermined red"><td class="num">45</td>
+<td class="team"><a href="../teams/13u/team-dtermined-red-7th.html">Team DTermined Red</a></td><td class="num">0.015</td><td>1-7 (last 8)</td>
+<td>0.324</td><td>-10.4</td><td>2026-05-17</td>
+<td>beat #48Utah Gold 2026-05-17; lost to #7Oakland Soldiers Camo 2026-05-16</td><td><ul class="why"><li>Form 1-7 in-band (national, 1-7 overall); 50% sample kept (8g)</li><li>Best win #48 Utah Gold 42-40 (5/17, national)</li><li>Hardest test lost to #3 Paul George Elite 38-59 (5/16)</li><li>Schedule national-leaning (national8), sos 0.324, no ghosts</li><li>Margin biggest +2 / closest -2 (window -10.4)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="team 22:7th team 22 team 22:7th
+team 22
+team 22
+team 22"><td class="num">46</td>
+<td class="team"><a href="../teams/13u/team-22-7th.html">Team 22</a></td><td class="num">0.014</td><td>1-3 (last 4)</td>
+<td>0.300</td><td>-15.2</td><td>2026-04-19</td>
+<td>beat #49Long Beach Soldiers 2026-04-18; lost to #16LSBA Elite 2026-04-19</td><td><ul class="why"><li>Form 1-3 in-band (national, 1-3 overall); 33% sample kept (4g)</li><li>Best win #49 Long Beach Soldiers 41-40 (4/18, national)</li><li>Hardest test lost to #12 Gamespeed 34-57 (4/19)</li><li>Schedule national-leaning (national4), sos 0.300, no ghosts</li><li>Margin biggest +1 / closest -3 (window -15.2)</li><li>latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="pluto prospects:7th pluto prospects pluto prospects:7th
+pluto prospects
+pluto prospects
+pluto prospects"><td class="num">47</td>
+<td class="team"><a href="../teams/13u/pluto-prospects-7th.html">Pluto Prospects</a></td><td class="num">0.012</td><td>1-7 (last 8)</td>
+<td>0.316</td><td>-24.6</td><td>2026-05-17</td>
+<td>beat #43Rotary Style 2026-04-18; lost to #13Team WhyNot 2026-05-17</td><td><ul class="why"><li>Form 1-7 in-band (national, 1-7 overall); 50% sample kept (8g)</li><li>Best win #43 Rotary Style 79-69 (4/18, national)</li><li>Hardest test lost to #3 Paul George Elite 11-65 (4/17)</li><li>Schedule national-leaning (national8), sos 0.316, no ghosts</li><li>Margin biggest +10 / closest -16 (window -24.6)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="utah gold:7th utah gold utah gold:7th
+utah gold
+utah gold
+utah gold"><td class="num">48</td>
+<td class="team"><a href="../teams/13u/utah-gold-7th.html">Utah Gold</a></td><td class="num">0.002</td><td>0-8 (last 8)</td>
+<td>0.340</td><td>-16.1</td><td>2026-05-17</td>
+<td>lost to #45Team DTermined Red 2026-05-17; lost to #34UPLAY West 2026-05-16</td><td><ul class="why"><li>Form 0-8 in-band (national, 0-8 overall); 50% sample kept (8g)</li><li>Unscored: scheduled #3 Paul George Elite (4/18, national)</li><li>Hardest test lost to #3 Paul George Elite 37-68 (4/18)</li><li>Schedule national-leaning (national8), sos 0.340, no ghosts</li><li>Margin closest -2 (window -16.1)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="long beach soldiers:7th long beach soldiers long beach soldiers:7th
+long beach soldiers
+long beach soldiers
+long beach soldiers"><td class="num">49</td>
+<td class="team"><a href="../teams/13u/long-beach-soldiers-7th.html">Long Beach Soldiers</a></td><td class="num">0.001</td><td>0-7 (last 7)</td>
+<td>0.342</td><td>-17.6</td><td>2026-05-17</td>
+<td>lost to #36Splash Bay Black 2026-05-17; lost to #5Dynasty 2026-05-16</td><td><ul class="why"><li>Form 0-7 in-band (national, 0-7 overall); 47% sample kept (7g)</li><li>Unscored: scheduled #10 City Stars 2031 Nationals (5/16, national)</li><li>Hardest test lost to #10 City Stars 2031 Nationals 30-58 (5/16)</li><li>Schedule national-leaning (national7), sos 0.342, no ghosts</li><li>Margin closest -1 (window -17.6)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="vc elite:7th vc elite vc elite:7th
+vc elite
+vc elite
+vc elite"><td class="num">50</td>
+<td class="team"><a href="../teams/13u/vc-elite-7th.html">VC Elite</a></td><td class="num">0.001</td><td>0-3 (last 3)</td>
+<td>0.458</td><td>-26.3</td><td>2026-04-18</td>
+<td>lost to #1Frohlich Sports Academy 2026-04-18; lost to #24Reach &amp; Teach 2026-04-18</td><td><ul class="why"><li>Form 0-3 in-band (national, 0-3 overall); 27% sample kept (3g)</li><li>Unscored: scheduled #1 Frohlich Sports Academy (4/18, national)</li><li>Hardest test lost to #1 Frohlich Sports Academy 21-68 (4/18)</li><li>Schedule national-leaning (national3), sos 0.458, no ghosts</li><li>Margin closest -6 (window -26.3)</li><li>latest 4/18 (231d ago)</li></ul></td></tr><tr data-search="nw magic 7th purple:7th nw magic purple nw magic 7th purple:7th
+nw magic purple
+nw magic purple
+nw magic 7th purple"><td class="num">51</td>
+<td class="team"><a href="../teams/13u/nw-magic-7th-purple-7th.html">NW MAGIC Purple</a></td><td class="num">0.001</td><td>0-5 (last 5)</td>
+<td>0.324</td><td>-31.8</td><td>2026-05-17</td>
+<td>lost to #37Team 22 - 2031 2026-05-17; lost to #41Golden Gators 2026-05-17</td><td><ul class="why"><li>Form 0-5 in-band (national, 0-5 overall); 38% sample kept (5g)</li><li>Unscored: scheduled #2 AZ PHENOMS (5/15, national)</li><li>Hardest test lost to #2 AZ PHENOMS 20-80 (5/15)</li><li>Schedule national-leaning (national5), sos 0.324, no ghosts</li><li>Margin closest -18 (window -31.8)</li><li>latest 5/17 (202d ago)</li></ul></td></tr><tr data-search="level up hoops academy:7th level up hoops academy level up hoops academy:7th
+level up hoops academy
+level up hoops academy
+level up hoops academy"><td class="num">52</td>
+<td class="team"><a href="../teams/13u/level-up-hoops-academy-7th.html">Level Up Hoops Academy</a></td><td class="num">0.001</td><td>0-4 (last 4)</td>
+<td>0.240</td><td>-32.5</td><td>2026-04-19</td>
+<td>lost to #38San Diego Soldiers Blue 2026-04-19; lost to #33Team DTermined White 2026-04-19</td><td><ul class="why"><li>Form 0-4 in-band (national, 0-4 overall); 33% sample kept (4g)</li><li>Unscored: scheduled #9 Oakland Soldiers (4/18, national)</li><li>Hardest test lost to #9 Oakland Soldiers 30-66 (4/18)</li><li>Schedule national-leaning (national4), sos 0.240, no ghosts</li><li>Margin closest -19 (window -32.5)</li><li>latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="nw magic:7th nw magic nw magic:7th
+nw magic
+nw magic
+nw magic"><td class="num">53</td>
+<td class="team"><a href="../teams/13u/nw-magic-7th.html">NW Magic</a></td><td class="num">0.001</td><td>0-4 (last 4)</td>
+<td>0.270</td><td>-37.8</td><td>2026-04-19</td>
+<td>lost to #32SF Work Hard Play Hard 2026-04-19; lost to #27Vegas Nation 2026-04-18</td><td><ul class="why"><li>Form 0-4 in-band (national, 0-4 overall); 33% sample kept (4g)</li><li>Unscored: scheduled #9 Oakland Soldiers (4/17, national)</li><li>Hardest test lost to #9 Oakland Soldiers 23-73 (4/17)</li><li>Schedule national-leaning (national4), sos 0.270, no ghosts</li><li>Margin closest -29 (window -37.8)</li><li>latest 4/19 (230d ago)</li></ul></td></tr><tr data-search="waves elite:7th waves elite waves elite:7th
+waves elite
+waves elite
+waves elite"><td class="num">54</td>
+<td class="team"><a href="../teams/13u/waves-elite-7th.html">Waves Elite</a></td><td class="num">0.000</td><td>0-1 (last 1)</td>
+<td>0.633</td><td>+0.0</td><td>2026-05-15</td>
+<td>lost to #11Frohlich Sports Academy 2031 2026-05-15</td><td><ul class="why"><li>Form 0-1 overall; 11% sample kept (1g)</li><li>Unscored: scheduled #11 Frohlich Sports Academy... (5/15, national)</li><li>Schedule national-leaning (national1), sos 0.633, no ghosts</li><li>latest 5/15 (204d ago)</li></ul></td></tr><tr data-search="primo soldiers:7th primo soldiers primo soldiers:7th
+primo soldiers
+primo soldiers
+primo soldiers"><td class="num">55</td>
+<td class="team"><a href="../teams/13u/primo-soldiers-7th.html">Primo Soldiers</a></td><td class="num">0.000</td><td>0-3 (last 3)</td>
+<td>0.332</td><td>-11.3</td><td>2026-04-19</td>
+<td>lost to #15Paul George Elite Blue 2026-04-19; lost to #16LSBA Elite 2026-04-18</td><td><ul class="why"><li>Form 0-3 in-band (national, 0-3 overall); 27% sample kept (3g)</li><li>Unscored: scheduled #16 LSBA Elite (4/18, national)</li><li>Hardest test lost to #16 LSBA Elite 52-55 (4/18)</li><li>Schedule national-leaning (national3), sos 0.332, no ghosts</li><li>Margin closest -3 (window -11.3)</li><li>latest 4/19 (230d ago)</li></ul></td></tr></tbody></table></div>
+<p class="intro"><a href="rankings.csv" download>Download all rankings CSV</a> · <a href="rankings.json" download>Download JSON</a> · <a href="../circuits/">Browse circuit game results</a></p>
+</main></div><script>(() => {
+const input = document.getElementById('team-search');
+const rows = [...document.querySelectorAll('#ranking-body tr')];
+const count = document.getElementById('visible-count');
+function render() {
+  const q = input.value.trim().toLowerCase(); let shown = 0;
+  rows.forEach(row => {
+    const visible = !q || row.dataset.search.includes(q);
+    row.hidden = !visible; if (visible) shown++;
+  });
+  count.textContent = `${shown} of ${rows.length} teams`;
+}
+input.addEventListener('input', render); render();
+})();
+</script></body></html>

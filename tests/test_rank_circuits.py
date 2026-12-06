@@ -9,7 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_reports import refresh_rankings
-from rank_teams import DEFAULT_WINDOW_DAYS, apply_circuit_tier, tier_of
+from rank_teams import (
+    DEFAULT_WINDOW_DAYS, apply_circuit_tier, filter_event_games,
+    filter_title_events, scope_games, tier_of,
+)
 
 
 class CircuitTierTests(unittest.TestCase):
@@ -46,6 +49,34 @@ class CircuitTierTests(unittest.TestCase):
         original[11] = {"source": "bt", "divid": 1, "mid": 2}
         original = tuple(original)
         self.assertEqual(apply_circuit_tier([original], {"261349"}), [original])
+
+    def test_event_filter_is_source_safe_and_normalized(self):
+        selected = self.game(261349)
+        other = self.game("999999")
+        bt_collision = list(self.game("261349"))
+        bt_collision[11] = {"source": "bt", "divid": 1, "mid": 2}
+        games = [selected, other, tuple(bt_collision)]
+        self.assertEqual(filter_event_games(games, {"261349"}), [selected])
+        self.assertEqual(filter_event_games(games, set()), games)
+
+    def test_scope_zero_limit_keeps_all_selected_window_games(self):
+        selected = self.game(261349)
+        other = self.game("999999")
+        old = self.game("261349")
+        old = ("2026-04-01",) + old[1:]
+        games = [selected, other, old]
+        self.assertEqual(scope_games(games, {"261349"}, 0, "2026-05-01"),
+                         [selected])
+        self.assertEqual(scope_games(games, {"261349"}, 1), [selected])
+        self.assertEqual(scope_games(games, set(), 0), games)
+
+    def test_title_filter_normalizes_ids_and_drops_out_of_scope_titles(self):
+        selected = {"tid": 261349, "div": "8th", "role": "champ"}
+        other = {"tid": "999999", "div": "15U", "role": "runner-up"}
+        titles = {"camo": [selected, other], "other": [other]}
+        self.assertEqual(filter_title_events(titles, {"261349"}),
+                         {"camo": [selected]})
+        self.assertIs(filter_title_events(titles, set()), titles)
 
     def test_report_refresh_synchronizes_json_and_markdown(self):
         calls = []

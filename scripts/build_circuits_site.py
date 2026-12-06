@@ -188,7 +188,8 @@ def export_site(games, event_csv, out_dir=OUT, match_csv=None):
     nav = "".join(f'<a href="../{slug}.html">{label}</a>' for slug, label in
                   [("11u", "11U"), ("12u", "12U"), ("13u", "13U"), ("14u", "14U"),
                    ("15u", "15U"), ("organizers", "Organizers"), ("clubs", "Clubs")])
-    nav += '<a href="../index.html">Upcoming</a><a href="./" class="on">Circuits</a>'
+    nav += ('<a href="../index.html">Upcoming</a><a href="./" class="on">Circuits</a>'
+            '<a href="../eybl-jr/">Jr. EYBL Rankings</a>')
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="2026 UAA, EYBL, and 3SSB schedules and results">

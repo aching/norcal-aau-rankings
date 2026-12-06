@@ -33,7 +33,7 @@ class SiteSearchTests(unittest.TestCase):
                 patch.object(build_site, "upcoming_rosters", return_value={}), \
                 patch.object(build_site, "circuit_team_games", return_value={}), \
                 patch.object(build_site, "team_page", return_value="profile"):
-            build_site.build_board("14u", "14U/8th Grade", "test", "2026-11-20")
+            result = build_site.build_board("14u", "14U/8th Grade", "test", "2026-11-20")
             board = (Path(tmp) / "14u.html").read_text()
             unranked = (Path(tmp) / "14u-unranked.html").read_text()
             profile = Path(tmp) / "teams/14u/hoop-familia-guerrero-14u.html"
@@ -53,6 +53,7 @@ class SiteSearchTests(unittest.TestCase):
                       board)
         self.assertIn('href="teams/14u/hoop-familia-guerrero-14u.html"', unranked)
         self.assertEqual(profile_text, "profile")
+        self.assertEqual(result, (1, "14U/8th Grade"))
 
 
 if __name__ == "__main__":

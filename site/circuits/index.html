@@ -51,7 +51,27 @@ ul.why li { margin: 1px 0; }
           padding: 20px 24px; margin: 16px 0; }
 .detail-head h2 { margin: 0 0 4px; font-size: 22px; }
 .detail-head .sub { color: var(--mut); font-size: 14px; margin: 0; }
+.aliases summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+.confidence { font-size: 14px; margin: 7px 0; }
+.confidence strong { margin-right: 0.35em; }
+.confidence-high strong { color: #267046; }
+.confidence-medium strong { color: #7d6311; }
+.confidence-low strong { color: #a04d15; }
+.confidence-note { display: block; color: var(--mut); font-size: 12px; margin-top: 3px; }
+.aliases p, .aliases li { font-size: 14px; }
+.team-meta { display: block; color: var(--mut); font-size: 12px;
+             font-weight: 400; margin-top: 2px; white-space: normal; }
+.heading-meta { color: var(--mut); font-size: .72em; font-weight: 400; }
+dl.team-identity { display: grid; grid-template-columns: max-content 1fr;
+                   gap: 6px 18px; margin: 8px 0; font-size: 14px; }
+dl.team-identity dt { color: var(--mut); }
+dl.team-identity dd { margin: 0; }
+.identity-varies { display: block; color: var(--mut); font-size: 12px; }
 table.detail { font-size: 13.5px; }
+button.time-sort { background: none; border: 0; padding: 0; font: inherit;
+                   color: inherit; text-decoration: underline; cursor: pointer; }
+button.time-sort:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+td[data-cell] { white-space: nowrap; }
 td.w { font-weight: 700; color: #0a7a2e; }
 td.l { font-weight: 700; color: #b3261e; }
 .back { display: inline-block; margin-top: 4px; font-size: 14px; }
@@ -105,13 +125,13 @@ main{max-width:1500px;margin:auto}.intro{color:var(--mut);line-height:1.6}
 details{margin:18px 0;line-height:1.6}details p,details li{color:var(--mut)}
 @media(max-width:900px){.circuit-controls .search{grid-column:span 1}#circuits{min-width:1050px}.table-wrap{overflow:auto}}
 </style></head>
-<body><div class="wrap"><nav class="tabs"><a href="../11u.html">11U</a><a href="../12u.html">12U</a><a href="../13u.html">13U</a><a href="../14u.html">14U</a><a href="../15u.html">15U</a><a href="../organizers.html">Organizers</a><a href="../clubs.html">Clubs</a><a href="../index.html">Upcoming</a><a href="./" class="on">Circuits</a></nav><main>
+<body><div class="wrap"><nav class="tabs"><a href="../11u.html">11U</a><a href="../12u.html">12U</a><a href="../13u.html">13U</a><a href="../14u.html">14U</a><a href="../15u.html">15U</a><a href="../organizers.html">Organizers</a><a href="../clubs.html">Clubs</a><a href="../index.html">Upcoming</a><a href="./" class="on">Circuits</a><a href="../eybl-jr/">Jr. EYBL Rankings</a></nav><main>
 <h1>2026 Circuit Schedules &amp; Results</h1>
 <p class="intro">UAA / Rise, Nike EYBL / EYCL / PIT, Junior EYBL, and West 3SSB.
 <strong>8,325 games</strong>; 8,306 finals and 19 scheduled or unscored rows.
-Generated 2026-11-20.</p>
+Generated 2026-12-05.</p>
 <p class="intro"><strong>7,169 of 16,650 team appearances</strong> match an AAU identity in the same age/grade cohort;
-<strong>3,900</strong> link directly to an existing AAU team profile.</p>
+<strong>3,751</strong> link directly to an existing AAU team profile.</p>
 <div class="circuit-stats"><span><strong>3SSB</strong> 2,131 games</span><span><strong>EYBL</strong> 2,317 games</span><span><strong>UAA</strong> 3,877 games</span></div>
 <div class="circuit-controls">
 <label class="search">Team or event search<input id="q" type="search" placeholder="e.g. Oakland Soldiers"></label>

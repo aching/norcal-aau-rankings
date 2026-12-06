@@ -148,6 +148,33 @@ def is_circuit_event_game(game, circuit_event_ids):
     return str(game[4]) in circuit_event_ids
 
 
+def filter_event_games(games, event_ids):
+    """Keep only EE games from the explicitly selected tournament IDs."""
+    if not event_ids:
+        return list(games)
+    return [game for game in games if is_circuit_event_game(game, event_ids)]
+
+
+def scope_games(games, event_ids, last=15, window_floor=""):
+    """Apply the same event, recency-window, and form-limit scope everywhere."""
+    scoped = filter_event_games(games, event_ids)
+    if window_floor:
+        scoped = [game for game in scoped if game[0] >= window_floor]
+    return scoped[:last] if last else scoped
+
+
+def filter_title_events(title_map, event_ids):
+    """Drop title metadata earned outside an explicitly selected event set."""
+    if not event_ids:
+        return title_map
+    filtered = {}
+    for team_id, titles in title_map.items():
+        selected = [title for title in titles if str(title["tid"]) in event_ids]
+        if selected:
+            filtered[team_id] = selected
+    return filtered
+
+
 def apply_circuit_tier(games, circuit_event_ids):
     """Use the national tier for verified shoe-circuit event games only."""
     result = []
@@ -576,7 +603,10 @@ def main():
                          "combined 14U/8th-grade cohort (levels are disjoint "
                          "labels in the DB, so combine them explicitly)")
     ap.add_argument("--last", type=int, default=15,
-                    help="games of form per team (default 15)")
+                    help="games of form per team (default 15; 0 uses all)")
+    ap.add_argument("--event-ids", default="",
+                    help="comma-separated EE tournament IDs; restrict both "
+                         "eligible teams and their game sample to these events")
     ap.add_argument("--window-days", type=int, default=DEFAULT_WINDOW_DAYS,
                      help="hard recency floor: games older than this are out "
                           "of the window entirely, not just decayed "
@@ -744,23 +774,20 @@ def main():
         # vetted selection -- prestige multiplier only. 278985 ABCD
         # camp has no bracket games (skipped per policy).
     }
+    event_ids = {value.strip() for value in args.event_ids.split(",")
+                 if value.strip()}
+    # Hard recency floor: older games are out before the --last slice.
+    # The same scope applies before participant and out-of-board seeding.
+    window_floor = ((_date.fromisoformat(today)
+                     - _td(days=args.window_days)).isoformat()
+                    if args.window_days else "")
     ranked, thin = [], []
     team_games = {}
     inactive = []       # no game anywhere in the last --active-days
     active_elsewhere = []  # played recently, but nothing in-region
     for team_id, program, conf in teams:
         games = games_for_team(cur, team_id, region_cities, gender)
-        if args.window_days:
-            # Hard recency floor (user-confirmed Nov 2026): games older
-            # than --window-days are OUT, not just decayed. Spring ball
-            # with a different roster must not prop up (or drag down)
-            # fall rankings. Applied BEFORE the --last slice so the
-            # window is "last N games of this season", and shrink prices
-            # the missing volume honestly.
-            floor = (_date.fromisoformat(today)
-                     - _td(days=args.window_days)).isoformat()
-            games = [g for g in games if g[0] >= floor]
-        games = games[:args.last]
+        games = scope_games(games, event_ids, args.last, window_floor)
         if args.active_days:
             # activity is a property of the TEAM: check the unfiltered
             # latest game, not the regional slice (a team active in
@@ -803,7 +830,8 @@ def main():
     title_mult = {}  # team_id -> per-game multipliers, aligned w/ games
     if use_title or use_prestige:
         if use_title:
-            title_map = title_events(cur, min_teams=args.min_title_teams)
+            title_map = filter_title_events(
+                title_events(cur, min_teams=args.min_title_teams), event_ids)
         prestige_ee, prestige_bt = prestige_events(cur) if use_prestige else (set(), set())
         TB = args.title_bonus
         PM = args.prestige_mult
@@ -925,6 +953,14 @@ def main():
             return 0.85 if ghost_opp else m
         return max(MARGIN_LOSS_FLOOR, min(1.0, 1.0 - 1.15 * dev))
 
+    def opponent_games(oid, regional=False):
+        games = games_for_team(cur, oid, region_cities if regional else None,
+                               gender)
+        # Preserve the generic boards' historical all-evidence ghost/count
+        # behavior. Explicit event boards are isolated in every evidence path.
+        return (scope_games(games, event_ids, args.last, window_floor)
+                if event_ids else games)
+
     _ghost_cache = {}
 
     def is_ghost(oid):
@@ -942,7 +978,7 @@ def main():
         if oid in _ghost_cache:
             return _ghost_cache[oid]
         try:
-            n = len(games_for_team(cur, oid, None, gender))
+            n = len(opponent_games(oid))
         except Exception:
             n = 0
         res = n < 9
@@ -1001,9 +1037,12 @@ def main():
     def shrink(n):
         return n / (n + SHRINK_K) if SHRINK_K > 0 else 1.0
 
-    # score opponents outside the ranked set (their games unfiltered)
+    # Explicit event boards use the same seed scope throughout. Generic
+    # boards retain their historical last-N-only out-of-board seed behavior.
     for oid in need:
-        og = games_for_team(cur, oid, None, gender)[:args.last]
+        og = opponent_games(oid)
+        if not event_ids and args.last:
+            og = og[:args.last]
         if not args.no_circuit_tier:
             og = apply_circuit_tier(og, CIRCUIT_EVENTS)
         seed.setdefault(oid, seed_of(og, [1.0] * len(og)) * shrink(len(og)))
@@ -1303,8 +1342,7 @@ def main():
         base = g[7][:30] if len(g[7]) <= 30 else g[7][:27] + "..."
         if oid is not None and oid in team_games:
             return f"#{rank_of.get(oid, '?')}{base}"
-        ng = len(games_for_team(cur, oid, region_cities, gender)) \
-            if oid else 0
+        ng = len(opponent_games(oid, regional=True)) if oid else 0
         return f"{base} (unranked,{ng}g)" if oid else f"{base} (?)"
     for idx, r in enumerate(ranked):
         # head-to-head notes: direct results, ranked opps first,
@@ -1337,7 +1375,7 @@ def main():
         if oid is not None and oid in team_games:
             return f"#{rank_of.get(oid, '?')} {base}"
         try:
-            ng = len(games_for_team(cur, oid, None, gender)) if oid else 0
+            ng = len(opponent_games(oid)) if oid else 0
         except Exception:
             ng = 0
         if oid and not oid.startswith("prog:") and ng >= 9:
