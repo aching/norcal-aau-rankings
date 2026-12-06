@@ -43,6 +43,8 @@ python3 scripts/scrape_uaa.py --offline
 python3 scripts/export_circuits_2026.py
 python3 scripts/build_site.py  # refresh linked profile circuit supplements
 python3 scripts/build_circuits_site.py
+# Per-age 2026 Jr. EYBL West rankings (12U/13U/14U; all final-game participants)
+python3 scripts/build_eybl_jr.py
 
 # One-off scouting report -> data/scout_257525.md
 python3 scripts/scout.py
