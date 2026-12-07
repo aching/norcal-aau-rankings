@@ -264,6 +264,11 @@ EXACT_TEAM_OVERRIDES = {
     (("all in elite uaa", "8th"), "all in elite:14u"),
     (("all in elite uaa 14u", "14u"), "all in elite:14u"),
     (("all in elite uaa 14u", "8th"), "all in elite:14u"),
+    # Bare BMG in the boys 14U/8th-grade winter league (user-confirmed
+    # Dec 2026, event 279569 / divisionteamid 5663349) is BMG National.
+    # Only the whole literal name is allowed, never a BMG squad prefix.
+    (("bmg", "14u"), "bmg national:14u"),
+    (("bmg", "8th"), "bmg national:14u"),
     # Bare TM in a boys 14U/8th division (user-confirmed Dec 2026):
     # the BAM x GSG registration label is the established Falcons Black
     # cohort. Keep this exact-label alias separate from other TM variants.

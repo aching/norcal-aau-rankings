@@ -49,6 +49,42 @@ def load_west():
                      date=iso_date(r["date"]) if r["date"] else "",
                      session="", source_pages=source_url)
             rows.append(row(**r))
+    return rows + load_winter_league()
+
+
+def load_winter_league(event_path=None):
+    """Translate cached Jr. EYBL West winter-league EE results."""
+    from jr_eybl_config import WINTER_EVENT_ID, WINTER_SLUG
+
+    path = (Path(event_path) if event_path else
+            Path(f"data/{WINTER_EVENT_ID}.json"))
+    payload = json.loads(path.read_text())
+    title = html.unescape(payload["metadata"]["title"].split(" - Schedule - ")[0])
+    rows = []
+    for g in payload["games"]:
+        if g.get("HideScores"):
+            continue
+        division = g.get("_division_name") or ""
+        gender = ("girls" if "girls" in division.lower()
+                  else "boys" if "boys" in division.lower() else "")
+        rows.append(row(
+            source="exposureevents", circuit="EYBL", series="Junior EYBL",
+            gender=gender, division=division, event_id=str(WINTER_EVENT_ID),
+            event=title, session="",
+            date=iso_date(g["DateFormatted"]) if g.get("DateFormatted") else "",
+            time=g.get("TimeFormatted") or "",
+            game_type=g.get("GameTypeName") or g.get("_day_group") or "",
+            home_team=g["HomeTeamName"], away_team=g["AwayTeamName"],
+            home_score=g.get("HomeTeamScoreDisplay") or "",
+            away_score=g.get("AwayTeamScoreDisplay") or "",
+            home_won=int(bool(g.get("HomeTeamIsWinner"))),
+            away_won=int(bool(g.get("AwayTeamIsWinner"))),
+            status=g.get("Status") or "", venue=g.get("VenueName") or "",
+            court=g.get("CourtName") or "", game_id=str(g["Id"]),
+            home_team_id=str(g.get("HomeDivisionTeamId") or ""),
+            away_team_id=str(g.get("AwayDivisionTeamId") or ""),
+            url=f"https://basketball.exposureevents.com/{WINTER_EVENT_ID}/{WINTER_SLUG}/schedule",
+            source_pages=str(path)))
     return rows
 
 

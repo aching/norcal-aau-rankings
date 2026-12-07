@@ -1,0 +1,203 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="11U / 5th Grade 2026 Jr. EYBL West boys rankings from circuit games only">
+<title>11U / 5th Grade Jr. EYBL West Rankings</title><style>
+:root { --bg: #fafafa; --fg: #1a1a1a; --mut: #666; --line: #e2e2e2;
+        --acc: #0b5fff; --gold: #8a6d00; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+       background: var(--bg); color: var(--fg); margin: 0; padding: 0 16px 64px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+header.top { padding: 28px 0 8px; }
+header.top h1 { margin: 0 0 4px; font-size: 26px; }
+header.top p { margin: 4px 0; color: var(--mut); font-size: 14px; }
+nav.tabs { display: flex; gap: 8px; margin: 16px 0 4px; flex-wrap: wrap; }
+nav.tabs a { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px;
+             text-decoration: none; color: var(--fg); background: #fff; font-size: 14px; }
+nav.tabs a.on { background: var(--fg); color: #fff; border-color: var(--fg); }
+.toolbar { display: flex; gap: 12px; align-items: center; margin: 16px 0;
+           flex-wrap: wrap; position: sticky; top: 0; background: var(--bg);
+           padding: 12px 0; z-index: 5; border-bottom: 1px solid var(--line); }
+.toolbar input[type=search] { flex: 1 1 220px; padding: 9px 12px; font-size: 15px;
+           border: 1px solid var(--line); border-radius: 8px; }
+.toolbar select { padding: 9px 10px; font-size: 14px; border: 1px solid var(--line);
+           border-radius: 8px; background: #fff; }
+.toolbar .count { color: var(--mut); font-size: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: #fff; }
+thead th { position: sticky; top: 61px; background: #f2f2f2; cursor: pointer;
+           text-align: left; padding: 9px 8px; border-bottom: 2px solid #ccc;
+           white-space: nowrap; user-select: none; }
+thead th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:hover td { background: #f7faff; }
+td.team { font-weight: 600; white-space: nowrap; }
+td.team a { color: inherit; }
+td.team a:hover { color: var(--acc); }
+.tbadge { display: inline-block; font-size: 10.5px; font-weight: 700;
+          padding: 1px 8px; border-radius: 999px; margin-right: 8px;
+          text-transform: uppercase; letter-spacing: .04em; vertical-align: 1px; }
+.t-national { background: #1a1a1a; color: #ffd700; }
+.t-up { background: #4b2e83; color: #fff; }
+.t-gold { background: #b8860b; color: #fff; }
+.t-silver { background: #6c757d; color: #fff; }
+.t-bronze { background: #8c5a2b; color: #fff; }
+.t-open { background: #e2e2e2; color: #333; }
+.badge { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px;
+         background: #eee; margin-left: 6px; vertical-align: 1px; }
+.badge.t { background: #fff3bf; color: var(--gold); border: 1px solid #e6cf5c; }
+ul.why { margin: 2px 0; padding-left: 18px; }
+ul.why li { margin: 1px 0; }
+.detail-head { background: #fff; border: 1px solid var(--line); border-radius: 12px;
+          padding: 20px 24px; margin: 16px 0; }
+.detail-head h2 { margin: 0 0 4px; font-size: 22px; }
+.detail-head .sub { color: var(--mut); font-size: 14px; margin: 0; }
+.aliases summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+.confidence { font-size: 14px; margin: 7px 0; }
+.confidence strong { margin-right: 0.35em; }
+.confidence-high strong { color: #267046; }
+.confidence-medium strong { color: #7d6311; }
+.confidence-low strong { color: #a04d15; }
+.confidence-note { display: block; color: var(--mut); font-size: 12px; margin-top: 3px; }
+.aliases p, .aliases li { font-size: 14px; }
+.team-meta { display: block; color: var(--mut); font-size: 12px;
+             font-weight: 400; margin-top: 2px; white-space: normal; }
+.heading-meta { color: var(--mut); font-size: .72em; font-weight: 400; }
+dl.team-identity { display: grid; grid-template-columns: max-content 1fr;
+                   gap: 6px 18px; margin: 8px 0; font-size: 14px; }
+dl.team-identity dt { color: var(--mut); }
+dl.team-identity dd { margin: 0; }
+.identity-varies { display: block; color: var(--mut); font-size: 12px; }
+table.detail { font-size: 13.5px; }
+button.time-sort { background: none; border: 0; padding: 0; font: inherit;
+                   color: inherit; text-decoration: underline; cursor: pointer; }
+button.time-sort:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+td[data-cell] { white-space: nowrap; }
+td.w { font-weight: 700; color: #0a7a2e; }
+td.l { font-weight: 700; color: #b3261e; }
+.back { display: inline-block; margin-top: 4px; font-size: 14px; }
+section.note { margin-top: 28px; }
+section.note h2 { font-size: 17px; margin-bottom: 6px; }
+section.note p, section.note li { font-size: 14px; }
+footer.gen { margin-top: 32px; color: var(--mut); font-size: 12.5px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+         gap: 16px; margin-top: 20px; }
+.cards a { display: block; background: #fff; border: 1px solid var(--line);
+           border-radius: 12px; padding: 20px; text-decoration: none; color: var(--fg); }
+.cards a:hover { border-color: var(--acc); }
+.cards h2 { margin: 0 0 6px; font-size: 20px; }
+.cards p { margin: 4px 0; color: var(--mut); font-size: 14px; }
+.cards .big { font-size: 30px; font-weight: 700; }
+/* MOBILE */
+@media (max-width: 700px) {
+  body { padding: 0 10px 48px; }
+  header.top h1 { font-size: 22px; }
+  .toolbar { position: static; }
+  /* board tables: scroll sideways, keep key columns (#, Team, Score, W-L, Tier, STRK, L10) */
+  table:not(.detail) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12.5px; }
+  table:not(.detail) thead th { top: 0; padding: 7px 6px; }
+  table:not(.detail) tbody td { padding: 7px 6px; }
+  table:not(.detail) th:nth-child(6), table:not(.detail) td:nth-child(6),
+  table:not(.detail) th:nth-child(7), table:not(.detail) td:nth-child(7),
+  table:not(.detail) th:nth-child(8), table:not(.detail) td:nth-child(8),
+  table:not(.detail) th:nth-child(11), table:not(.detail) td:nth-child(11),
+  table:not(.detail) th:nth-child(12), table:not(.detail) td:nth-child(12),
+  table:not(.detail) th:nth-child(13), table:not(.detail) td:nth-child(13) { display: none; }
+  td.team { white-space: normal; }
+  /* team detail tables: scroll sideways */
+  table.detail { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12px; }
+  table.detail thead th { top: 0; }
+  .detail-head { padding: 16px; }
+  .detail-head h2 { font-size: 19px; }
+}
+/* /MOBILE */
+
+main{max-width:1500px;margin:auto}.intro,.method{color:var(--mut);line-height:1.6}
+.coverage{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.coverage span{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.board-tools{display:flex;align-items:center;gap:12px;margin:16px 0}.board-tools input{flex:1 1 240px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.board-tools span{color:var(--mut);font-size:14px}.table-wrap{overflow:auto}table.rankings{min-width:1050px}
+table.rankings th{cursor:default;position:static}table.rankings td:nth-child(1),table.rankings td:nth-child(3),table.rankings td:nth-child(5),table.rankings td:nth-child(6){white-space:nowrap}
+.source-list li{margin:5px 0}.method{margin:18px 0}.method summary{cursor:pointer;color:var(--fg);font-weight:600}
+@media(max-width:700px){.board-tools{align-items:flex-start;flex-direction:column}.board-tools input{width:100%;flex:auto}.coverage{gap:8px}}
+</style></head>
+<body><div class="wrap"><nav class="tabs"><a href="../index.html">NorCal Rankings</a><a href="./">Jr. EYBL West</a><a href="11u.html" class="on">11U / 5th</a><a href="12u.html">12U / 6th</a><a href="13u.html">13U / 7th</a><a href="14u.html">14U / 8th</a><a href="../circuits/">Circuit Results</a></nav><main><header class="top"><h1>11U / 5th Grade Jr. EYBL West Rankings</h1>
+<p>2026 boys circuit-only form · 8 teams · generated 2026-12-07</p></header>
+<details class="method" open><summary>Coverage &amp; methodology</summary>
+<p>These are <strong>2026 Jr. EYBL West rankings, not nationwide rankings</strong>.
+Every boys team with at least one final in the selected events is included in its age group;
+there is no NorCal membership, recent-activity, or four-game minimum. Only these Jr. EYBL
+results count—local tournaments and other circuits do not. Source archive: 868 rows,
+684 finals across fifth through eighth grade. Another 184 unscored
+scheduled rows are retained without contributing to rankings.</p>
+<p>The boards cover 11U/5th, 12U/6th, 13U/7th, and 14U/8th boys. Girls results remain
+in the database and circuit archive, rather than being mixed into these boys boards.
+The score uses the same opponent-adjusted form model as the NorCal boards. All selected games
+are used with no recency decay. Thin samples remain visible and are discounted by n/(n+8);
+championship and event-prestige credit are retained. Rank confidence is not a calibrated
+placement probability. Team names resolve to existing NorCal profiles only where the identity
+and age group match.</p><ul class="source-list"><li><a href="https://basketball.exposureevents.com/257749/2026-jr-eybl-open-west-session-1/schedule">2026 Jr. EYBL Open West (Session 1)</a>: 201 final games</li><li><a href="https://basketball.exposureevents.com/257751/2026-jr-eybl-open-west-session-2/schedule">2026 Jr. EYBL Open West (Session 2)</a>: 146 final games</li><li><a href="https://basketball.exposureevents.com/261349/2026-jr-eybl-west/schedule">2026 Jr. EYBL - West</a>: 128 final games</li><li><a href="https://basketball.exposureevents.com/279569/jr-eybl-winter-league-west/schedule">Jr. EYBL Winter League - West</a>: 209 final games</li></ul></details><div class="coverage"><span><strong>8</strong> ranked teams</span><span><strong>12</strong> age-group finals</span><span>All final-game participants included</span></div>
+<div class="board-tools"><input id="team-search" type="search" placeholder="Search team, club, coach, or alias" aria-label="Search Jr. EYBL teams"><span id="visible-count"></span></div>
+<div class="table-wrap"><table class="rankings"><thead><tr><th>#</th><th>Team</th><th>Score</th><th>W-L</th><th>SOS</th><th>Margin</th><th>Latest</th><th>Head-to-head</th><th>Why</th></tr></thead>
+<tbody id="ranking-body"><tr data-search="vegas elite:5th vegas elite vegas elite:5th
+vegas elite
+vegas elite
+vegas elite"><td class="num">1</td>
+<td class="team"><a href="../teams/11u/vegas-elite-5th.html">Vegas Elite</a></td><td class="num">0.145</td><td>3-0 (last 3)</td>
+<td>0.165</td><td>+22.0</td><td>2026-12-06</td>
+<td>beat #8Oakland Soldiers 2026-12-06; beat #4Team WhyNot 2026-12-05</td><td><ul class="why"><li>Form 3-0 in-band (national, 3-0 overall); 27% sample kept (3g)</li><li>Best win #4 Team WhyNot 47-26 (12/5, national)</li><li>Unbeaten: biggest win #8 Oakland Soldiers 54-24 (12/6)</li><li>Schedule national-leaning (national3), sos 0.165, no ghosts</li><li>Margin biggest +30 (window +22.0)</li><li>fresh 12/6</li></ul></td></tr><tr data-search="dtermined national ie:5th dtermined national ie dtermined national ie:5th
+dtermined national ie
+dtermined national ie
+dtermined national ie"><td class="num">2</td>
+<td class="team"><a href="../teams/11u/dtermined-national-ie-5th.html">DTermined National IE</a></td><td class="num">0.136</td><td>3-0 (last 3)</td>
+<td>0.186</td><td>+13.3</td><td>2026-12-06</td>
+<td>beat #3Rose City Rebels 2026-12-06; beat #7Super Elite 2026-12-05</td><td><ul class="why"><li>Form 3-0 in-band (national, 3-0 overall); 27% sample kept (3g)</li><li>Best win #3 Rose City Rebels 71-55 (12/6, national)</li><li>Unbeaten: biggest win #7 Super Elite 71-49 (12/5)</li><li>Schedule national-leaning (national3), sos 0.186, no ghosts</li><li>Margin biggest +22 (window +13.3)</li><li>fresh 12/6</li></ul></td></tr><tr data-search="rose city rebels:5th rose city rebels rose city rebels:5th
+rose city rebels
+rose city rebels
+rose city rebels"><td class="num">3</td>
+<td class="team"><a href="../teams/11u/rose-city-rebels-5th.html">Rose City Rebels</a></td><td class="num">0.076</td><td>2-1 (last 3)</td>
+<td>0.240</td><td>+8.7</td><td>2026-12-06</td>
+<td>beat #5Paul George Elite 2026-12-05; beat #7Super Elite 2026-12-05</td><td><ul class="why"><li>Form 2-1 in-band (national, 2-1 overall); 27% sample kept (3g)</li><li>Best win #5 Paul George Elite 62-48 (12/5, national)</li><li>Hardest test lost to #2 DTermined National IE 55-71 (12/6)</li><li>Schedule national-leaning (national3), sos 0.240, no ghosts</li><li>Margin biggest +28 / closest -16 (window +8.7)</li><li>fresh 12/6</li></ul></td></tr><tr data-search="team whynot:5th team whynot team whynot:5th
+team whynot
+team whynot
+team whynot"><td class="num">4</td>
+<td class="team"><a href="../teams/11u/team-whynot-5th.html">Team WhyNot</a></td><td class="num">0.066</td><td>2-1 (last 3)</td>
+<td>0.246</td><td>+5.0</td><td>2026-12-06</td>
+<td>beat #6Stack Days 2026-12-06; beat #8Oakland Soldiers 2026-12-05</td><td><ul class="why"><li>Form 2-1 in-band (national, 2-1 overall); 27% sample kept (3g)</li><li>Best win #6 Stack Days 46-42 (12/6, national)</li><li>Hardest test lost to #1 Vegas Elite 26-47 (12/5)</li><li>Schedule national-leaning (national3), sos 0.246, no ghosts</li><li>Margin biggest +32 / closest -21 (window +5.0)</li><li>fresh 12/6</li></ul></td></tr><tr data-search="paul george elite:5th paul george elite paul george elite:5th
+paul george elite
+paul george elite
+paul george elite"><td class="num">5</td>
+<td class="team"><a href="../teams/11u/paul-george-elite-5th.html">Paul George Elite</a></td><td class="num">0.035</td><td>1-2 (last 3)</td>
+<td>0.288</td><td>+1.0</td><td>2026-12-06</td>
+<td>beat #7Super Elite 2026-12-06; lost to #2DTermined National IE 2026-12-05</td><td><ul class="why"><li>Form 1-2 in-band (national, 1-2 overall); 27% sample kept (3g)</li><li>Best win #7 Super Elite 69-50 (12/6, national)</li><li>Hardest test lost to #2 DTermined National IE 68-70 (12/5)</li><li>Schedule national-leaning (national3), sos 0.288, no ghosts</li><li>Margin biggest +19 / closest -2 (window +1.0)</li><li>fresh 12/6</li></ul></td></tr><tr data-search="stack days:5th stack days stack days:5th
+stack days
+stack days
+stack days"><td class="num">6</td>
+<td class="team"><a href="../teams/11u/stack-days-5th.html">Stack Days</a></td><td class="num">0.035</td><td>1-2 (last 3)</td>
+<td>0.279</td><td>+2.0</td><td>2026-12-06</td>
+<td>beat #8Oakland Soldiers 2026-12-05; lost to #4Team WhyNot 2026-12-06</td><td><ul class="why"><li>Form 1-2 in-band (national, 1-2 overall); 27% sample kept (3g)</li><li>Best win #8 Oakland Soldiers 56-31 (12/5, national)</li><li>Hardest test lost to #1 Vegas Elite 44-59 (12/5)</li><li>Schedule national-leaning (national3), sos 0.279, no ghosts</li><li>Margin biggest +25 / closest -4 (window +2.0)</li><li>fresh 12/6</li></ul></td></tr><tr data-search="super elite:5th super elite super elite:5th
+super elite
+super elite
+super elite"><td class="num">7</td>
+<td class="team"><a href="../teams/11u/super-elite-5th.html">Super Elite</a></td><td class="num">0.004</td><td>0-3 (last 3)</td>
+<td>0.342</td><td>-23.0</td><td>2026-12-06</td>
+<td>lost to #5Paul George Elite 2026-12-06; lost to #2DTermined National IE 2026-12-05</td><td><ul class="why"><li>Form 0-3 in-band (national, 0-3 overall); 27% sample kept (3g)</li><li>Unscored: scheduled #2 DTermined National IE (12/5, national)</li><li>Hardest test lost to #2 DTermined National IE 49-71 (12/5)</li><li>Schedule national-leaning (national3), sos 0.342, no ghosts</li><li>Margin closest -19 (window -23.0)</li><li>fresh 12/6</li></ul></td></tr><tr data-search="oakland soldiers:5th oakland soldiers oakland soldiers:5th
+oakland soldiers
+oakland soldiers
+oakland soldiers"><td class="num">8</td>
+<td class="team"><a href="../teams/11u/oakland-soldiers-5th.html">Oakland Soldiers</a></td><td class="num">0.002</td><td>0-3 (last 3)</td>
+<td>0.337</td><td>-29.0</td><td>2026-12-06</td>
+<td>lost to #1Vegas Elite 2026-12-06; lost to #6Stack Days 2026-12-05</td><td><ul class="why"><li>Form 0-3 in-band (national, 0-3 overall); 27% sample kept (3g)</li><li>Unscored: scheduled #1 Vegas Elite (12/6, national)</li><li>Hardest test lost to #1 Vegas Elite 24-54 (12/6)</li><li>Schedule national-leaning (national3), sos 0.337, no ghosts</li><li>Margin closest -25 (window -29.0)</li><li>fresh 12/6</li></ul></td></tr></tbody></table></div>
+<p class="intro"><a href="rankings.csv" download>Download all rankings CSV</a> · <a href="rankings.json" download>Download JSON</a> · <a href="../circuits/">Browse circuit game results</a></p>
+</main></div><script>(() => {
+const input = document.getElementById('team-search');
+const rows = [...document.querySelectorAll('#ranking-body tr')];
+const count = document.getElementById('visible-count');
+function render() {
+  const q = input.value.trim().toLowerCase(); let shown = 0;
+  rows.forEach(row => {
+    const visible = !q || row.dataset.search.includes(q);
+    row.hidden = !visible; if (visible) shown++;
+  });
+  count.textContent = `${shown} of ${rows.length} teams`;
+}
+input.addEventListener('input', render); render();
+})();
+</script></body></html>

@@ -23,7 +23,9 @@ class EyblJuniorRankingTests(unittest.TestCase):
     def test_command_includes_all_circuit_participants_and_only_circuit_games(self):
         command = build_eybl_jr.ranking_command("14u", "/tmp/example.db")
         self.assertEqual(command[command.index("--event-ids") + 1],
-                         "257749,257751,261349")
+                         "257749,257751,261349,279569")
+        command_11u = build_eybl_jr.ranking_command("11u", "/tmp/example.db")
+        self.assertEqual(command_11u[command_11u.index("--level") + 1], "11u,5th")
         self.assertEqual(command[command.index("--last") + 1], "0")
         self.assertEqual(command[command.index("--window-days") + 1], "0")
         self.assertEqual(command[command.index("--active-days") + 1], "0")
@@ -77,7 +79,8 @@ class EyblJuniorRankingTests(unittest.TestCase):
         self.assertIn("Program &lt;Two&gt;", board)
         self.assertNotIn("Program <Two>", board)
         self.assertEqual(payload["coverage"], "2026 Jr. EYBL West")
-        self.assertEqual(sum(len(rows) for rows in payload["rankings"].values()), 6)
+        self.assertEqual(sum(len(rows) for rows in payload["rankings"].values()),
+                         2 * len(build_eybl_jr.COHORTS))
 
 
 if __name__ == "__main__":
