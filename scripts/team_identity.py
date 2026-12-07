@@ -264,6 +264,11 @@ EXACT_TEAM_OVERRIDES = {
     (("all in elite uaa", "8th"), "all in elite:14u"),
     (("all in elite uaa 14u", "14u"), "all in elite:14u"),
     (("all in elite uaa 14u", "8th"), "all in elite:14u"),
+    # Bare TM in a boys 14U/8th division (user-confirmed Dec 2026):
+    # the BAM x GSG registration label is the established Falcons Black
+    # cohort. Keep this exact-label alias separate from other TM variants.
+    (("tm 14u", "14u"), "tm:falcons-14u"),
+    (("tm 14u", "8th"), "tm:falcons-14u"),
     # Bare Barnstormers in an eighth-grade division (user-confirmed Nov
     # 2026): the 8th-grade Silver/Bronze lone label is the same 14U squad.
     # Explicit younger cohorts and color-qualified squads stay separate.

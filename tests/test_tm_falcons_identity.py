@@ -39,6 +39,17 @@ class FalconsIdentityTests(unittest.TestCase):
         self.assertNotEqual(team_id, CANONICAL)
         self.assertNotEqual(confidence, "override")
 
+    def test_bare_tm_fourteen_u_alias_is_exact_and_gender_aware(self):
+        for name, division in (
+                ("TM 14U", "8th Grade (14U) Boys Division"),
+                ("tm-14u", "14u Boys")):
+            with self.subTest(name=name, division=division):
+                self.assertEqual(resolve(name, division), (CANONICAL, "override"))
+        self.assertEqual(resolve("TM 14U", "14U Girls"),
+                         ("tm:14u girls", "normalized"))
+        self.assertEqual(resolve("TM 13U", "13U Boys"), ("tm:13u", "normalized"))
+        self.assertNotEqual(resolve("TM 14U Red", "14U Boys")[0], CANONICAL)
+
     def test_prior_bare_falcons_history_remains_on_the_canonical_team(self):
         self.assertEqual(resolve("TM FALCONS (13U)", "13U/7TH GRADE - BOYS")[0],
                          CANONICAL)
