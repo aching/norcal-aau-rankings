@@ -804,6 +804,7 @@ circuit,raw_name,division,gender,canonical_team_id,age_cohort,resolution,match_s
 3SSB,Young Nalas,13U/7th Grade Girls Select,girls,young nalas:13u girls,13,normalized,matched,13U/7th Grade Girls Select,3,3,Young Nalas,13U/7th Grade Girls Select,young nalas:13u girls,
 3SSB,Young Nalas,6th Grade,,young nalas:6th,12,normalized,matched,6th Grade,5,9,Young Nalas,5th/6th Grade; 6th Grade,young nalas:6th,teams/12u/young-nalas-6th.html
 3SSB,Young Nalas (CA),12U/6th Grade Girls Select,girls,young nalas ca:12u girls,12,normalized,matched,12U/6th Grade Girls Select,4,4,Young Nalas (CA),12U/6th Grade Girls Select,young nalas ca:12u girls,
+EYBL,1 Above All,Jr. EYBL Open 6th Grade Girls (2033),girls,1 above all:6th girls,12,normalized,matched,Jr. EYBL Open 6th Grade Girls (2033),3,3,1 Above All,Jr. EYBL Open 6th Grade Girls (2033),1 above all:6th girls,
 EYBL,1Percent Sports Academy,8th Grade Boys (2030),boys,1percent sports academy:8th,14,normalized,matched,8th Grade Boys (2030),4,8,1Percent Sports Academy,8th Grade Boys (2030); Jr. Open 8th Grade,1percent sports academy:8th,teams/14u/1percent-sports-academy-8th.html
 EYBL,1Percent Sports Academy,Jr. Open 8th Grade,,1percent sports academy:8th,14,normalized,matched,Jr. Open 8th Grade,4,8,1Percent Sports Academy,8th Grade Boys (2030); Jr. Open 8th Grade,1percent sports academy:8th,teams/14u/1percent-sports-academy-8th.html
 EYBL,94FEETOFGAME,6th Grade Boys (2032),boys,94feetofgame:6th,12,normalized,matched,6th Grade Boys (2032),4,8,94FEETOFGAME,6th Grade Boys (2032); Jr. Open 6th Grade,94feetofgame:6th,teams/12u/94feetofgame-6th.html
@@ -819,8 +820,11 @@ EYBL,AOT,15U,boys,aot:15u,15,normalized,unmatched,15U,13,0,,,,
 EYBL,AOT,16U,boys,aot:16u,16,normalized,unmatched,16U,13,0,,,,
 EYBL,AOT,17U,boys,aot:17u,17,normalized,matched,17U,7,16,AOT,EYCL 17'S,aot:17u,
 EYBL,AOT,EYCL 17'S,boys,aot:17u,17,normalized,matched,EYCL 17'S,16,16,AOT,EYCL 17'S,aot:17u,
+EYBL,AZ Novas Black,Jr. EYBL Open 8th Grade Boys (2031),boys,az novas black:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,AZ Novas Black,Jr. EYBL Open 8th Grade Boys (2031),az novas black:8th,
+EYBL,AZ Novas Green,Jr. EYBL Open 8th Grade Boys (2031),boys,az novas green:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,AZ Novas Green,Jr. EYBL Open 8th Grade Boys (2031),az novas green:8th,
 EYBL,AZ PHENOMS,7th Grade Boys (2031),boys,az phenoms:7th,13,normalized,matched,7th Grade Boys (2031),4,9,AZ PHENOMS; AZ Phenoms,7th Grade Boys (2031); Jr. Open 7th Grade,az phenoms:7th,teams/13u/az-phenoms-7th.html
 EYBL,AZ Phenoms,Jr. Open 7th Grade,,az phenoms:7th,13,normalized,matched,Jr. Open 7th Grade,5,9,AZ PHENOMS; AZ Phenoms,7th Grade Boys (2031); Jr. Open 7th Grade,az phenoms:7th,teams/13u/az-phenoms-7th.html
+EYBL,AZ Unity,Jr. EYBL Open 8th Grade Boys (2031),boys,az unity:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,AZ Unity,Jr. EYBL Open 8th Grade Boys (2031),az unity:8th,
 EYBL,AZ Unity SEB,6th Grade Boys (2032),boys,az unity seb:6th,12,normalized,matched,6th Grade Boys (2032),3,6,AZ Unity SEB,6th Grade Boys (2032); Jr. Open 6th Grade,az unity seb:6th,teams/12u/az-unity-seb-6th.html
 EYBL,AZ Unity SEB,7th Grade Boys (2031),boys,az unity seb:7th,13,normalized,matched,7th Grade Boys (2031),4,9,AZ Unity SEB,7th Grade Boys (2031); Jr. Open 7th Grade,az unity seb:7th,teams/13u/az-unity-seb-7th.html
 EYBL,AZ Unity SEB,Jr. Open 6th Grade,,az unity seb:6th,12,normalized,matched,Jr. Open 6th Grade,3,6,AZ Unity SEB,6th Grade Boys (2032); Jr. Open 6th Grade,az unity seb:6th,teams/12u/az-unity-seb-6th.html
@@ -842,14 +846,19 @@ EYBL,Arizona Unity,15U,boys,arizona unity:15u,15,normalized,unmatched,15U,21,0,,
 EYBL,Arizona Unity,16U,boys,arizona unity:16u,16,normalized,unmatched,16U,13,0,,,,
 EYBL,Arizona Unity,17U,boys,arizona unity:17u,17,normalized,unmatched,17U,20,0,,,,
 EYBL,Arizona Unity,6th Grade Boys (2032),boys,arizona unity:6th,12,normalized,matched,6th Grade Boys (2032),5,9,Arizona Unity,6th Grade Boys (2032); Jr. Open 6th Grade,arizona unity:6th,teams/12u/arizona-unity-6th.html
-EYBL,Arizona Unity,7th Grade Boys (2031),boys,arizona unity:7th,13,normalized,matched,7th Grade Boys (2031),8,8,Arizona Unity,7th Grade Boys (2031),arizona unity:7th,teams/13u/arizona-unity-7th.html
-EYBL,Arizona Unity,8th Grade Boys (2030),boys,arizona unity:8th,14,normalized,matched,8th Grade Boys (2030),8,8,Arizona Unity,8th Grade Boys (2030),arizona unity:8th,teams/14u/arizona-unity-8th.html
+EYBL,Arizona Unity,7th Grade Boys (2031),boys,arizona unity:7th,13,normalized,matched,7th Grade Boys (2031),8,15,Arizona Unity,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),arizona unity:7th,teams/13u/arizona-unity-7th.html
+EYBL,Arizona Unity,8th Grade Boys (2030),boys,arizona unity:8th,14,normalized,matched,8th Grade Boys (2030),8,15,Arizona Unity,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),arizona unity:8th,teams/14u/arizona-unity-8th.html
+EYBL,Arizona Unity,Jr. EYBL 7th Grade Boys (2032),boys,arizona unity:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,15,Arizona Unity,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),arizona unity:7th,teams/13u/arizona-unity-7th.html
+EYBL,Arizona Unity,Jr. EYBL 8th Grade Boys (2031),boys,arizona unity:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,15,Arizona Unity,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),arizona unity:8th,teams/14u/arizona-unity-8th.html
 EYBL,Arizona Unity,Jr. Open 6th Grade,,arizona unity:6th,12,normalized,matched,Jr. Open 6th Grade,4,9,Arizona Unity,6th Grade Boys (2032); Jr. Open 6th Grade,arizona unity:6th,teams/12u/arizona-unity-6th.html
+EYBL,Arizona Unity Telfair,Jr. EYBL Open 8th Grade Boys (2031),boys,arizona unity telfair:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Arizona Unity Telfair,Jr. EYBL Open 8th Grade Boys (2031),arizona unity telfair:8th,
 EYBL,Ayo Dos Elite,EYCL 15'S,boys,ayo dos elite:15u,15,normalized,matched,EYCL 15'S,13,13,Ayo Dos Elite,EYCL 15'S,ayo dos elite:15u,teams/15u/ayo-dos-elite-15u.html
 EYBL,BLUE CHIP ELITE,8th Grade Boys (2030),boys,blue chip elite:8th,14,normalized,matched,8th Grade Boys (2030),4,9,BLUE CHIP ELITE,8th Grade Boys (2030); Jr. Open 8th Grade,blue chip elite:8th,teams/14u/blue-chip-elite-8th.html
 EYBL,BLUE CHIP ELITE,Jr. Open 8th Grade,,blue chip elite:8th,14,normalized,matched,Jr. Open 8th Grade,5,9,BLUE CHIP ELITE,8th Grade Boys (2030); Jr. Open 8th Grade,blue chip elite:8th,teams/14u/blue-chip-elite-8th.html
 EYBL,BLUE CHIP SELECT,8th Grade Boys (2030),boys,blue chip select:8th,14,normalized,matched,8th Grade Boys (2030),4,8,BLUE CHIP SELECT; BLUE CHIP Select,8th Grade Boys (2030); Jr. Open 8th Grade,blue chip select:8th,teams/14u/blue-chip-select-8th.html
 EYBL,BLUE CHIP Select,Jr. Open 8th Grade,,blue chip select:8th,14,normalized,matched,Jr. Open 8th Grade,4,8,BLUE CHIP SELECT; BLUE CHIP Select,8th Grade Boys (2030); Jr. Open 8th Grade,blue chip select:8th,teams/14u/blue-chip-select-8th.html
+EYBL,BMG,Jr. EYBL Open 7th Grade Boys (2032),boys,bmg:7th,13,normalized,matched,Jr. EYBL Open 7th Grade Boys (2032),7,7,BMG,Jr. EYBL Open 7th Grade Boys (2032),bmg:7th,
+EYBL,BMG,Jr. EYBL Open 8th Grade Boys (2031),boys,bmg national:14u,14,override,matched,Jr. EYBL Open 8th Grade Boys (2031),7,30,BMG; BMG 14U National; BMG 14u National; BMG Soldiers 14U National; BMG Soldiers National 8th/14U,14U/8th Grade; 14U/8th Grade Gold; 14u Gold; 15U; JV Boys 1; Jr. EYBL Open 8th Grade Boys (2031),bmg national:14u,teams/14u/bmg-national-14u.html
 EYBL,Bates Fundamentals,15U,boys,bates fundamentals:15u,15,normalized,unmatched,15U,13,0,,,,
 EYBL,Bates Fundamentals,EYCL 16'S,boys,bates fundamentals:16u,16,normalized,matched,EYCL 16'S,13,13,Bates Fundamentals,EYCL 16'S,bates fundamentals:16u,
 EYBL,Bates Fundamentals,EYCL 17'S,boys,bates fundamentals:17u,17,normalized,matched,EYCL 17'S,16,16,Bates Fundamentals,EYCL 17'S,bates fundamentals:17u,
@@ -868,6 +877,11 @@ EYBL,CP3,16U,boys,cp3:16u,16,normalized,unmatched,16U,21,0,,,,
 EYBL,CP3,17U,boys,cp3:17u,17,normalized,unmatched,17U,21,0,,,,
 EYBL,Cal Cubs,8th Grade Boys (2030),boys,cal cubs:8th,14,normalized,matched,8th Grade Boys (2030),3,8,Cal Cubs,8th Grade Boys (2030); Jr. Open 8th Grade,cal cubs:8th,teams/14u/cal-cubs-8th.html
 EYBL,Cal Cubs,Jr. Open 8th Grade,,cal cubs:8th,14,normalized,matched,Jr. Open 8th Grade,5,8,Cal Cubs,8th Grade Boys (2030); Jr. Open 8th Grade,cal cubs:8th,teams/14u/cal-cubs-8th.html
+EYBL,Cal Stars,Jr. EYBL 7th Grade Girls (2032),girls,cal stars:7th girls,13,normalized,matched,Jr. EYBL 7th Grade Girls (2032),4,4,Cal Stars,Jr. EYBL 7th Grade Girls (2032),cal stars:7th girls,
+EYBL,Cal Stars,Jr. EYBL 8th Grade Girls (2031),girls,cal stars:8th girls,14,normalized,matched,Jr. EYBL 8th Grade Girls (2031),4,4,Cal Stars,Jr. EYBL 8th Grade Girls (2031),cal stars:8th girls,
+EYBL,Cal Stars,Jr. EYBL Open 6th Grade Girls (2033),girls,cal stars:6th girls,12,normalized,matched,Jr. EYBL Open 6th Grade Girls (2033),3,6,Cal Stars,6th Girls; Jr. EYBL Open 6th Grade Girls (2033),cal stars:6th girls,
+EYBL,Cali Rebels,Jr. EYBL Open 6th Grade Boys (2033),boys,cali rebels:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,7,Cali Rebels,Jr. EYBL Open 6th Grade Boys (2033),cali rebels:6th,
+EYBL,Carson Select,Jr. EYBL 7th Grade Girls (2032),girls,carson select:7th girls,13,normalized,matched,Jr. EYBL 7th Grade Girls (2032),4,4,Carson Select,Jr. EYBL 7th Grade Girls (2032),carson select:7th girls,
 EYBL,Central Valley Legends,Jr. Open 8th Grade,,central valley legends:8th,14,normalized,matched,Jr. Open 8th Grade,5,5,Central Valley Legends,Jr. Open 8th Grade,central valley legends:8th,teams/14u/central-valley-legends-8th.html
 EYBL,Central Valley Legends Gold,8th Grade Boys (2030),boys,central valley legends gold:8th,14,normalized,matched,8th Grade Boys (2030),4,4,Central Valley Legends Gold,8th Grade Boys (2030),central valley legends gold:8th,teams/14u/central-valley-legends-gold-8th.html
 EYBL,Chicago Fire,EYCL 17'S,boys,chicago fire:17u,17,normalized,matched,EYCL 17'S,16,16,Chicago Fire,EYCL 17'S,chicago fire:17u,
@@ -887,6 +901,12 @@ EYBL,Colorado Magic,Jr. Open 7th Grade,,colorado magic:7th,13,normalized,matched
 EYBL,Colorado Magic,Jr. Open 8th Grade,,colorado magic:8th,14,normalized,matched,Jr. Open 8th Grade,5,9,Colorado Magic,8th Grade Boys (2030); Jr. Open 8th Grade,colorado magic:8th,teams/14u/colorado-magic-8th.html
 EYBL,Compton Lightning,Jr. Open 7th Grade,,compton lightning:7th,13,normalized,matched,Jr. Open 7th Grade,4,4,Compton Lightning,Jr. Open 7th Grade,compton lightning:7th,teams/13u/compton-lightning-7th.html
 EYBL,Compton Lightning,Jr. Open 8th Grade,,compton lightning:8th,14,normalized,matched,Jr. Open 8th Grade,3,3,Compton Lightning,Jr. Open 8th Grade,compton lightning:8th,teams/14u/compton-lightning-8th.html
+EYBL,DTermined LA,Jr. EYBL Open 7th Grade Boys (2032),boys,dtermined la:7th,13,normalized,matched,Jr. EYBL Open 7th Grade Boys (2032),7,7,DTermined LA,Jr. EYBL Open 7th Grade Boys (2032),dtermined la:7th,
+EYBL,DTermined National,Jr. EYBL Open 7th Grade Boys (2032),boys,dtermined national:7th,13,normalized,matched,Jr. EYBL Open 7th Grade Boys (2032),7,7,DTermined National,Jr. EYBL Open 7th Grade Boys (2032),dtermined national:7th,
+EYBL,DTermined National,Jr. EYBL Open 8th Grade Boys (2031),boys,dtermined national:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,DTermined National,Jr. EYBL Open 8th Grade Boys (2031),dtermined national:8th,
+EYBL,DTermined National IE,Jr. EYBL Open 5th Grade Boys (2034),boys,dtermined national ie:5th,11,normalized,matched,Jr. EYBL Open 5th Grade Boys (2034),7,7,DTermined National IE,Jr. EYBL Open 5th Grade Boys (2034),dtermined national ie:5th,
+EYBL,DTermined National IE,Jr. EYBL Open 6th Grade Boys (2033),boys,dtermined national ie:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,7,DTermined National IE,Jr. EYBL Open 6th Grade Boys (2033),dtermined national ie:6th,
+EYBL,DTermined National LA,Jr. EYBL Open 6th Grade Boys (2033),boys,dtermined national la:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,7,DTermined National LA,Jr. EYBL Open 6th Grade Boys (2033),dtermined national la:6th,
 EYBL,Drive Nation,15U,boys,drive nation:15u,15,normalized,unmatched,15U,13,0,,,,
 EYBL,Drive Nation,16U,boys,drive nation:16u,16,normalized,unmatched,16U,13,0,,,,
 EYBL,Drive Nation,17U,boys,drive nation:17u,17,normalized,unmatched,17U,23,0,,,,
@@ -905,15 +925,29 @@ EYBL,Fly Select,EYCL 17'S,boys,fly select:17u,17,normalized,matched,EYCL 17'S,16
 EYBL,Fly Select 14U (Or),8th Grade Boys (2030),boys,fly select or:14u,14,normalized,matched,8th Grade Boys (2030),4,4,Fly Select 14U (Or),8th Grade Boys (2030),fly select or:14u,teams/14u/fly-select-or-14u.html
 EYBL,Frohlich Sports Academy,Jr. Open 7th Grade,,frohlich sports academy:7th,13,normalized,matched,Jr. Open 7th Grade,5,5,Frohlich Sports Academy,Jr. Open 7th Grade,frohlich sports academy:7th,teams/13u/frohlich-sports-academy-7th.html
 EYBL,Frohlich Sports Academy 2031,7th Grade Boys (2031),boys,frohlich sports academy 2031:7th,13,normalized,matched,7th Grade Boys (2031),4,4,Frohlich Sports Academy 2031,7th Grade Boys (2031),frohlich sports academy 2031:7th,teams/13u/frohlich-sports-academy-2031-7th.html
+EYBL,Fröhlich Sports Academy,Jr. EYBL 7th Grade Girls (2032),girls,fröhlich sports academy:7th girls,13,normalized,matched,Jr. EYBL 7th Grade Girls (2032),4,4,Fröhlich Sports Academy,Jr. EYBL 7th Grade Girls (2032),fröhlich sports academy:7th girls,
+EYBL,Fröhlich Sports Academy,Jr. EYBL 8th Grade Girls (2031),girls,fröhlich sports academy:8th girls,14,normalized,matched,Jr. EYBL 8th Grade Girls (2031),4,4,Fröhlich Sports Academy,Jr. EYBL 8th Grade Girls (2031),fröhlich sports academy:8th girls,
+EYBL,Fröhlich Sports Academy,Jr. EYBL Open 6th Grade Boys (2033),boys,fröhlich sports academy:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,7,Fröhlich Sports Academy,Jr. EYBL Open 6th Grade Boys (2033),fröhlich sports academy:6th,
+EYBL,Fröhlich Sports Academy,Jr. EYBL Open 6th Grade Girls (2033),girls,fröhlich sports academy:6th girls,12,normalized,matched,Jr. EYBL Open 6th Grade Girls (2033),3,3,Fröhlich Sports Academy,Jr. EYBL Open 6th Grade Girls (2033),fröhlich sports academy:6th girls,
+EYBL,Fröhlich Sports Academy,Jr. EYBL Open 7th Grade Boys (2032),boys,fröhlich sports academy:7th,13,normalized,matched,Jr. EYBL Open 7th Grade Boys (2032),7,7,Fröhlich Sports Academy,Jr. EYBL Open 7th Grade Boys (2032),fröhlich sports academy:7th,
+EYBL,Fröhlich Sports Academy,Jr. EYBL Open 8th Grade Boys (2031),boys,fröhlich sports academy:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Fröhlich Sports Academy,Jr. EYBL Open 8th Grade Boys (2031),fröhlich sports academy:8th,
 EYBL,GameSpeed Academy,6th Grade Boys (2032),boys,gamespeed academy:6th,12,normalized,matched,6th Grade Boys (2032),3,10,GameSpeed Academy; Gamespeed Academy,6th Grade Boys; 6th Grade Boys (2032),gamespeed academy:6th,teams/12u/gamespeed-academy-6th.html
 EYBL,GameSpeed Academy 2031,7th Grade Boys (2031),boys,gamespeed academy 2031:7th,13,normalized,matched,7th Grade Boys (2031),4,4,GameSpeed Academy 2031,7th Grade Boys (2031),gamespeed academy 2031:7th,teams/13u/gamespeed-academy-2031-7th.html
 EYBL,Gamespeed,Jr. Open 6th Grade,,gamespeed:6th,12,normalized,matched,Jr. Open 6th Grade,4,4,Gamespeed,Jr. Open 6th Grade,gamespeed:6th,teams/12u/gamespeed-6th.html
 EYBL,Gamespeed,Jr. Open 7th Grade,,gamespeed:7th,13,normalized,matched,Jr. Open 7th Grade,5,5,Gamespeed,Jr. Open 7th Grade,gamespeed:7th,teams/13u/gamespeed-7th.html
-EYBL,Genesis Basketball,7th Grade Boys (2031),boys,genesis basketball:7th,13,normalized,matched,7th Grade Boys (2031),8,8,Genesis Basketball,7th Grade Boys (2031),genesis basketball:7th,teams/13u/genesis-basketball-7th.html
-EYBL,Genesis Basketball,8th Grade Boys (2030),boys,genesis basketball:8th,14,normalized,matched,8th Grade Boys (2030),8,8,Genesis Basketball,8th Grade Boys (2030),genesis basketball:8th,teams/14u/genesis-basketball-8th.html
+EYBL,Genesis Basketball,7th Grade Boys (2031),boys,genesis basketball:7th,13,normalized,matched,7th Grade Boys (2031),8,15,Genesis Basketball,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),genesis basketball:7th,teams/13u/genesis-basketball-7th.html
+EYBL,Genesis Basketball,8th Grade Boys (2030),boys,genesis basketball:8th,14,normalized,matched,8th Grade Boys (2030),8,15,Genesis Basketball,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),genesis basketball:8th,teams/14u/genesis-basketball-8th.html
+EYBL,Genesis Basketball,Jr. EYBL 7th Grade Boys (2032),boys,genesis basketball:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,15,Genesis Basketball,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),genesis basketball:7th,teams/13u/genesis-basketball-7th.html
+EYBL,Genesis Basketball,Jr. EYBL 8th Grade Boys (2031),boys,genesis basketball:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,15,Genesis Basketball,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),genesis basketball:8th,teams/14u/genesis-basketball-8th.html
+EYBL,Genesis Blue,Jr. EYBL Open 6th Grade Boys (2033),boys,genesis blue:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,7,Genesis Blue,Jr. EYBL Open 6th Grade Boys (2033),genesis blue:6th,
+EYBL,Genesis Blue,Jr. EYBL Open 7th Grade Boys (2032),boys,genesis blue:7th,13,normalized,matched,Jr. EYBL Open 7th Grade Boys (2032),7,7,Genesis Blue,Jr. EYBL Open 7th Grade Boys (2032),genesis blue:7th,
+EYBL,Genesis Blue,Jr. EYBL Open 8th Grade Boys (2031),boys,genesis blue:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Genesis Blue,Jr. EYBL Open 8th Grade Boys (2031),genesis blue:8th,
 EYBL,Genesis Canada,EYCL 15'S,boys,genesis canada:15u,15,normalized,matched,EYCL 15'S,13,13,Genesis Canada,EYCL 15'S,genesis canada:15u,teams/15u/genesis-canada-15u.html
 EYBL,Genesis Canada,EYCL 16'S,boys,genesis canada:16u,16,normalized,matched,EYCL 16'S,13,13,Genesis Canada,EYCL 16'S,genesis canada:16u,
 EYBL,Genesis Canada,EYCL 17'S,boys,genesis canada:17u,17,normalized,matched,EYCL 17'S,16,16,Genesis Canada,EYCL 17'S,genesis canada:17u,
+EYBL,Genesis YEG,Jr. EYBL Open 6th Grade Boys (2033),boys,genesis yeg:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,7,Genesis YEG,Jr. EYBL Open 6th Grade Boys (2033),genesis yeg:6th,
+EYBL,Genesis YEG,Jr. EYBL Open 7th Grade Boys (2032),boys,genesis yeg:7th,13,normalized,matched,Jr. EYBL Open 7th Grade Boys (2032),7,7,Genesis YEG,Jr. EYBL Open 7th Grade Boys (2032),genesis yeg:7th,
+EYBL,Genesis YEG,Jr. EYBL Open 8th Grade Boys (2031),boys,genesis yeg:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Genesis YEG,Jr. EYBL Open 8th Grade Boys (2031),genesis yeg:8th,
 EYBL,Georgia Stars,15U,boys,georgia stars:15u,15,normalized,unmatched,15U,13,0,,,,
 EYBL,Georgia Stars,16U,boys,georgia stars:16u,16,normalized,unmatched,16U,19,0,,,,
 EYBL,Georgia Stars,17U,boys,georgia stars:17u,17,normalized,matched,17U,7,16,Georgia Stars,EYCL 17'S,georgia stars:17u,
@@ -961,6 +995,8 @@ EYBL,Kingdom Hoops,EYCL 16'S,boys,kingdom hoops:16u,16,normalized,matched,EYCL 1
 EYBL,Kingdom Hoops,EYCL 17'S,boys,kingdom hoops:17u,17,normalized,matched,EYCL 17'S,16,17,Kingdom Hoops,EYCL 17'S,kingdom hoops:17u,
 EYBL,L43 (4 Game Guarantee Consolation (Linked)),6th Grade Boys (2032),boys,l43 4 game guarantee consolation linked:6th,12,normalized,matched,6th Grade Boys (2032),1,1,L43 (4 Game Guarantee Consolation (Linked)),6th Grade Boys (2032),l43 4 game guarantee consolation linked:6th,
 EYBL,LSBA Elite,Jr. Open 7th Grade,,lsba elite:7th,13,normalized,matched,Jr. Open 7th Grade,4,4,LSBA Elite,Jr. Open 7th Grade,lsba elite:7th,teams/13u/lsba-elite-7th.html
+EYBL,Las Vegas Storm,Jr. EYBL 7th Grade Girls (2032),girls,las vegas storm:7th girls,13,normalized,matched,Jr. EYBL 7th Grade Girls (2032),4,4,Las Vegas Storm,Jr. EYBL 7th Grade Girls (2032),las vegas storm:7th girls,
+EYBL,Las Vegas Storm,Jr. EYBL 8th Grade Girls (2031),girls,las vegas storm:8th girls,14,normalized,matched,Jr. EYBL 8th Grade Girls (2031),4,4,Las Vegas Storm,Jr. EYBL 8th Grade Girls (2031),las vegas storm:8th girls,
 EYBL,Legynds,15U,boys,legynds:15u,15,normalized,unmatched,15U,13,0,,,,
 EYBL,Legynds,16U,boys,legynds:16u,16,normalized,unmatched,16U,18,0,,,,
 EYBL,Legynds,EYCL 17'S,boys,legynds:17u,17,normalized,matched,EYCL 17'S,16,16,Legynds,EYCL 17'S,legynds:17u,
@@ -982,6 +1018,10 @@ EYBL,MOKAN SPURS,EYCL 17'S,boys,mokan spurs:17u,17,normalized,matched,EYCL 17'S,
 EYBL,MS Blue Smoke,EYCL 15'S,boys,ms blue smoke:15u,15,normalized,matched,EYCL 15'S,13,13,MS Blue Smoke,EYCL 15'S,ms blue smoke:15u,teams/15u/ms-blue-smoke-15u.html
 EYBL,MS Blue Smoke,EYCL 16'S,boys,ms blue smoke:16u,16,normalized,matched,EYCL 16'S,13,13,MS Blue Smoke,EYCL 16'S,ms blue smoke:16u,
 EYBL,MS Blue Smoke,EYCL 17'S,boys,ms blue smoke:17u,17,normalized,matched,EYCL 17'S,16,16,MS Blue Smoke,EYCL 17'S,ms blue smoke:17u,
+EYBL,MW Premier,Jr. EYBL 8th Grade Girls (2031),girls,mw premier:8th girls,14,normalized,matched,Jr. EYBL 8th Grade Girls (2031),4,4,MW Premier,Jr. EYBL 8th Grade Girls (2031),mw premier:8th girls,
+EYBL,MW Premier,Jr. EYBL Open 6th Grade Girls (2033),girls,mw premier:6th girls,12,normalized,matched,Jr. EYBL Open 6th Grade Girls (2033),3,3,MW Premier,Jr. EYBL Open 6th Grade Girls (2033),mw premier:6th girls,
+EYBL,MXB,Jr. EYBL 7th Grade Girls (2032),girls,mxb:7th girls,13,normalized,matched,Jr. EYBL 7th Grade Girls (2032),4,4,MXB,Jr. EYBL 7th Grade Girls (2032),mxb:7th girls,
+EYBL,MXB,Jr. EYBL 8th Grade Girls (2031),girls,mxb:8th girls,14,normalized,matched,Jr. EYBL 8th Grade Girls (2031),4,4,MXB,Jr. EYBL 8th Grade Girls (2031),mxb:8th girls,
 EYBL,Mac Irvin Fire,15U,boys,mac irvin fire:15u,15,normalized,unmatched,15U,13,0,,,,
 EYBL,Mac Irvin Fire,16U,boys,mac irvin fire:16u,16,normalized,unmatched,16U,13,0,,,,
 EYBL,Mae Elite,Jr. Open 8th Grade,,mae elite:8th,14,normalized,matched,Jr. Open 8th Grade,5,5,Mae Elite,Jr. Open 8th Grade,mae elite:8th,teams/14u/mae-elite-8th.html
@@ -1000,8 +1040,12 @@ EYBL,NJ Scholars,16U,boys,nj scholars:16u,16,normalized,unmatched,16U,13,0,,,,
 EYBL,NJ Scholars,EYCL 15'S,boys,nj scholars:15u,15,normalized,matched,EYCL 15'S,13,14,NJ Scholars,EYCL 15'S,nj scholars:15u,teams/15u/nj-scholars-15u.html
 EYBL,NJ Scholars,EYCL 17'S,boys,nj scholars:17u,17,normalized,matched,EYCL 17'S,16,16,NJ Scholars,EYCL 17'S,nj scholars:17u,
 EYBL,NOCO Elite 2030,8th Grade Boys (2030),boys,noco elite 2030:8th,14,normalized,matched,8th Grade Boys (2030),4,17,NOCO Elite 2030; NoCo Elite 2030,8th Grade Boys (2030); 8th Green,noco elite 2030:8th,teams/14u/noco-elite-2030-8th.html
+EYBL,NW Arsenal,Jr. EYBL 8th Grade Boys (2031),boys,nw arsenal:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,7,NW Arsenal,Jr. EYBL 8th Grade Boys (2031),nw arsenal:8th,
 EYBL,NW MAGIC 7TH PURPLE,7th Grade Boys (2031),boys,nw magic 7th purple:7th,13,normalized,matched,7th Grade Boys (2031),5,5,NW MAGIC 7TH PURPLE,7th Grade Boys (2031),nw magic 7th purple:7th,teams/13u/nw-magic-7th-purple-7th.html
 EYBL,NW MAGIC 8TH PURPLE,8th Grade Boys (2030),boys,nw magic 8th purple:8th,14,normalized,matched,8th Grade Boys (2030),4,4,NW MAGIC 8TH PURPLE,8th Grade Boys (2030),nw magic 8th purple:8th,teams/14u/nw-magic-8th-purple-8th.html
+EYBL,NW Magic,Jr. EYBL 7th Grade Girls (2032),girls,nw magic:7th girls,13,normalized,matched,Jr. EYBL 7th Grade Girls (2032),4,4,NW Magic,Jr. EYBL 7th Grade Girls (2032),nw magic:7th girls,
+EYBL,NW Magic,Jr. EYBL 8th Grade Girls (2031),girls,nw magic:8th girls,14,normalized,matched,Jr. EYBL 8th Grade Girls (2031),4,4,NW Magic,Jr. EYBL 8th Grade Girls (2031),nw magic:8th girls,
+EYBL,NW Magic,Jr. EYBL Open 6th Grade Girls (2033),girls,nw magic:6th girls,12,normalized,matched,Jr. EYBL Open 6th Grade Girls (2033),3,3,NW Magic,Jr. EYBL Open 6th Grade Girls (2033),nw magic:6th girls,
 EYBL,NW Magic,Jr. Open 7th Grade,,nw magic:7th,13,normalized,matched,Jr. Open 7th Grade,4,4,NW Magic,Jr. Open 7th Grade,nw magic:7th,teams/13u/nw-magic-7th.html
 EYBL,NW Magic,Jr. Open 8th Grade,,nw magic:8th,14,normalized,matched,Jr. Open 8th Grade,4,4,NW Magic,Jr. Open 8th Grade,nw magic:8th,teams/14u/nw-magic-8th.html
 EYBL,NW Rotary,15U,boys,nw rotary:15u,15,normalized,unmatched,15U,13,0,,,,
@@ -1032,13 +1076,22 @@ EYBL,Oakland Soldiers,15U,boys,oakland soldiers:15u,15,normalized,matched,15U,19
 EYBL,Oakland Soldiers,16U,boys,oakland soldiers:16u,16,normalized,matched,16U,18,5,Oakland Soldiers; Oakland Soldiers 16u,16u; 17U,oakland soldiers:16u,
 EYBL,Oakland Soldiers,17U,boys,oakland soldiers:17u,17,normalized,matched,17U,22,3,Oakland Soldiers,17u,oakland soldiers:17u,
 EYBL,Oakland Soldiers,7th Grade Boys (2031),boys,oakland soldiers:7th,13,normalized,matched,7th Grade Boys (2031),4,9,Oakland Soldiers,7th Grade Boys (2031); Jr. Open 7th Grade,oakland soldiers:7th,teams/13u/oakland-soldiers-7th.html
+EYBL,Oakland Soldiers,Jr. EYBL Open 5th Grade Boys (2034),boys,oakland soldiers:5th,11,normalized,matched,Jr. EYBL Open 5th Grade Boys (2034),7,7,Oakland Soldiers,Jr. EYBL Open 5th Grade Boys (2034),oakland soldiers:5th,
+EYBL,Oakland Soldiers,Jr. EYBL Open 6th Grade Boys (2033),boys,oakland soldiers:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,7,Oakland Soldiers,Jr. EYBL Open 6th Grade Boys (2033),oakland soldiers:6th,
 EYBL,Oakland Soldiers,Jr. Open 7th Grade,,oakland soldiers:7th,13,normalized,matched,Jr. Open 7th Grade,5,9,Oakland Soldiers,7th Grade Boys (2031); Jr. Open 7th Grade,oakland soldiers:7th,teams/13u/oakland-soldiers-7th.html
+EYBL,Oakland Soldiers Blue,Jr. EYBL Open 7th Grade Boys (2032),boys,oakland soldiers blue:7th,13,normalized,matched,Jr. EYBL Open 7th Grade Boys (2032),7,7,Oakland Soldiers Blue,Jr. EYBL Open 7th Grade Boys (2032),oakland soldiers blue:7th,
 EYBL,Oakland Soldiers Camo,6th Grade Boys (2032),boys,oakland soldiers camo:6th,12,normalized,matched,6th Grade Boys (2032),4,9,Oakland Soldiers Camo,6th Grade Boys (2032); Jr. Open 6th Grade,oakland soldiers camo:6th,teams/12u/oakland-soldiers-camo-6th.html
-EYBL,Oakland Soldiers Camo,7th Grade Boys (2031),boys,oakland soldiers camo:7th,13,normalized,matched,7th Grade Boys (2031),8,8,Oakland Soldiers Camo,7th Grade Boys (2031),oakland soldiers camo:7th,teams/13u/oakland-soldiers-camo-7th.html
+EYBL,Oakland Soldiers Camo,7th Grade Boys (2031),boys,oakland soldiers camo:7th,13,normalized,matched,7th Grade Boys (2031),8,15,Oakland Soldiers Camo,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),oakland soldiers camo:7th,teams/13u/oakland-soldiers-camo-7th.html
 EYBL,Oakland Soldiers Camo,8th Grade Boys (2030),boys,oakland soldiers camo:14u,14,curated,matched,8th Grade Boys (2030),8,15,Oakland Soldiers 14u Camo; Oakland Soldiers Camo,15u Yellow Division; 8th Grade Boys (2030); 9th Grade (15U) Boys Division 1,oakland soldiers camo:14u,teams/14u/oakland-soldiers-camo-14u.html
+EYBL,Oakland Soldiers Camo,Jr. EYBL 7th Grade Boys (2032),boys,oakland soldiers camo:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,15,Oakland Soldiers Camo,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),oakland soldiers camo:7th,teams/13u/oakland-soldiers-camo-7th.html
+EYBL,Oakland Soldiers Camo,Jr. EYBL 8th Grade Boys (2031),boys,oakland soldiers camo:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,7,Oakland Soldiers Camo,Jr. EYBL 8th Grade Boys (2031),oakland soldiers camo:8th,
 EYBL,Oakland Soldiers Camo,Jr. Open 6th Grade,,oakland soldiers camo:6th,12,normalized,matched,Jr. Open 6th Grade,5,9,Oakland Soldiers Camo,6th Grade Boys (2032); Jr. Open 6th Grade,oakland soldiers camo:6th,teams/12u/oakland-soldiers-camo-6th.html
-EYBL,Oakland Soldiers Navy,7th Grade Boys (2031),boys,oakland soldiers navy:7th,13,normalized,matched,7th Grade Boys (2031),8,8,Oakland Soldiers Navy,7th Grade Boys (2031),oakland soldiers navy:7th,teams/13u/oakland-soldiers-navy-7th.html
-EYBL,Oakland Soldiers Navy,8th Grade Boys (2030),boys,oakland soldiers navy:8th,14,normalized,matched,8th Grade Boys (2030),8,8,Oakland Soldiers Navy,8th Grade Boys (2030),oakland soldiers navy:8th,teams/14u/oakland-soldiers-navy-8th.html
+EYBL,Oakland Soldiers Green,Jr. EYBL Open 8th Grade Boys (2031),boys,oakland soldiers green:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Oakland Soldiers Green,Jr. EYBL Open 8th Grade Boys (2031),oakland soldiers green:8th,
+EYBL,Oakland Soldiers Navy,7th Grade Boys (2031),boys,oakland soldiers navy:7th,13,normalized,matched,7th Grade Boys (2031),8,15,Oakland Soldiers Navy,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),oakland soldiers navy:7th,teams/13u/oakland-soldiers-navy-7th.html
+EYBL,Oakland Soldiers Navy,8th Grade Boys (2030),boys,oakland soldiers navy:8th,14,normalized,matched,8th Grade Boys (2030),8,15,Oakland Soldiers Navy,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),oakland soldiers navy:8th,teams/14u/oakland-soldiers-navy-8th.html
+EYBL,Oakland Soldiers Navy,Jr. EYBL 7th Grade Boys (2032),boys,oakland soldiers navy:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,15,Oakland Soldiers Navy,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),oakland soldiers navy:7th,teams/13u/oakland-soldiers-navy-7th.html
+EYBL,Oakland Soldiers Navy,Jr. EYBL 8th Grade Boys (2031),boys,oakland soldiers navy:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,15,Oakland Soldiers Navy,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),oakland soldiers navy:8th,teams/14u/oakland-soldiers-navy-8th.html
+EYBL,Oakland Soldiers White,Jr. EYBL Open 8th Grade Boys (2031),boys,oakland soldiers white:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Oakland Soldiers White,Jr. EYBL Open 8th Grade Boys (2031),oakland soldiers white:8th,
 EYBL,Ohio Buckets,17U,boys,ohio buckets:17u,17,normalized,matched,17U,8,16,Ohio Buckets,EYCL 17'S,ohio buckets:17u,
 EYBL,Ohio Buckets,EYCL 15'S,boys,ohio buckets:15u,15,normalized,matched,EYCL 15'S,13,13,Ohio Buckets,EYCL 15'S,ohio buckets:15u,teams/15u/ohio-buckets-15u.html
 EYBL,Ohio Buckets,EYCL 16'S,boys,ohio buckets:16u,16,normalized,matched,EYCL 16'S,13,13,Ohio Buckets,EYCL 16'S,ohio buckets:16u,
@@ -1056,13 +1109,24 @@ EYBL,PSA Cardinals,17U,boys,psa cardinals:17u,17,normalized,unmatched,17U,20,0,,
 EYBL,Pasadena Elite,6th Grade Boys (2032),boys,pasadena elite:6th,12,normalized,matched,6th Grade Boys (2032),4,8,Pasadena Elite,6th Grade Boys (2032); Jr. Open 6th Grade,pasadena elite:6th,teams/12u/pasadena-elite-6th.html
 EYBL,Pasadena Elite,Jr. Open 6th Grade,,pasadena elite:6th,12,normalized,matched,Jr. Open 6th Grade,4,8,Pasadena Elite,6th Grade Boys (2032); Jr. Open 6th Grade,pasadena elite:6th,teams/12u/pasadena-elite-6th.html
 EYBL,Paul George Elite,7th Grade Boys (2031),boys,paul george elite:7th,13,normalized,matched,7th Grade Boys (2031),8,8,Paul George Elite,7th Grade Boys (2031),paul george elite:7th,teams/13u/paul-george-elite-7th.html
-EYBL,Paul George Elite,8th Grade Boys (2030),boys,paul george elite:8th,14,normalized,matched,8th Grade Boys (2030),8,8,Paul George Elite,8th Grade Boys (2030),paul george elite:8th,teams/14u/paul-george-elite-8th.html
-EYBL,Paul George Elite Blue,7th Grade Boys (2031),boys,paul george elite blue:7th,13,normalized,matched,7th Grade Boys (2031),5,9,Paul George Elite Blue,7th Grade Boys (2031); Jr. Open 7th Grade,paul george elite blue:7th,teams/13u/paul-george-elite-blue-7th.html
-EYBL,Paul George Elite Blue,Jr. Open 7th Grade,,paul george elite blue:7th,13,normalized,matched,Jr. Open 7th Grade,4,9,Paul George Elite Blue,7th Grade Boys (2031); Jr. Open 7th Grade,paul george elite blue:7th,teams/13u/paul-george-elite-blue-7th.html
+EYBL,Paul George Elite,8th Grade Boys (2030),boys,paul george elite:8th,14,normalized,matched,8th Grade Boys (2030),8,15,Paul George Elite,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),paul george elite:8th,teams/14u/paul-george-elite-8th.html
+EYBL,Paul George Elite,Jr. EYBL 8th Grade Boys (2031),boys,paul george elite:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,15,Paul George Elite,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),paul george elite:8th,teams/14u/paul-george-elite-8th.html
+EYBL,Paul George Elite,Jr. EYBL Open 5th Grade Boys (2034),boys,paul george elite:5th,11,normalized,matched,Jr. EYBL Open 5th Grade Boys (2034),7,7,Paul George Elite,Jr. EYBL Open 5th Grade Boys (2034),paul george elite:5th,
+EYBL,Paul George Elite Blue,7th Grade Boys (2031),boys,paul george elite blue:7th,13,normalized,matched,7th Grade Boys (2031),5,16,Paul George Elite Blue,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032); Jr. Open 7th Grade,paul george elite blue:7th,teams/13u/paul-george-elite-blue-7th.html
+EYBL,Paul George Elite Blue,Jr. EYBL 7th Grade Boys (2032),boys,paul george elite blue:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,16,Paul George Elite Blue,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032); Jr. Open 7th Grade,paul george elite blue:7th,teams/13u/paul-george-elite-blue-7th.html
+EYBL,Paul George Elite Blue,Jr. EYBL Open 6th Grade Boys (2033),boys,paul george elite blue:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,7,Paul George Elite Blue,Jr. EYBL Open 6th Grade Boys (2033),paul george elite blue:6th,
+EYBL,Paul George Elite Blue,Jr. Open 7th Grade,,paul george elite blue:7th,13,normalized,matched,Jr. Open 7th Grade,4,16,Paul George Elite Blue,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032); Jr. Open 7th Grade,paul george elite blue:7th,teams/13u/paul-george-elite-blue-7th.html
 EYBL,Paul George Elite Blue So Cal,6th Grade Boys (2032),boys,paul george elite blue so cal:6th,12,normalized,matched,6th Grade Boys (2032),4,8,Paul George Elite Blue So Cal,6th Grade Boys (2032); Jr. Open 6th Grade,paul george elite blue so cal:6th,teams/12u/paul-george-elite-blue-so-cal-6th.html
 EYBL,Paul George Elite Blue So Cal,Jr. Open 6th Grade,,paul george elite blue so cal:6th,12,normalized,matched,Jr. Open 6th Grade,4,8,Paul George Elite Blue So Cal,6th Grade Boys (2032); Jr. Open 6th Grade,paul george elite blue so cal:6th,teams/12u/paul-george-elite-blue-so-cal-6th.html
+EYBL,Paul George Elite NorCal,Jr. EYBL Open 6th Grade Boys (2033),boys,paul george elite norcal:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,7,Paul George Elite NorCal,Jr. EYBL Open 6th Grade Boys (2033),paul george elite norcal:6th,
+EYBL,Paul George Elite NorCal,Jr. EYBL Open 7th Grade Boys (2032),boys,paul george elite norcal:7th,13,normalized,matched,Jr. EYBL Open 7th Grade Boys (2032),7,7,Paul George Elite NorCal,Jr. EYBL Open 7th Grade Boys (2032),paul george elite norcal:7th,
+EYBL,Paul George Elite NorCal,Jr. EYBL Open 8th Grade Boys (2031),boys,paul george elite norcal:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Paul George Elite NorCal,Jr. EYBL Open 8th Grade Boys (2031),paul george elite norcal:8th,
+EYBL,Paul George Elite Red,Jr. EYBL 7th Grade Boys (2032),boys,paul george elite red:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,7,Paul George Elite Red,Jr. EYBL 7th Grade Boys (2032),paul george elite red:7th,
+EYBL,Paul George Elite Red,Jr. EYBL Open 6th Grade Boys (2033),boys,paul george elite red:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,7,Paul George Elite Red,Jr. EYBL Open 6th Grade Boys (2033),paul george elite red:6th,
+EYBL,Paul George Elite Red,Jr. EYBL Open 8th Grade Boys (2031),boys,paul george elite red:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Paul George Elite Red,Jr. EYBL Open 8th Grade Boys (2031),paul george elite red:8th,
 EYBL,Paul George Elite Red So Cal,6th Grade Boys (2032),boys,paul george elite red so cal:6th,12,normalized,matched,6th Grade Boys (2032),4,7,Paul George Elite Red So Cal,6th Grade Boys (2032); Jr. Open 6th Grade,paul george elite red so cal:6th,teams/12u/paul-george-elite-red-so-cal-6th.html
 EYBL,Paul George Elite Red So Cal,Jr. Open 6th Grade,,paul george elite red so cal:6th,12,normalized,matched,Jr. Open 6th Grade,3,7,Paul George Elite Red So Cal,6th Grade Boys (2032); Jr. Open 6th Grade,paul george elite red so cal:6th,teams/12u/paul-george-elite-red-so-cal-6th.html
+EYBL,Paul George Elite White,Jr. EYBL Open 8th Grade Boys (2031),boys,paul george elite white:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Paul George Elite White,Jr. EYBL Open 8th Grade Boys (2031),paul george elite white:8th,
 EYBL,Phoenix Fire,6th Grade Boys (2032),boys,phoenix fire:6th,12,normalized,matched,6th Grade Boys (2032),2,7,Phoenix Fire,6th Grade Boys (2032); Jr. Open 6th Grade,phoenix fire:6th,teams/12u/phoenix-fire-6th.html
 EYBL,Phoenix Fire,8th Grade Boys (2030),boys,phoenix fire:8th,14,normalized,matched,8th Grade Boys (2030),4,8,Phoenix Fire,8th Grade Boys (2030); Jr. Open 8th Grade,phoenix fire:8th,teams/14u/phoenix-fire-8th.html
 EYBL,Phoenix Fire,Jr. Open 6th Grade,,phoenix fire:6th,12,normalized,matched,Jr. Open 6th Grade,5,7,Phoenix Fire,6th Grade Boys (2032); Jr. Open 6th Grade,phoenix fire:6th,teams/12u/phoenix-fire-6th.html
@@ -1071,17 +1135,23 @@ EYBL,Phoenix United,16U,boys,phoenix united:16u,16,normalized,matched,16U,1,14,P
 EYBL,Phoenix United,EYCL 15'S,boys,phoenix united:15u,15,normalized,matched,EYCL 15'S,13,13,Phoenix United,EYCL 15'S,phoenix united:15u,teams/15u/phoenix-united-15u.html
 EYBL,Phoenix United,EYCL 16'S,boys,phoenix united:16u,16,normalized,matched,EYCL 16'S,13,14,Phoenix United,EYCL 16'S,phoenix united:16u,
 EYBL,Phoenix United,EYCL 17'S,boys,phoenix united:17u,17,normalized,matched,EYCL 17'S,16,16,Phoenix United,EYCL 17'S,phoenix united:17u,
-EYBL,Pluto Prospects,7th Grade Boys (2031),boys,pluto prospects:7th,13,normalized,matched,7th Grade Boys (2031),8,8,Pluto Prospects,7th Grade Boys (2031),pluto prospects:7th,teams/13u/pluto-prospects-7th.html
-EYBL,Pluto Prospects,8th Grade Boys (2030),boys,pluto prospects:8th,14,normalized,matched,8th Grade Boys (2030),8,8,Pluto Prospects,8th Grade Boys (2030),pluto prospects:8th,teams/14u/pluto-prospects-8th.html
+EYBL,Phoenix United,Jr. EYBL 7th Grade Boys (2032),boys,phoenix united:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,7,Phoenix United,Jr. EYBL 7th Grade Boys (2032),phoenix united:7th,
+EYBL,Phoenix United,Jr. EYBL Open 8th Grade Boys (2031),boys,phoenix united:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Phoenix United,Jr. EYBL Open 8th Grade Boys (2031),phoenix united:8th,
+EYBL,Pluto Prospects,7th Grade Boys (2031),boys,pluto prospects:7th,13,normalized,matched,7th Grade Boys (2031),8,15,Pluto Prospects,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),pluto prospects:7th,teams/13u/pluto-prospects-7th.html
+EYBL,Pluto Prospects,8th Grade Boys (2030),boys,pluto prospects:8th,14,normalized,matched,8th Grade Boys (2030),8,15,Pluto Prospects,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),pluto prospects:8th,teams/14u/pluto-prospects-8th.html
 EYBL,Pluto Prospects,EYCL 15'S,boys,pluto prospects:15u,15,normalized,matched,EYCL 15'S,13,13,Pluto Prospects,EYCL 15'S,pluto prospects:15u,teams/15u/pluto-prospects-15u.html
 EYBL,Pluto Prospects,EYCL 16'S,boys,pluto prospects:16u,16,normalized,matched,EYCL 16'S,13,13,Pluto Prospects,EYCL 16'S,pluto prospects:16u,
 EYBL,Pluto Prospects,EYCL 17'S,boys,pluto prospects:17u,17,normalized,matched,EYCL 17'S,16,16,Pluto Prospects,EYCL 17'S,pluto prospects:17u,
+EYBL,Pluto Prospects,Jr. EYBL 7th Grade Boys (2032),boys,pluto prospects:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,15,Pluto Prospects,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),pluto prospects:7th,teams/13u/pluto-prospects-7th.html
+EYBL,Pluto Prospects,Jr. EYBL 8th Grade Boys (2031),boys,pluto prospects:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,15,Pluto Prospects,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),pluto prospects:8th,teams/14u/pluto-prospects-8th.html
 EYBL,Primo Soldiers,Jr. Open 7th Grade,,primo soldiers:7th,13,normalized,matched,Jr. Open 7th Grade,3,8,Primo Soldiers,7th/8th; Jr. Open 7th Grade,primo soldiers:7th,teams/13u/primo-soldiers-7th.html
 EYBL,Pro Skills,15U,boys,pro skills:15u,15,normalized,unmatched,15U,13,0,,,,
 EYBL,Pro Skills,16U,boys,pro skills:16u,16,normalized,unmatched,16U,18,0,,,,
 EYBL,Pro Skills,17U,boys,pro skills:17u,17,normalized,unmatched,17U,22,0,,,,
 EYBL,Pro Visions Next Up,Jr. Open 6th Grade,,pro visions next up:6th,12,normalized,matched,Jr. Open 6th Grade,4,4,Pro Visions Next Up,Jr. Open 6th Grade,pro visions next up:6th,teams/12u/pro-visions-next-up-6th.html
 EYBL,Pro's Vision Next Up,6th Grade Boys (2032),boys,pro's vision next up:6th,12,normalized,matched,6th Grade Boys (2032),4,4,Pro's Vision Next Up,6th Grade Boys (2032),pro's vision next up:6th,teams/12u/pro-s-vision-next-up-6th.html
+EYBL,Proformance,Jr. EYBL Open 8th Grade Boys (2031),boys,proformance:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Proformance,Jr. EYBL Open 8th Grade Boys (2031),proformance:8th,
+EYBL,Proformance Athletics,Jr. EYBL 8th Grade Girls (2031),girls,proformance athletics:8th girls,14,normalized,matched,Jr. EYBL 8th Grade Girls (2031),4,4,Proformance Athletics,Jr. EYBL 8th Grade Girls (2031),proformance athletics:8th girls,
 EYBL,Reach & Teach,Jr. Open 7th Grade,,reach & teach:7th,13,normalized,matched,Jr. Open 7th Grade,4,4,Reach & Teach,Jr. Open 7th Grade,reach & teach:7th,teams/13u/reach-teach-7th.html
 EYBL,Reach & Teach Premier,7th Grade Boys (2031),boys,reach & teach premier:7th,13,normalized,matched,7th Grade Boys (2031),5,5,Reach & Teach Premier,7th Grade Boys (2031),reach & teach premier:7th,teams/13u/reach-teach-premier-7th.html
 EYBL,Redding Raptors,Jr. Open 8th Grade,,redding raptors:8th,14,normalized,matched,Jr. Open 8th Grade,4,4,Redding Raptors,Jr. Open 8th Grade,redding raptors:8th,teams/14u/redding-raptors-8th.html
@@ -1089,15 +1159,26 @@ EYBL,Redding Raptors - Green,8th Grade Boys (2030),boys,redding raptors green:8t
 EYBL,Rens United,EYCL 15'S,boys,rens united:15u,15,normalized,matched,EYCL 15'S,13,13,Rens United,EYCL 15'S,rens united:15u,teams/15u/rens-united-15u.html
 EYBL,Rens United,EYCL 16'S,boys,rens united:16u,16,normalized,matched,EYCL 16'S,13,13,Rens United,EYCL 16'S,rens united:16u,
 EYBL,Rens United,EYCL 17'S,boys,rens united:17u,17,normalized,matched,EYCL 17'S,16,16,Rens United,EYCL 17'S,rens united:17u,
-EYBL,Rose City Rebels,7th Grade Boys (2031),boys,rose city rebels:7th,13,normalized,matched,7th Grade Boys (2031),8,8,Rose City Rebels,7th Grade Boys (2031),rose city rebels:7th,teams/13u/rose-city-rebels-7th.html
-EYBL,Rose City Rebels,8th Grade Boys (2030),boys,rose city rebels:8th,14,normalized,matched,8th Grade Boys (2030),8,12,Rose City Rebels,8th Grade Boys (2030); Jr. Open 8th Grade,rose city rebels:8th,teams/14u/rose-city-rebels-8th.html
-EYBL,Rose City Rebels,Jr. Open 8th Grade,,rose city rebels:8th,14,normalized,matched,Jr. Open 8th Grade,4,12,Rose City Rebels,8th Grade Boys (2030); Jr. Open 8th Grade,rose city rebels:8th,teams/14u/rose-city-rebels-8th.html
-EYBL,Rotary Style,7th Grade Boys (2031),boys,rotary style:7th,13,normalized,matched,7th Grade Boys (2031),8,8,Rotary Style,7th Grade Boys (2031),rotary style:7th,teams/13u/rotary-style-7th.html
-EYBL,Rotary Style,8th Grade Boys (2030),boys,rotary style:8th,14,normalized,matched,8th Grade Boys (2030),8,8,Rotary Style,8th Grade Boys (2030),rotary style:8th,teams/14u/rotary-style-8th.html
+EYBL,Rose City Rebels,7th Grade Boys (2031),boys,rose city rebels:7th,13,normalized,matched,7th Grade Boys (2031),8,15,Rose City Rebels,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),rose city rebels:7th,teams/13u/rose-city-rebels-7th.html
+EYBL,Rose City Rebels,8th Grade Boys (2030),boys,rose city rebels:8th,14,normalized,matched,8th Grade Boys (2030),8,26,Rose City Rebels,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031); Jr. EYBL Open 8th Grade Boys (2031); Jr. Open 8th Grade,rose city rebels:8th,teams/14u/rose-city-rebels-8th.html
+EYBL,Rose City Rebels,Jr. EYBL 7th Grade Boys (2032),boys,rose city rebels:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,15,Rose City Rebels,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),rose city rebels:7th,teams/13u/rose-city-rebels-7th.html
+EYBL,Rose City Rebels,Jr. EYBL 8th Grade Boys (2031),boys,rose city rebels:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,26,Rose City Rebels,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031); Jr. EYBL Open 8th Grade Boys (2031); Jr. Open 8th Grade,rose city rebels:8th,teams/14u/rose-city-rebels-8th.html
+EYBL,Rose City Rebels,Jr. EYBL Open 5th Grade Boys (2034),boys,rose city rebels:5th,11,normalized,matched,Jr. EYBL Open 5th Grade Boys (2034),7,7,Rose City Rebels,Jr. EYBL Open 5th Grade Boys (2034),rose city rebels:5th,
+EYBL,Rose City Rebels,Jr. EYBL Open 8th Grade Boys (2031),boys,rose city rebels:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,26,Rose City Rebels,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031); Jr. EYBL Open 8th Grade Boys (2031); Jr. Open 8th Grade,rose city rebels:8th,teams/14u/rose-city-rebels-8th.html
+EYBL,Rose City Rebels,Jr. Open 8th Grade,,rose city rebels:8th,14,normalized,matched,Jr. Open 8th Grade,4,26,Rose City Rebels,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031); Jr. EYBL Open 8th Grade Boys (2031); Jr. Open 8th Grade,rose city rebels:8th,teams/14u/rose-city-rebels-8th.html
+EYBL,Rose City Rebels - Black,Jr. EYBL Open 6th Grade Boys (2033),boys,rose city rebels black:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,7,Rose City Rebels - Black,Jr. EYBL Open 6th Grade Boys (2033),rose city rebels black:6th,
+EYBL,Rose City Rebels - White,Jr. EYBL Open 6th Grade Boys (2033),boys,rose city rebels white:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,7,Rose City Rebels - White,Jr. EYBL Open 6th Grade Boys (2033),rose city rebels white:6th,
+EYBL,Rotary Style,7th Grade Boys (2031),boys,rotary style:7th,13,normalized,matched,7th Grade Boys (2031),8,15,Rotary Style,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),rotary style:7th,teams/13u/rotary-style-7th.html
+EYBL,Rotary Style,8th Grade Boys (2030),boys,rotary style:8th,14,normalized,matched,8th Grade Boys (2030),8,15,Rotary Style,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),rotary style:8th,teams/14u/rotary-style-8th.html
+EYBL,Rotary Style,Jr. EYBL 7th Grade Boys (2032),boys,rotary style:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,15,Rotary Style,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),rotary style:7th,teams/13u/rotary-style-7th.html
+EYBL,Rotary Style,Jr. EYBL 8th Grade Boys (2031),boys,rotary style:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,15,Rotary Style,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),rotary style:8th,teams/14u/rotary-style-8th.html
+EYBL,Rotary Style,Jr. EYBL Open 6th Grade Boys (2033),boys,rotary style:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,7,Rotary Style,Jr. EYBL Open 6th Grade Boys (2033),rotary style:6th,
 EYBL,SD Sharks Elite,Jr. Open 6th Grade,,sd sharks elite:6th,12,normalized,matched,Jr. Open 6th Grade,4,4,SD Sharks Elite,Jr. Open 6th Grade,sd sharks elite:6th,teams/12u/sd-sharks-elite-6th.html
 EYBL,SD Sharks Elite,Jr. Open 7th Grade,,sd sharks elite:7th,13,normalized,matched,Jr. Open 7th Grade,4,4,SD Sharks Elite,Jr. Open 7th Grade,sd sharks elite:7th,teams/13u/sd-sharks-elite-7th.html
 EYBL,SD Sharks Elite,Jr. Open 8th Grade,,sd sharks elite:8th,14,normalized,matched,Jr. Open 8th Grade,4,4,SD Sharks Elite,Jr. Open 8th Grade,sd sharks elite:8th,teams/14u/sd-sharks-elite-8th.html
 EYBL,SD Sharks Elite 2032,6th Grade Boys (2032),boys,sd sharks elite 2032:6th,12,normalized,matched,6th Grade Boys (2032),4,4,SD Sharks Elite 2032,6th Grade Boys (2032),sd sharks elite 2032:6th,teams/12u/sd-sharks-elite-2032-6th.html
+EYBL,SF Champions,Jr. EYBL Open 7th Grade Boys (2032),boys,sf champions:7th,13,normalized,matched,Jr. EYBL Open 7th Grade Boys (2032),7,9,SF Champions,7th Blue; Jr. EYBL Open 7th Grade Boys (2032),sf champions:7th,teams/13u/sf-champions-7th.html
+EYBL,SF Champions,Jr. EYBL Open 8th Grade Boys (2031),boys,sf champions:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,17,SF Champions,8th Grade Silver; Jr. EYBL Open 8th Grade Boys (2031),sf champions:8th,teams/14u/sf-champions-8th.html
 EYBL,SF Valley Elite,Jr. Open 8th Grade,,sf valley elite:8th,14,normalized,matched,Jr. Open 8th Grade,4,4,SF Valley Elite,Jr. Open 8th Grade,sf valley elite:8th,teams/14u/sf-valley-elite-8th.html
 EYBL,SF Work Hard Play Hard,Jr. Open 7th Grade,,sf work hard play hard:7th,13,normalized,matched,Jr. Open 7th Grade,4,4,SF Work Hard Play Hard,Jr. Open 7th Grade,sf work hard play hard:7th,teams/13u/sf-work-hard-play-hard-7th.html
 EYBL,SF Work Hard Play Hard,Jr. Open 8th Grade,,sf work hard play hard:8th,14,normalized,matched,Jr. Open 8th Grade,5,5,SF Work Hard Play Hard,Jr. Open 8th Grade,sf work hard play hard:8th,teams/14u/sf-work-hard-play-hard-8th.html
@@ -1124,13 +1205,24 @@ EYBL,Splash Bay Black,8th Grade Boys (2030),boys,splash bay black:8th,14,normali
 EYBL,Splash Bay Black,Jr. Open 7th Grade,,splash bay black:7th,13,normalized,matched,Jr. Open 7th Grade,4,8,Splash Bay Black,7th Grade Boys (2031); Jr. Open 7th Grade,splash bay black:7th,teams/13u/splash-bay-black-7th.html
 EYBL,Splash Bay Black,Jr. Open 8th Grade,,splash bay black:8th,14,normalized,matched,Jr. Open 8th Grade,5,9,Splash Bay Black,8th Grade Boys (2030); Jr. Open 8th Grade,splash bay black:8th,teams/14u/splash-bay-black-8th.html
 EYBL,Sports Academy,8th Grade Boys (2030),boys,sports academy:8th,14,normalized,matched,8th Grade Boys (2030),5,9,Sports Academy,8th Grade Boys (2030); Jr. Open 8th Grade,sports academy:8th,teams/14u/sports-academy-8th.html
+EYBL,Sports Academy,Jr. EYBL 7th Grade Girls (2032),girls,sports academy:7th girls,13,normalized,matched,Jr. EYBL 7th Grade Girls (2032),4,4,Sports Academy,Jr. EYBL 7th Grade Girls (2032),sports academy:7th girls,
+EYBL,Sports Academy,Jr. EYBL 8th Grade Girls (2031),girls,sports academy:8th girls,14,normalized,matched,Jr. EYBL 8th Grade Girls (2031),4,4,Sports Academy,Jr. EYBL 8th Grade Girls (2031),sports academy:8th girls,
+EYBL,Sports Academy,Jr. EYBL Open 6th Grade Boys (2033),boys,sports academy:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,7,Sports Academy,Jr. EYBL Open 6th Grade Boys (2033),sports academy:6th,
 EYBL,Sports Academy,Jr. Open 8th Grade,,sports academy:8th,14,normalized,matched,Jr. Open 8th Grade,4,9,Sports Academy,8th Grade Boys (2030); Jr. Open 8th Grade,sports academy:8th,teams/14u/sports-academy-8th.html
+EYBL,Sports Academy NorCal,Jr. EYBL 7th Grade Girls (2032),girls,sports academy norcal:7th girls,13,normalized,matched,Jr. EYBL 7th Grade Girls (2032),4,4,Sports Academy NorCal,Jr. EYBL 7th Grade Girls (2032),sports academy norcal:7th girls,
+EYBL,Sports Academy NorCal,Jr. EYBL 8th Grade Girls (2031),girls,sports academy norcal:8th girls,14,normalized,matched,Jr. EYBL 8th Grade Girls (2031),4,4,Sports Academy NorCal,Jr. EYBL 8th Grade Girls (2031),sports academy norcal:8th girls,
+EYBL,Sports Academy Swish,Jr. EYBL Open 6th Grade Girls (2033),girls,sports academy swish:6th girls,12,normalized,matched,Jr. EYBL Open 6th Grade Girls (2033),3,3,Sports Academy Swish,Jr. EYBL Open 6th Grade Girls (2033),sports academy swish:6th girls,
+EYBL,Stack Days,Jr. EYBL Open 5th Grade Boys (2034),boys,stack days:5th,11,normalized,matched,Jr. EYBL Open 5th Grade Boys (2034),7,7,Stack Days,Jr. EYBL Open 5th Grade Boys (2034),stack days:5th,
 EYBL,Stack Days,Jr. Open 6th Grade,,stack days:6th,12,normalized,matched,Jr. Open 6th Grade,3,3,Stack Days,Jr. Open 6th Grade,stack days:6th,teams/12u/stack-days-6th.html
 EYBL,Stack Days 14U Marshall,8th Grade Boys (2030),boys,stack days marshall:14u,14,normalized,matched,8th Grade Boys (2030),3,7,Stack Days 14U Marshall,8th Grade Boys (2030); 8th Grade Lakers,stack days marshall:14u,teams/14u/stack-days-marshall-14u.html
 EYBL,Stack Days 2030 Marshall,8th Grade Boys (2030),boys,stack days 2030 marshall:8th,14,normalized,matched,8th Grade Boys (2030),4,4,Stack Days 2030 Marshall,8th Grade Boys (2030),stack days 2030 marshall:8th,teams/14u/stack-days-2030-marshall-8th.html
 EYBL,Stack Days 2032 Blackwell,6th Grade Boys (2032),boys,stack days 2032 blackwell:6th,12,normalized,matched,6th Grade Boys (2032),4,4,Stack Days 2032 Blackwell,6th Grade Boys (2032),stack days 2032 blackwell:6th,teams/12u/stack-days-2032-blackwell-6th.html
-EYBL,Stack Days Marshall,Jr. Open 8th Grade,,stack days marshall:8th,14,normalized,matched,Jr. Open 8th Grade,4,4,Stack Days Marshall,Jr. Open 8th Grade,stack days marshall:8th,teams/14u/stack-days-marshall-8th.html
+EYBL,Stack Days Blackwell,Jr. EYBL Open 8th Grade Boys (2031),boys,stack days blackwell:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Stack Days Blackwell,Jr. EYBL Open 8th Grade Boys (2031),stack days blackwell:8th,
+EYBL,Stack Days Marshall,Jr. EYBL Open 8th Grade Boys (2031),boys,stack days marshall:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,11,Stack Days Marshall,Jr. EYBL Open 8th Grade Boys (2031); Jr. Open 8th Grade,stack days marshall:8th,teams/14u/stack-days-marshall-8th.html
+EYBL,Stack Days Marshall,Jr. Open 8th Grade,,stack days marshall:8th,14,normalized,matched,Jr. Open 8th Grade,4,11,Stack Days Marshall,Jr. EYBL Open 8th Grade Boys (2031); Jr. Open 8th Grade,stack days marshall:8th,teams/14u/stack-days-marshall-8th.html
 EYBL,Stack Days Marshall Black,Jr. Open 8th Grade,,stack days marshall black:8th,14,normalized,matched,Jr. Open 8th Grade,5,5,Stack Days Marshall Black,Jr. Open 8th Grade,stack days marshall black:8th,teams/14u/stack-days-marshall-black-8th.html
+EYBL,Super Elite,Jr. EYBL Open 5th Grade Boys (2034),boys,super elite:5th,11,normalized,matched,Jr. EYBL Open 5th Grade Boys (2034),7,7,Super Elite,Jr. EYBL Open 5th Grade Boys (2034),super elite:5th,
+EYBL,Super Elite,Jr. EYBL Open 7th Grade Boys (2032),boys,super elite:7th,13,normalized,matched,Jr. EYBL Open 7th Grade Boys (2032),7,7,Super Elite,Jr. EYBL Open 7th Grade Boys (2032),super elite:7th,
 EYBL,TT Reform Sports,EYCL 15'S,boys,tt reform sports:15u,15,normalized,matched,EYCL 15'S,13,13,TT Reform Sports,EYCL 15'S,tt reform sports:15u,teams/15u/tt-reform-sports-15u.html
 EYBL,TT Reform Sports,EYCL 16'S,boys,tt reform sports:16u,16,normalized,matched,EYCL 16'S,13,13,TT Reform Sports,EYCL 16'S,tt reform sports:16u,
 EYBL,TT Reform Sports,EYCL 17'S,boys,tt reform sports:17u,17,normalized,matched,EYCL 17'S,16,16,TT Reform Sports,EYCL 17'S,tt reform sports:17u,
@@ -1141,12 +1233,16 @@ EYBL,Team 22 - 2031,7th Grade Boys (2031),boys,team 22 2031:7th,13,normalized,ma
 EYBL,Team Apex,EYCL 15'S,boys,team apex:15u,15,normalized,matched,EYCL 15'S,13,13,Team Apex,EYCL 15'S,team apex:15u,teams/15u/team-apex-15u.html
 EYBL,Team Apex,EYCL 16'S,boys,team apex:16u,16,normalized,matched,EYCL 16'S,13,13,Team Apex,EYCL 16'S,team apex:16u,
 EYBL,Team DTermined,6th Grade Boys (2032),boys,team dtermined:6th,12,normalized,matched,6th Grade Boys (2032),4,8,Team DTermined,6th Grade Boys (2032); Jr. Open 6th Grade,team dtermined:6th,teams/12u/team-dtermined-6th.html
-EYBL,Team DTermined,7th Grade Boys (2031),boys,team dtermined:7th,13,normalized,matched,7th Grade Boys (2031),8,8,Team DTermined,7th Grade Boys (2031),team dtermined:7th,teams/13u/team-dtermined-7th.html
-EYBL,Team DTermined,8th Grade Boys (2030),boys,team dtermined:8th,14,normalized,matched,8th Grade Boys (2030),8,8,Team DTermined,8th Grade Boys (2030),team dtermined:8th,teams/14u/team-dtermined-8th.html
+EYBL,Team DTermined,7th Grade Boys (2031),boys,team dtermined:7th,13,normalized,matched,7th Grade Boys (2031),8,15,Team DTermined,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),team dtermined:7th,teams/13u/team-dtermined-7th.html
+EYBL,Team DTermined,8th Grade Boys (2030),boys,team dtermined:8th,14,normalized,matched,8th Grade Boys (2030),8,15,Team DTermined,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),team dtermined:8th,teams/14u/team-dtermined-8th.html
+EYBL,Team DTermined,Jr. EYBL 7th Grade Boys (2032),boys,team dtermined:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,15,Team DTermined,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),team dtermined:7th,teams/13u/team-dtermined-7th.html
+EYBL,Team DTermined,Jr. EYBL 8th Grade Boys (2031),boys,team dtermined:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,15,Team DTermined,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),team dtermined:8th,teams/14u/team-dtermined-8th.html
 EYBL,Team DTermined,Jr. Open 6th Grade,,team dtermined:6th,12,normalized,matched,Jr. Open 6th Grade,4,8,Team DTermined,6th Grade Boys (2032); Jr. Open 6th Grade,team dtermined:6th,teams/12u/team-dtermined-6th.html
 EYBL,Team DTermined Red,7th Grade Boys (2031),boys,team dtermined red:7th,13,normalized,matched,7th Grade Boys (2031),8,8,Team DTermined Red,7th Grade Boys (2031),team dtermined red:7th,teams/13u/team-dtermined-red-7th.html
 EYBL,Team DTermined White,7th Grade Boys (2031),boys,team dtermined white:7th,13,normalized,matched,7th Grade Boys (2031),4,9,Team DTermined White,7th Grade Boys (2031); Jr. Open 7th Grade,team dtermined white:7th,teams/13u/team-dtermined-white-7th.html
 EYBL,Team DTermined White,Jr. Open 7th Grade,,team dtermined white:7th,13,normalized,matched,Jr. Open 7th Grade,5,9,Team DTermined White,7th Grade Boys (2031); Jr. Open 7th Grade,team dtermined white:7th,teams/13u/team-dtermined-white-7th.html
+EYBL,Team Develop,Jr. EYBL Open 7th Grade Boys (2032),boys,team develop:7th,13,normalized,matched,Jr. EYBL Open 7th Grade Boys (2032),7,7,Team Develop,Jr. EYBL Open 7th Grade Boys (2032),team develop:7th,
+EYBL,Team Develop,Jr. EYBL Open 8th Grade Boys (2031),boys,team develop:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Team Develop,Jr. EYBL Open 8th Grade Boys (2031),team develop:8th,
 EYBL,Team Dtermined,EYCL 15'S,boys,team dtermined:15u,15,normalized,matched,EYCL 15'S,13,13,Team Dtermined,EYCL 15'S,team dtermined:15u,teams/15u/team-dtermined-15u.html
 EYBL,Team Dtermined,EYCL 16'S,boys,team dtermined:16u,16,normalized,matched,EYCL 16'S,13,13,Team Dtermined,EYCL 16'S,team dtermined:16u,
 EYBL,Team Dtermined,EYCL 17'S,boys,team dtermined:17u,17,normalized,matched,EYCL 17'S,16,16,Team Dtermined,EYCL 17'S,team dtermined:17u,
@@ -1178,6 +1274,7 @@ EYBL,Team Progress,EYCL 17'S,boys,team progress:17u,17,normalized,matched,EYCL 1
 EYBL,Team Ramey,EYCL 15'S,boys,team ramey:15u,15,normalized,matched,EYCL 15'S,13,13,Team Ramey,EYCL 15'S,team ramey:15u,teams/15u/team-ramey-15u.html
 EYBL,Team Ramey,EYCL 16'S,boys,team ramey:16u,16,normalized,matched,EYCL 16'S,13,13,Team Ramey,EYCL 16'S,team ramey:16u,
 EYBL,Team Ramey,EYCL 17'S,boys,team ramey:17u,17,normalized,matched,EYCL 17'S,16,16,Team Ramey,EYCL 17'S,team ramey:17u,
+EYBL,Team Shaw Elite,Jr. EYBL Open 8th Grade Boys (2031),boys,team shaw elite:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Team Shaw Elite,Jr. EYBL Open 8th Grade Boys (2031),team shaw elite:8th,
 EYBL,Team TYTY,6th Grade Boys (2032),boys,team tyty:6th,12,normalized,matched,6th Grade Boys (2032),4,8,Team TYTY; Team TyTy,6th Grade Boys (2032); Jr. Open 6th Grade,team tyty:6th,teams/12u/team-tyty-6th.html
 EYBL,Team Takeover,15U,boys,team takeover:15u,15,normalized,unmatched,15U,18,0,,,,
 EYBL,Team Takeover,16U,boys,team takeover:16u,16,normalized,unmatched,16U,18,0,,,,
@@ -1192,12 +1289,21 @@ EYBL,Team United,17U,boys,team united:17u,17,normalized,unmatched,17U,22,0,,,,
 EYBL,Team Why Not,15U,boys,team why not:15u,15,normalized,unmatched,15U,18,0,,,,
 EYBL,Team Why Not,16U,boys,team why not:16u,16,normalized,unmatched,16U,19,0,,,,
 EYBL,Team Why Not,17U,boys,team why not:17u,17,normalized,unmatched,17U,20,0,,,,
-EYBL,Team WhyNot,6th Grade Boys (2032),boys,team whynot:6th,12,normalized,matched,6th Grade Boys (2032),3,3,Team WhyNot,6th Grade Boys (2032),team whynot:6th,teams/12u/team-whynot-6th.html
-EYBL,Team WhyNot,7th Grade Boys (2031),boys,team whynot:7th,13,normalized,matched,7th Grade Boys (2031),8,8,Team WhyNot,7th Grade Boys (2031),team whynot:7th,teams/13u/team-whynot-7th.html
-EYBL,Team WhyNot,8th Grade Boys (2030),boys,team whynot:8th,14,normalized,matched,8th Grade Boys (2030),8,8,Team WhyNot,8th Grade Boys (2030),team whynot:8th,teams/14u/team-whynot-8th.html
+EYBL,Team WhyNot,6th Grade Boys (2032),boys,team whynot:6th,12,normalized,matched,6th Grade Boys (2032),3,10,Team WhyNot,6th Grade Boys (2032); Jr. EYBL Open 6th Grade Boys (2033),team whynot:6th,teams/12u/team-whynot-6th.html
+EYBL,Team WhyNot,7th Grade Boys (2031),boys,team whynot:7th,13,normalized,matched,7th Grade Boys (2031),8,15,Team WhyNot,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),team whynot:7th,teams/13u/team-whynot-7th.html
+EYBL,Team WhyNot,8th Grade Boys (2030),boys,team whynot:8th,14,normalized,matched,8th Grade Boys (2030),8,15,Team WhyNot,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),team whynot:8th,teams/14u/team-whynot-8th.html
+EYBL,Team WhyNot,Jr. EYBL 7th Grade Boys (2032),boys,team whynot:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,15,Team WhyNot,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),team whynot:7th,teams/13u/team-whynot-7th.html
+EYBL,Team WhyNot,Jr. EYBL 7th Grade Girls (2032),girls,team whynot:7th girls,13,normalized,matched,Jr. EYBL 7th Grade Girls (2032),4,4,Team WhyNot,Jr. EYBL 7th Grade Girls (2032),team whynot:7th girls,
+EYBL,Team WhyNot,Jr. EYBL 8th Grade Boys (2031),boys,team whynot:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,15,Team WhyNot,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),team whynot:8th,teams/14u/team-whynot-8th.html
+EYBL,Team WhyNot,Jr. EYBL 8th Grade Girls (2031),girls,team whynot:8th girls,14,normalized,matched,Jr. EYBL 8th Grade Girls (2031),4,4,Team WhyNot,Jr. EYBL 8th Grade Girls (2031),team whynot:8th girls,
+EYBL,Team WhyNot,Jr. EYBL Open 5th Grade Boys (2034),boys,team whynot:5th,11,normalized,matched,Jr. EYBL Open 5th Grade Boys (2034),7,7,Team WhyNot,Jr. EYBL Open 5th Grade Boys (2034),team whynot:5th,
+EYBL,Team WhyNot,Jr. EYBL Open 6th Grade Boys (2033),boys,team whynot:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,10,Team WhyNot,6th Grade Boys (2032); Jr. EYBL Open 6th Grade Boys (2033),team whynot:6th,teams/12u/team-whynot-6th.html
+EYBL,Team Wilder,Jr. EYBL 7th Grade Girls (2032),girls,team wilder:7th girls,13,normalized,matched,Jr. EYBL 7th Grade Girls (2032),4,4,Team Wilder,Jr. EYBL 7th Grade Girls (2032),team wilder:7th girls,
 EYBL,Texas Assassin Generals,Jr. Open 8th Grade,,texas assassin generals:8th,14,normalized,matched,Jr. Open 8th Grade,2,2,Texas Assassin Generals,Jr. Open 8th Grade,texas assassin generals:8th,teams/14u/texas-assassin-generals-8th.html
-EYBL,The City Elite,8th Grade Boys (2030),boys,the city elite:8th,14,normalized,matched,8th Grade Boys (2030),8,20,The City Elite,8th Grade Boys (2030); 8th Red,the city elite:8th,teams/14u/the-city-elite-8th.html
+EYBL,The City Elite,8th Grade Boys (2030),boys,the city elite:8th,14,normalized,matched,8th Grade Boys (2030),8,27,The City Elite,8th Grade Boys (2030); 8th Red; Jr. EYBL 8th Grade Boys (2031),the city elite:8th,teams/14u/the-city-elite-8th.html
 EYBL,The City Elite,EYCL 15'S,boys,the city elite:15u,15,normalized,matched,EYCL 15'S,13,13,The City Elite,EYCL 15'S,the city elite:15u,teams/15u/the-city-elite-15u.html
+EYBL,The City Elite,Jr. EYBL 7th Grade Boys (2032),boys,the city elite:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,7,The City Elite,Jr. EYBL 7th Grade Boys (2032),the city elite:7th,
+EYBL,The City Elite,Jr. EYBL 8th Grade Boys (2031),boys,the city elite:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,27,The City Elite,8th Grade Boys (2030); 8th Red; Jr. EYBL 8th Grade Boys (2031),the city elite:8th,teams/14u/the-city-elite-8th.html
 EYBL,The Family,15U,boys,the family:15u,15,normalized,unmatched,15U,18,0,,,,
 EYBL,The Family,16U,boys,the family:16u,16,normalized,unmatched,16U,18,0,,,,
 EYBL,The Family,EYCL 17'S,boys,the family:17u,17,normalized,matched,EYCL 17'S,16,16,The Family,EYCL 17'S,the family:17u,
@@ -1210,8 +1316,10 @@ EYBL,Twelve Time,15U,boys,twelve time:15u,15,normalized,unmatched,15U,13,0,,,,
 EYBL,UNRNKD Hoops,EYCL 15'S,boys,unrnkd hoops:15u,15,normalized,matched,EYCL 15'S,13,13,UNRNKD Hoops,EYCL 15'S,unrnkd hoops:15u,teams/15u/unrnkd-hoops-15u.html
 EYBL,UNRNKD Hoops,EYCL 16'S,boys,unrnkd hoops:16u,16,normalized,matched,EYCL 16'S,13,13,UNRNKD Hoops,EYCL 16'S,unrnkd hoops:16u,
 EYBL,UNRNKD Hoops,EYCL 17'S,boys,unrnkd hoops:17u,17,normalized,matched,EYCL 17'S,16,16,UNRNKD Hoops,EYCL 17'S,unrnkd hoops:17u,
-EYBL,UPLAY West,7th Grade Boys (2031),boys,uplay west:7th,13,normalized,matched,7th Grade Boys (2031),8,8,UPLAY West,7th Grade Boys (2031),uplay west:7th,teams/13u/uplay-west-7th.html
-EYBL,UPLAY West,8th Grade Boys (2030),boys,uplay west:8th,14,normalized,matched,8th Grade Boys (2030),8,8,UPLAY West,8th Grade Boys (2030),uplay west:8th,teams/14u/uplay-west-8th.html
+EYBL,UPLAY West,7th Grade Boys (2031),boys,uplay west:7th,13,normalized,matched,7th Grade Boys (2031),8,15,UPLAY West,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),uplay west:7th,teams/13u/uplay-west-7th.html
+EYBL,UPLAY West,8th Grade Boys (2030),boys,uplay west:8th,14,normalized,matched,8th Grade Boys (2030),8,15,UPLAY West,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),uplay west:8th,teams/14u/uplay-west-8th.html
+EYBL,UPLAY West,Jr. EYBL 7th Grade Boys (2032),boys,uplay west:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,15,UPLAY West,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),uplay west:7th,teams/13u/uplay-west-7th.html
+EYBL,UPLAY West,Jr. EYBL 8th Grade Boys (2031),boys,uplay west:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,15,UPLAY West,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),uplay west:8th,teams/14u/uplay-west-8th.html
 EYBL,UPlay Canada,17U,boys,uplay canada:17u,17,normalized,unmatched,17U,20,0,,,,
 EYBL,UPlay White,EYCL 15'S,boys,uplay white:15u,15,normalized,matched,EYCL 15'S,13,13,UPlay White,EYCL 15'S,uplay white:15u,teams/15u/uplay-white-15u.html
 EYBL,UPlay White,EYCL 16'S,boys,uplay white:16u,16,normalized,matched,EYCL 16'S,13,13,UPlay White,EYCL 16'S,uplay white:16u,
@@ -1232,8 +1340,11 @@ EYBL,Utah Gold,EYCL 17'S,boys,utah gold:17u,17,normalized,matched,EYCL 17'S,16,1
 EYBL,Utah Prospects,15U,boys,utah prospects:15u,15,normalized,matched,15U,18,3,Utah Prospects,15U Boys,utah prospects:15u,teams/15u/utah-prospects-15u.html
 EYBL,Utah Prospects,16U,boys,utah prospects:16u,16,normalized,matched,16U,13,3,Utah Prospects,16U Boys,utah prospects:16u,
 EYBL,Utah Prospects,17U,boys,utah prospects:17u,17,normalized,matched,17U,21,1,Utah Prospects,EYCL 17'S,utah prospects:17u,
-EYBL,Utah Prospects,7th Grade Boys (2031),boys,utah prospects:7th,13,normalized,matched,7th Grade Boys (2031),8,13,Utah Prospects,7th Gold Boys; 7th Grade Boys (2031),utah prospects:7th,teams/13u/utah-prospects-7th.html
+EYBL,Utah Prospects,7th Grade Boys (2031),boys,utah prospects:7th,13,normalized,matched,7th Grade Boys (2031),8,20,Utah Prospects,7th Gold Boys; 7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),utah prospects:7th,teams/13u/utah-prospects-7th.html
 EYBL,Utah Prospects,8th Grade Boys (2030),boys,utah prospects:8th,14,normalized,matched,8th Grade Boys (2030),8,8,Utah Prospects,8th Grade Boys (2030),utah prospects:8th,teams/14u/utah-prospects-8th.html
+EYBL,Utah Prospects,Jr. EYBL 7th Grade Boys (2032),boys,utah prospects:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,20,Utah Prospects,7th Gold Boys; 7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),utah prospects:7th,teams/13u/utah-prospects-7th.html
+EYBL,Utah Prospects Black,Jr. EYBL 8th Grade Boys (2031),boys,utah prospects black:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,7,Utah Prospects Black,Jr. EYBL 8th Grade Boys (2031),utah prospects black:8th,
+EYBL,Utah Prospects Red,Jr. EYBL 8th Grade Boys (2031),boys,utah prospects red:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,7,Utah Prospects Red,Jr. EYBL 8th Grade Boys (2031),utah prospects red:8th,
 EYBL,Utah Stealth,6th Grade Boys (2032),boys,utah stealth:6th,12,normalized,matched,6th Grade Boys (2032),3,3,Utah Stealth,6th Grade Boys (2032),utah stealth:6th,teams/12u/utah-stealth-6th.html
 EYBL,VC Elite,Jr. Open 6th Grade,,vc elite:6th,12,normalized,matched,Jr. Open 6th Grade,4,4,VC Elite,Jr. Open 6th Grade,vc elite:6th,teams/12u/vc-elite-6th.html
 EYBL,VC Elite,Jr. Open 7th Grade,,vc elite:7th,13,normalized,matched,Jr. Open 7th Grade,3,3,VC Elite,Jr. Open 7th Grade,vc elite:7th,teams/13u/vc-elite-7th.html
@@ -1241,10 +1352,17 @@ EYBL,VC Elite,Jr. Open 8th Grade,,vc elite:8th,14,normalized,matched,Jr. Open 8t
 EYBL,Vegas Elite,15U,boys,vegas elite:15u,15,normalized,unmatched,15U,13,0,,,,
 EYBL,Vegas Elite,16U,boys,vegas elite:16u,16,normalized,unmatched,16U,18,0,,,,
 EYBL,Vegas Elite,17U,boys,vegas elite:17u,17,normalized,unmatched,17U,20,0,,,,
-EYBL,Vegas Elite,6th Grade Boys (2032),boys,vegas elite:6th,12,normalized,matched,6th Grade Boys (2032),2,2,Vegas Elite,6th Grade Boys (2032),vegas elite:6th,teams/12u/vegas-elite-6th.html
-EYBL,Vegas Elite,7th Grade Boys (2031),boys,vegas elite:7th,13,normalized,matched,7th Grade Boys (2031),8,8,Vegas Elite,7th Grade Boys (2031),vegas elite:7th,teams/13u/vegas-elite-7th.html
-EYBL,Vegas Elite,8th Grade Boys (2030),boys,vegas elite:8th,14,normalized,matched,8th Grade Boys (2030),12,12,Vegas Elite,8th Grade Boys (2030),vegas elite:8th,teams/14u/vegas-elite-8th.html
+EYBL,Vegas Elite,6th Grade Boys (2032),boys,vegas elite:6th,12,normalized,matched,6th Grade Boys (2032),2,9,Vegas Elite,6th Grade Boys (2032); Jr. EYBL Open 6th Grade Boys (2033),vegas elite:6th,teams/12u/vegas-elite-6th.html
+EYBL,Vegas Elite,7th Grade Boys (2031),boys,vegas elite:7th,13,normalized,matched,7th Grade Boys (2031),8,15,Vegas Elite,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),vegas elite:7th,teams/13u/vegas-elite-7th.html
+EYBL,Vegas Elite,8th Grade Boys (2030),boys,vegas elite:8th,14,normalized,matched,8th Grade Boys (2030),12,19,Vegas Elite,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),vegas elite:8th,teams/14u/vegas-elite-8th.html
+EYBL,Vegas Elite,Jr. EYBL 7th Grade Boys (2032),boys,vegas elite:7th,13,normalized,matched,Jr. EYBL 7th Grade Boys (2032),7,15,Vegas Elite,7th Grade Boys (2031); Jr. EYBL 7th Grade Boys (2032),vegas elite:7th,teams/13u/vegas-elite-7th.html
+EYBL,Vegas Elite,Jr. EYBL 8th Grade Boys (2031),boys,vegas elite:8th,14,normalized,matched,Jr. EYBL 8th Grade Boys (2031),7,19,Vegas Elite,8th Grade Boys (2030); Jr. EYBL 8th Grade Boys (2031),vegas elite:8th,teams/14u/vegas-elite-8th.html
+EYBL,Vegas Elite,Jr. EYBL Open 5th Grade Boys (2034),boys,vegas elite:5th,11,normalized,matched,Jr. EYBL Open 5th Grade Boys (2034),7,7,Vegas Elite,Jr. EYBL Open 5th Grade Boys (2034),vegas elite:5th,
+EYBL,Vegas Elite,Jr. EYBL Open 6th Grade Boys (2033),boys,vegas elite:6th,12,normalized,matched,Jr. EYBL Open 6th Grade Boys (2033),7,9,Vegas Elite,6th Grade Boys (2032); Jr. EYBL Open 6th Grade Boys (2033),vegas elite:6th,teams/12u/vegas-elite-6th.html
+EYBL,Vegas Elite Blue,Jr. EYBL Open 7th Grade Boys (2032),boys,vegas elite blue:7th,13,normalized,matched,Jr. EYBL Open 7th Grade Boys (2032),7,7,Vegas Elite Blue,Jr. EYBL Open 7th Grade Boys (2032),vegas elite blue:7th,
 EYBL,Vegas Elite Gold,7th Grade Boys (2031),boys,vegas elite gold:7th,13,normalized,matched,7th Grade Boys (2031),5,5,Vegas Elite Gold,7th Grade Boys (2031),vegas elite gold:7th,teams/13u/vegas-elite-gold-7th.html
+EYBL,Vegas Elite Gold,Jr. EYBL Open 8th Grade Boys (2031),boys,vegas elite gold:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Vegas Elite Gold,Jr. EYBL Open 8th Grade Boys (2031),vegas elite gold:8th,
+EYBL,Vegas Elite Gray,Jr. EYBL Open 8th Grade Boys (2031),boys,vegas elite gray:8th,14,normalized,matched,Jr. EYBL Open 8th Grade Boys (2031),7,7,Vegas Elite Gray,Jr. EYBL Open 8th Grade Boys (2031),vegas elite gray:8th,
 EYBL,Vegas Nation,7th Grade Boys (2031),boys,vegas nation:7th,13,normalized,matched,7th Grade Boys (2031),3,8,Vegas Nation,7th Grade Boys (2031); Jr. Open 7th Grade,vegas nation:7th,teams/13u/vegas-nation-7th.html
 EYBL,Vegas Nation,Jr. Open 7th Grade,,vegas nation:7th,13,normalized,matched,Jr. Open 7th Grade,5,8,Vegas Nation,7th Grade Boys (2031); Jr. Open 7th Grade,vegas nation:7th,teams/13u/vegas-nation-7th.html
 EYBL,Vegas Nation,Jr. Open 8th Grade,,vegas nation:8th,14,normalized,matched,Jr. Open 8th Grade,4,4,Vegas Nation,Jr. Open 8th Grade,vegas nation:8th,teams/14u/vegas-nation-8th.html
@@ -1257,6 +1375,10 @@ EYBL,Waves Elite,7th Grade Boys (2031),boys,waves elite:7th,13,normalized,matche
 EYBL,Waves Elite,8th Grade Boys (2030),boys,waves elite:8th,14,normalized,matched,8th Grade Boys (2030),4,8,Waves Elite,8th Grade Boys (2030); Jr. Open 8th Grade,waves elite:8th,teams/14u/waves-elite-8th.html
 EYBL,Waves Elite,Jr. Open 6th Grade,,waves elite:6th,12,normalized,matched,Jr. Open 6th Grade,4,7,Waves Elite,6th Grade Boys (2032); Jr. Open 6th Grade,waves elite:6th,teams/12u/waves-elite-6th.html
 EYBL,Waves Elite,Jr. Open 8th Grade,,waves elite:8th,14,normalized,matched,Jr. Open 8th Grade,4,8,Waves Elite,8th Grade Boys (2030); Jr. Open 8th Grade,waves elite:8th,teams/14u/waves-elite-8th.html
+EYBL,West Coast Finest,Jr. EYBL 7th Grade Girls (2032),girls,west coast finest:7th girls,13,normalized,matched,Jr. EYBL 7th Grade Girls (2032),4,4,West Coast Finest,Jr. EYBL 7th Grade Girls (2032),west coast finest:7th girls,
+EYBL,West Coast Finest,Jr. EYBL 8th Grade Girls (2031),girls,west coast finest:8th girls,14,normalized,matched,Jr. EYBL 8th Grade Girls (2031),4,4,West Coast Finest,Jr. EYBL 8th Grade Girls (2031),west coast finest:8th girls,
+EYBL,West Coast Reign,Jr. EYBL 7th Grade Girls (2032),girls,west coast reign:7th girls,13,normalized,matched,Jr. EYBL 7th Grade Girls (2032),4,4,West Coast Reign,Jr. EYBL 7th Grade Girls (2032),west coast reign:7th girls,
+EYBL,West Coast Reign,Jr. EYBL 8th Grade Girls (2031),girls,west coast reign:8th girls,14,normalized,matched,Jr. EYBL 8th Grade Girls (2031),4,4,West Coast Reign,Jr. EYBL 8th Grade Girls (2031),west coast reign:8th girls,
 EYBL,WhyNot,Jr. Open 6th Grade,,whynot:6th,12,normalized,matched,Jr. Open 6th Grade,3,3,WhyNot,Jr. Open 6th Grade,whynot:6th,teams/12u/whynot-6th.html
 UAA,(K1),14U,girls,k1:14u girls,14,normalized,unmatched,14U girls,3,0,,,,
 UAA,(K2),14U,girls,k2:14u girls,14,normalized,unmatched,14U girls,3,0,,,,

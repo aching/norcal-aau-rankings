@@ -15,13 +15,15 @@ sys.path.insert(0, str(HERE))
 from build_site import CSS, all_pages_map
 from html_utils import esc, external_link, safe_url
 from team_display import summarize, team_displays
+from jr_eybl_config import EVENT_IDS as JUNIOR_EYBL_EVENT_IDS
 
 REPO = HERE.parent
 DATA = REPO / "data"
 DB = DATA / "aau.db"
 OUT = REPO / "site" / "eybl-jr"
-EVENT_IDS = ("257749", "257751", "261349")
+EVENT_IDS = JUNIOR_EYBL_EVENT_IDS
 COHORTS = {
+    "11u": ("11U / 5th Grade", "11u,5th", "5th"),
     "12u": ("12U / 6th Grade", "12u,6th", "6th"),
     "13u": ("13U / 7th Grade", "13u,7th", "7th"),
     "14u": ("14U / 8th Grade", "14u,8th", "8th"),
@@ -108,7 +110,8 @@ def load_circuit_games(path=DATA / "circuits_2026_all.csv"):
 
 def cohort_games(games, grade):
     pattern = re.compile(rf"\b{re.escape(grade)}\b", re.I)
-    return [game for game in games if pattern.search(game["division"])]
+    return [game for game in games
+            if pattern.search(game["division"]) and game.get("gender") != "girls"]
 
 
 def profile_links():
@@ -124,11 +127,10 @@ def profile_links():
 
 def nav(active=""):
     items = [("../index.html", "NorCal Rankings", "norcal"),
-             ("./", "Jr. EYBL West", "index"),
-             ("12u.html", "12U / 6th", "12u"),
-             ("13u.html", "13U / 7th", "13u"),
-             ("14u.html", "14U / 8th", "14u"),
-             ("../circuits/", "Circuit Results", "circuits")]
+             ("./", "Jr. EYBL West", "index")]
+    items.extend((f"{cohort}.html", title.split(" Grade")[0], cohort)
+                 for cohort, (title, _level, _grade) in COHORTS.items())
+    items.append(("../circuits/", "Circuit Results", "circuits"))
     return '<nav class="tabs">' + "".join(
         f'<a href="{href}"{(" class=\"on\"" if key == active else "")}>{label}</a>'
         for href, label, key in items) + "</nav>"
@@ -153,17 +155,21 @@ def source_events(games):
 
 def methodology(games):
     finals = sum(game["status"].lower() == "final" for game in games)
+    scheduled = len(games) - finals
     events = "".join(
         f'<li>{external_link(event["url"], event["event"])}: '
         f'{event["finals"]:,} final games</li>'
         for event in source_events(games))
     return f"""<details class="method" open><summary>Coverage &amp; methodology</summary>
 <p>These are <strong>2026 Jr. EYBL West rankings, not nationwide rankings</strong>.
-Every team with at least one final in the selected events is included in its age group;
+Every boys team with at least one final in the selected events is included in its age group;
 there is no NorCal membership, recent-activity, or four-game minimum. Only these Jr. EYBL
 results count—local tournaments and other circuits do not. Source archive: {len(games):,} rows,
-{finals:,} finals across 6th, 7th, and 8th grade.</p>
-<p>The score uses the same opponent-adjusted form model as the NorCal boards. All selected games
+{finals:,} finals across fifth through eighth grade. Another {scheduled:,} unscored
+scheduled rows are retained without contributing to rankings.</p>
+<p>The boards cover 11U/5th, 12U/6th, 13U/7th, and 14U/8th boys. Girls results remain
+in the database and circuit archive, rather than being mixed into these boys boards.
+The score uses the same opponent-adjusted form model as the NorCal boards. All selected games
 are used with no recency decay. Thin samples remain visible and are discounted by n/(n+8);
 championship and event-prestige credit are retained. Rank confidence is not a calibrated
 placement probability. Team names resolve to existing NorCal profiles only where the identity
@@ -221,6 +227,8 @@ def export_site(rankings, games, out_dir=OUT, displays=None, links=None):
         for row in all_rows:
             writer.writerow({field: row[field] for field in fields})
 
+    cohort_levels = " / ".join(title.split(" / ")[0]
+                               for title, _level, _grade in COHORTS.values())
     cards = []
     for cohort, (title, _level, _grade) in COHORTS.items():
         rows = rankings[cohort]
@@ -234,7 +242,7 @@ def export_site(rankings, games, out_dir=OUT, displays=None, links=None):
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Per-age 2026 Jr. EYBL West boys rankings including every final-game participant"><title>2026 Jr. EYBL West Rankings</title>
 <style>{CSS}{EXTRA_CSS}</style></head><body><div class="wrap">{nav('index')}<main><header class="top">
-<h1>2026 Jr. EYBL West Rankings</h1><p>Separate 12U, 13U, and 14U boys boards · every eligible West participant · generated {dt.date.today().isoformat()}</p></header>
+<h1>2026 Jr. EYBL West Rankings</h1><p>Separate {esc(cohort_levels)} boys boards · every eligible West participant · generated {dt.date.today().isoformat()}</p></header>
 {methodology(games)}<div class="coverage"><span><strong>{len(all_rows)}</strong> age-group ranking entries</span><span><strong>{finals:,}</strong> source finals</span><span>No NorCal or activity gate</span></div>
 <div class="cards">{''.join(cards)}</div><p class="intro"><a href="rankings.csv" download>Download all rankings CSV</a> · <a href="rankings.json" download>Download JSON</a></p>
 </main></div></body></html>"""

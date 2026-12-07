@@ -1102,8 +1102,8 @@ def main():
                   f'<p class="big">{counts[cohort]}</p>'
                   f'<p>ranked teams &middot; #1 {first}</p></a>')
     cards += ('<a href="eybl-jr/"><h2>Jr. EYBL West</h2>'
-              '<p class="big">12U &middot; 13U &middot; 14U</p>'
-              '<p>Circuit-only rankings &middot; every West participant</p></a>')
+              '<p class="big">11U &middot; 12U &middot; 13U &middot; 14U</p>'
+              '<p>Circuit + winter results &middot; every eligible participant</p></a>')
     cards += ('<a href="circuits/"><h2>Circuits 2026</h2>'
               '<p class="big">UAA &middot; EYBL &middot; 3SSB</p>'
               '<p>Schedules and results</p></a>')

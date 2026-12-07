@@ -51,6 +51,7 @@ from upcoming_games import fastbreak_date
 from rank_confidence import rate_confidence
 from game_time import order_games, payload as game_time_payload
 from team_identity import GIRLS
+from jr_eybl_config import EVENT_IDS as JUNIOR_EYBL_EVENT_IDS
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
@@ -138,7 +139,11 @@ BAND_ORDER = ["national", "up", "gold", "open", "silver", "bronze", "mix"]
 
 
 DEFAULT_WINDOW_DAYS = 365
-JR_EYBL_EVENTS = frozenset({"257749", "257751", "261349"})
+JR_EYBL_EVENTS = frozenset(JUNIOR_EYBL_EVENT_IDS)
+# Exact squad registration for user-approved NorCal membership on
+# out-of-region Jr. EYBL results (Dec 2026, event 279569 / team 5622844).
+# Not an identity merge, not a score multiplier; other Navy squads stay out.
+NORCAL_TEAM_OVERRIDES = frozenset({"oakland soldiers navy:8th"})
 
 
 def is_circuit_event_game(game, circuit_event_ids):
@@ -174,6 +179,22 @@ def filter_title_events(title_map, event_ids):
         if selected:
             filtered[team_id] = selected
     return filtered
+
+
+def norcal_sample_allowed(team_id, games, non_norcal_event_ids,
+                          participant_games=None, no_norcal_gate=False):
+    """Apply the usual NorCal gate plus exact approved squad membership.
+
+    The exception exists only for a registered squad with verified Jr. EYBL
+    results in its full-window participation evidence, not another cohort.
+    """
+    if no_norcal_gate:
+        return True
+    participants = games if participant_games is None else participant_games
+    if team_id in NORCAL_TEAM_OVERRIDES and any(
+            is_circuit_event_game(game, JR_EYBL_EVENTS) for game in participants):
+        return True
+    return any(str(game[4]) not in non_norcal_event_ids for game in games)
 
 
 def jr_eybl_season_eligible(games, jr_eybl_event_ids, non_norcal_event_ids,
@@ -791,6 +812,7 @@ def main():
     NON_NORCAL_EVENTS = {
         "273271",  # Jr. 3SSB West Open Qualifier (Anaheim, Oct 26)
         "261349",  # 2026 Jr. EYBL - West (spring)
+        "279569",  # Jr. EYBL Winter League West (Seal Beach)
         "257749",  # 2026 Jr. EYBL Open West S1
         "257751",  # 2026 Jr. EYBL Open West S2
         "259194",  # 3Stripes Gold West Open Qualifier (May 26)
@@ -829,11 +851,18 @@ def main():
     inactive = []       # no game anywhere in the last --active-days
     active_elsewhere = []  # played recently, but nothing in-region
     season_qualified = set()  # Jr. EYBL + local evidence, exact cohort only
+    norcal_registrations = set()  # Explicit user-approved membership exceptions
     for team_id, program, conf in teams:
         games = games_for_team(cur, team_id, region_cities, gender)
         team_participation[team_id] = scope_games(
             games, event_ids, 0, window_floor)
         games = scope_games(games, event_ids, args.last, window_floor)
+        registration_override = (
+            team_id in NORCAL_TEAM_OVERRIDES and any(
+                is_circuit_event_game(game, JR_EYBL_EVENTS)
+                for game in team_participation[team_id]))
+        if registration_override:
+            norcal_registrations.add(team_id)
         if args.active_days:
             # activity is a property of the TEAM: check the unfiltered
             # latest game, not the regional slice (a team active in
@@ -843,14 +872,17 @@ def main():
             if (not args.no_jr_eybl_season_entry and jr_eybl_season_eligible(
                     team_participation[team_id], JR_EYBL_EVENTS,
                     NON_NORCAL_EVENTS | CIRCUIT_EVENTS,
-                    require_local=not args.no_norcal_gate)):
+                    require_local=(not args.no_norcal_gate
+                                   and not registration_override))):
                 season_qualified.add(team_id)
             if (not allg or latest_any < cutoff) and team_id not in season_qualified:
                 inactive.append((team_id, len(allg),
                                  latest_any or "never"))
                 continue
-        if not args.no_norcal_gate and not any(
-                str(g[4]) not in NON_NORCAL_EVENTS for g in games):
+        if not norcal_sample_allowed(
+                team_id, games, NON_NORCAL_EVENTS,
+                participant_games=team_participation[team_id],
+                no_norcal_gate=args.no_norcal_gate):
             # circuit-only team: visible in active_elsewhere, not ranked
             if games:
                 active_elsewhere.append((team_id, len(games),
@@ -1584,6 +1616,8 @@ def main():
             floor_kind = ("Jr. EYBL" if CIRCUIT_FLOOR[tid][2] else "circuit")
             tails.append(f"{floor_kind} floor {CIRCUIT_FLOOR[tid][0]:.3f}"
                          f"\u2192{CIRCUIT_FLOOR[tid][1]:.3f}")
+        if tid in norcal_registrations:
+            tails.append("NorCal registration override (Navy squad)")
         if tid in season_qualified:
             tails.append("Jr. EYBL season entry")
         try:
