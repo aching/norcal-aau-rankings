@@ -11,8 +11,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_reports import refresh_rankings
 from rank_teams import (
     DEFAULT_WINDOW_DAYS, apply_circuit_tier, filter_event_games,
-    filter_title_events, jr_eybl_season_eligible, participation_floor_score,
-    scope_games, tier_of,
+    filter_title_events, jr_eybl_season_eligible, jr_eybl_track,
+    participation_floor_score, scope_games, tier_of,
 )
 
 
@@ -20,9 +20,9 @@ class CircuitTierTests(unittest.TestCase):
     def test_default_form_window_is_one_year(self):
         self.assertEqual(DEFAULT_WINDOW_DAYS, 365)
 
-    def game(self, event_id):
+    def game(self, event_id, division="8th Grade Boys (2030)"):
         return ("2026-05-17", True, tier_of("open")[1], "open", event_id,
-                "8th Grade Boys (2030)", "Oakland Soldiers Camo", "Rose City Rebels",
+                division, "Oakland Soldiers Camo", "Rose City Rebels",
                 57, 30, "Pool B", {"dt": 4903888, "gid": 38139016})
 
     def test_verified_circuit_game_becomes_national_without_mutation(self):
@@ -79,6 +79,28 @@ class CircuitTierTests(unittest.TestCase):
                          {"camo": [selected]})
         self.assertIs(filter_title_events(titles, set()), titles)
 
+    def test_jr_eybl_track_uses_open_events_and_winter_division_labels(self):
+        cases = (
+            ("261349", "8th Grade Boys (2030)", "invite"),
+            ("279569", "Jr. EYBL 8th Grade Boys (2031)", "invite"),
+            ("279569", "Jr. EYBL Open 8th Grade Boys (2031)", "open"),
+            ("257749", "Jr. Open 8th Grade", "open"),
+            ("257751", "8th Grade Boys (2030)", "open"),
+            ("999999", "Jr. EYBL 8th Grade Boys (2031)", None),
+        )
+        for event_id, division, expected in cases:
+            with self.subTest(event_id=event_id, division=division):
+                self.assertEqual(jr_eybl_track(self.game(event_id, division)),
+                                 expected)
+
+    def test_jr_eybl_invite_results_outweigh_open_results(self):
+        invite = self.game("279569", "Jr. EYBL 8th Grade Boys (2031)")
+        open_game = self.game("279569", "Jr. EYBL Open 8th Grade Boys (2031)")
+        weighted = apply_circuit_tier(
+            [invite, open_game], {"279569"}, {"279569"}, 1.25, 1.75)
+        self.assertEqual(weighted[0][2:4], (1.75, "national"))
+        self.assertEqual(weighted[1][2:4], (1.25, "national"))
+
     def test_jr_eybl_result_premium_is_verified_and_event_specific(self):
         junior = self.game("261349")
         other_circuit = self.game("273271")
@@ -112,6 +134,23 @@ class CircuitTierTests(unittest.TestCase):
             [local], {"273271"}, {"261349"}, .04, .08), 0)
         self.assertEqual(participation_floor_score(
             [tuple(bt_collision)], {"261349"}, {"261349"}, .04, .08), 0)
+
+    def test_invite_floor_is_above_open_without_lowering_open_floor(self):
+        invite = self.game("279569", "Jr. EYBL 8th Grade Boys (2031)")
+        open_game = self.game("279569", "Jr. EYBL Open 8th Grade Boys (2031)")
+
+        def floor(games):
+            return participation_floor_score(
+                games, {"279569"}, {"279569"}, .04, .08,
+                "gold-midpoint", "upper-gold-midpoint")
+
+        self.assertEqual(floor([open_game]), .06)
+        self.assertEqual(floor([invite]), .07)
+        self.assertEqual(floor([open_game, invite]), .07)
+        self.assertGreater(floor([invite]), floor([open_game]))
+        self.assertEqual(participation_floor_score(
+            [invite], {"279569"}, {"279569"}, .04, .08,
+            "gold-midpoint", "silver"), .04)
 
     def test_jr_season_entry_requires_circuit_and_local_evidence(self):
         junior = self.game("261349")

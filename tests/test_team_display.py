@@ -19,6 +19,38 @@ def classified_row(raw, division="", **changes):
 
 
 class TeamDisplayTests(unittest.TestCase):
+    def test_canonical_club_then_team_never_duplicates_the_subteam(self):
+        display = summarize("bmg prospects:14u", [
+            classified_row("BMG 14U Prospects"),
+            classified_row("BMG Prospects"),
+            classified_row("Silicon Soldiers - Prospects"),
+        ])
+        self.assertEqual(display["primary"], "BMG Prospects")
+        self.assertEqual(display["identity"]["club"], "BMG")
+        self.assertEqual(display["identity"]["team_name"], "Prospects")
+        self.assertIsNone(display["identity"]["subteam"])
+        # The source program spelling remains a disclosed alias, not a
+        # conflicting label in the canonical club→team→subteam headline.
+        self.assertIn("Silicon Soldiers - Prospects", display["aliases"])
+        self.assertEqual(render_team_heading(display), "BMG Prospects")
+        identity = render_identity_section(display)
+        self.assertIn("<dt>Club</dt><dd>BMG<span", identity)
+        self.assertIn("Source club aliases: Silicon Soldiers", identity)
+        self.assertNotIn("<dd>BMG / Silicon Soldiers", identity)
+        self.assertIn("<dt>Team name</dt><dd>Prospects</dd>", identity)
+        self.assertIn("<dt>Subteam</dt><dd>&mdash;</dd>", identity)
+
+    def test_distinct_club_team_and_subteam_remain_in_order(self):
+        display = summarize("bmg soldier select:12u", [
+            classified_row("BMG Soldier Select 6th/12U"),
+        ])
+        self.assertEqual(display["primary"], "BMG Soldiers Select")
+        self.assertEqual(display["identity"]["club"], "BMG")
+        self.assertEqual(display["identity"]["team_name"], "Soldiers")
+        self.assertEqual(display["identity"]["subteam"], "Select")
+        self.assertEqual(display["identity"]["age"], "12u")
+        self.assertEqual(display["identity"]["grade"], "6th")
+
     def test_coach_aliases_form_one_canonical_label(self):
         display = summarize("norcal elite allocco:14u", [
             classified_row("NorCal Elite 14U (Allocco)"),

@@ -17,7 +17,9 @@ Stages:
   1. discovery — re-poll listings. EE: list_events.py over [since, today] into a
      dated snapshot (events_ca_<date>.json). BT: search is folded into its
      parallel scrape branch (its index only surfaces current events).
-  2. scrape — diff snapshot/index against data/*.json and scrape what's new.
+  2. scrape — discover new events and refresh due cached results. BT also
+     recovers events that left its discovery index; a prior DB import is not
+     evidence that a source's results are current.
   3. database — compute each watermark once, then rebuild data/aau.db from all
      JSON (mirrors ledger + watermarks).
 
@@ -327,7 +329,9 @@ def _run_bt(interactive=True, out_dir=None):
 
     started = time.monotonic()
     print("== scrape (bracketteam) ==", flush=True)
-    scrape_bt_batch(str(out_dir or DATA), interactive=interactive)
+    summary = scrape_bt_batch(str(out_dir or DATA), interactive=interactive)
+    if summary["failed"]:
+        raise RuntimeError(f"{summary['failed']} BT event(s) failed; database rebuild blocked")
     _watermark("BT", bt_watermark)
     print(f"== BT pipeline finished in {time.monotonic() - started:.1f}s ==", flush=True)
 

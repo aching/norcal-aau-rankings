@@ -1,0 +1,44 @@
+{
+  "justhoop": {
+    "website": "https://www.justhoopinc.com/",
+    "instagram_handle": "justhoopinc",
+    "website_source_url": "https://www.justhoopinc.com/teams/rise/",
+    "instagram_source_url": "https://www.justhoopinc.com/contact/",
+    "verified_on": "2026-12-07"
+  },
+  "lakeshow": {
+    "website": "https://www.lakeshowhoops.com/",
+    "instagram_handle": "lakeshowhoops",
+    "website_source_url": "https://www.lakeshowhoops.com/",
+    "instagram_source_url": "https://www.lakeshowhoops.com/",
+    "verified_on": "2026-12-07"
+  },
+  "norcal-elite": {
+    "website": "https://basketballnationusa.com/norcal-elite/",
+    "instagram_handle": "norcalelite_basketball",
+    "website_source_url": "https://basketballnationusa.com/norcal-elite/aau-youth-teams/",
+    "instagram_source_url": "https://www.instagram.com/norcalelite_basketball/",
+    "verified_on": "2026-12-07"
+  },
+  "sportstrong": {
+    "website": "https://www.sportstrong.com/",
+    "instagram_handle": null,
+    "website_source_url": "https://www.sportstrong.com/",
+    "instagram_source_url": null,
+    "verified_on": "2026-12-07"
+  },
+  "stack": {
+    "website": "https://www.gostackdays.com/",
+    "instagram_handle": "teamstackdays",
+    "website_source_url": "https://www.gostackdays.com/programs/aau-club",
+    "instagram_source_url": "https://www.gostackdays.com/",
+    "verified_on": "2026-12-07"
+  },
+  "team-esface": {
+    "website": "https://www.teamesface.com/",
+    "instagram_handle": "teamesface",
+    "website_source_url": "https://www.teamesface.com/",
+    "instagram_source_url": "https://www.teamesface.com/",
+    "verified_on": "2026-12-07"
+  }
+}

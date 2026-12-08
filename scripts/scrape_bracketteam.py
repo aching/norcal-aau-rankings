@@ -72,27 +72,51 @@ def unwrap(resp):
     return resp
 
 
+class EventNotFound(RuntimeError):
+    """Terminal source removal; the cached event is retained for reference."""
+
+
+def required(response, endpoint):
+    """Do not treat API error responses as legitimate empty schedules."""
+    if isinstance(response, dict) and response.get("success") is False:
+        detail = response.get("message") or response.get("error") or endpoint
+        if str(detail).strip().casefold() == "event not found":
+            raise EventNotFound(str(detail))
+        raise RuntimeError(f"{endpoint} failed: {detail}")
+    return unwrap(response)
+
+
 def scrape_event(event_id):
-    event = unwrap(api_get("/get-public-tournament", {"tournament_id": event_id}))
-    t = event.get("tournament", event)
+    event = required(api_get("/get-public-tournament", {"tournament_id": event_id}),
+                     "get-public-tournament")
+    t = event.get("tournament") or event if isinstance(event, dict) else {}
+    if not isinstance(t, dict) or not t.get("event_name"):
+        raise ValueError(f"[{event_id}] event metadata unavailable; no JSON written")
     time.sleep(RATE_LIMIT_SECONDS)
-    divs = unwrap(api_post("/get-tournament-divisions", {"tournament_id": int(event_id)}))
-    divisions = divs.get("divisions", []) if isinstance(divs, dict) else []
+    divs = required(api_post("/get-tournament-divisions", {"tournament_id": int(event_id)}),
+                    "get-tournament-divisions")
+    if not isinstance(divs, dict):
+        raise ValueError(f"[{event_id}] invalid divisions response; no JSON written")
+    divisions = divs.get("divisions") or []
     print(f"[{event_id}] {t.get('event_name')} — {len(divisions)} divisions")
 
     all_games, teams = [], {}
+    failed_divisions = []
     for d in divisions:
         did = d["id"]
         time.sleep(RATE_LIMIT_SECONDS)
         try:
-            sched = unwrap(api_get("/get-division-schedule", {
+            sched = required(api_get("/get-division-schedule", {
                 "tournament_id": event_id, "division_id": did,
                 "page": 1, "matches_per_page": 1000,
-            }))
-        except Exception as e:
-            print(f"  [{did}] {d.get('division_name')} — ERROR: {e}")
+            }), f"get-division-schedule/{did}")
+            if not isinstance(sched, dict):
+                raise ValueError("invalid schedule payload")
+        except Exception as ex:
+            print(f"  [{did}] {d.get('division_name')} — ERROR: {ex}")
+            failed_divisions.append(did)
             continue
-        matches = sched.get("matches", []) if isinstance(sched, dict) else []
+        matches = sched.get("matches") or []
         n = 0
         for m in matches:
             m["_division_id"] = did
@@ -104,6 +128,10 @@ def scrape_event(event_id):
                                "alias": tm.get("alias"),
                                "main_team": (tm.get("main_team") or {}).get("name")}
         print(f"  [{did:>7}] {str(d.get('division_name')):45} {n} games")
+
+    if failed_divisions:
+        raise RuntimeError(f"[{event_id}] {len(failed_divisions)} division request(s) "
+                           f"failed ({failed_divisions}); no JSON written")
 
     payload = {
         "source": "bracketteam",
