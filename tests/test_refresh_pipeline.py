@@ -119,6 +119,14 @@ class RefreshPipelineTests(unittest.TestCase):
         self.assertIn("BT broke", str(raised.exception))
         self.assertNotIn("db", self.events)
 
+    def test_bt_event_failure_blocks_final_database_rebuild(self):
+        with (mock.patch("batch_scrape_bracketteam.main",
+                         return_value={"failed": 1, "scraped": 5}),
+              contextlib.redirect_stdout(io.StringIO())):
+            with self.assertRaisesRegex(RuntimeError, "database rebuild blocked"):
+                refresh._run_pipeline(do_ee=False)
+        self.assertNotIn("db", self.events)
+
     def test_no_db_computes_each_source_watermark_in_its_branch(self):
         ee_patch, bt_patch = self.source_pair()
         with ee_patch, bt_patch, contextlib.redirect_stdout(io.StringIO()):

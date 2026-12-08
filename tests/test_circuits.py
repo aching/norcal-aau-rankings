@@ -93,6 +93,18 @@ class CircuitIdentityTests(unittest.TestCase):
         self.assertEqual(identity_parts("Other Soldiers Camo", "8th Grade Boys (2030)")[:3],
                          ("other soldiers camo:8th", "normalized", 14))
 
+    def test_exact_camo_winter_registration_label_targets_camo_14u(self):
+        self.assertEqual(resolve(
+            "Oakland Soldiers Camo", "Jr. EYBL 8th Grade Boys (2031)"),
+            ("oakland soldiers camo:14u", "curated"))
+        # Do not generalize the source-label alias to other Camo divisions.
+        self.assertEqual(resolve(
+            "Oakland Soldiers Camo", "8th Grade Boys (2031)"),
+            ("oakland soldiers camo:8th", "normalized"))
+        self.assertEqual(resolve(
+            "Oakland Soldiers Camo", "Jr. EYBL 7th Grade Boys (2032)"),
+            ("oakland soldiers camo:7th", "normalized"))
+
     def test_profile_circuit_renderer_escapes_names_and_shows_results(self):
         game = {
             "date": "2026-04-17", "time": "9:10 AM", "circuit": "EYBL",

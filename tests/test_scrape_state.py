@@ -24,6 +24,16 @@ class ScrapeStateTests(unittest.TestCase):
             patcher.start()
             self.addCleanup(patcher.stop)
 
+    def test_db_import_preserves_terminal_gone_and_recheck_date(self):
+        first = scrape_state.record_event("bt", 42, "gone", games=0)
+        scrape_state.mark_processed_many([("bt", 42, 5)])
+        saved = scrape_state.load()["events"]["bt:42"]
+        self.assertEqual(saved["status"], "gone")
+        self.assertEqual(saved["next_retry"], first["next_retry"])
+        self.assertEqual(saved["games"], 5)
+        self.assertEqual(saved["attempts"], 1)
+        self.assertIn("processed_at", saved)
+
     def test_concurrent_writers_do_not_lose_events(self):
         def write_event(i):
             source = "ee" if i % 2 else "bt"

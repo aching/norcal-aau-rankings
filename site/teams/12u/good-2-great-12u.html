@@ -34,6 +34,7 @@ thead th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 tbody td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 tbody tr:hover td { background: #f7faff; }
 td.team { font-weight: 600; white-space: nowrap; }
+td.home { color: var(--mut); white-space: nowrap; }
 td.team a { color: inherit; }
 td.team a:hover { color: var(--acc); }
 .tbadge { display: inline-block; font-size: 10.5px; font-weight: 700;
@@ -99,12 +100,12 @@ footer.gen { margin-top: 32px; color: var(--mut); font-size: 12.5px; }
   table:not(.detail) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12.5px; }
   table:not(.detail) thead th { top: 0; padding: 7px 6px; }
   table:not(.detail) tbody td { padding: 7px 6px; }
-  table:not(.detail) th:nth-child(6), table:not(.detail) td:nth-child(6),
   table:not(.detail) th:nth-child(7), table:not(.detail) td:nth-child(7),
   table:not(.detail) th:nth-child(8), table:not(.detail) td:nth-child(8),
-  table:not(.detail) th:nth-child(11), table:not(.detail) td:nth-child(11),
+  table:not(.detail) th:nth-child(9), table:not(.detail) td:nth-child(9),
   table:not(.detail) th:nth-child(12), table:not(.detail) td:nth-child(12),
-  table:not(.detail) th:nth-child(13), table:not(.detail) td:nth-child(13) { display: none; }
+  table:not(.detail) th:nth-child(13), table:not(.detail) td:nth-child(13),
+  table:not(.detail) th:nth-child(14), table:not(.detail) td:nth-child(14) { display: none; }
   td.team { white-space: normal; }
   /* team detail tables: scroll sideways */
   table.detail { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12px; }
@@ -123,7 +124,7 @@ footer.gen { margin-top: 32px; color: var(--mut); font-size: 12.5px; }
 <h2>Unranked GOOD 2 GREAT</h2>
 <p class="sub">unranked &middot; 0-2 all-time &middot; no scored window games &middot; tier mix open2 &middot; window 0-2 (last 2) &middot; SOS - &middot; 2026-12-07</p>
 </div>
-<section class="note team-identity-section"><h2>Team identity</h2><dl class="team-identity"><dt>Club</dt><dd>GOOD 2 GREAT</dd><dt>Team name</dt><dd>&mdash;</dd><dt>Subteam</dt><dd>&mdash;</dd><dt>Circuit</dt><dd>&mdash;</dd><dt>Coach</dt><dd>&mdash;</dd><dt>Age</dt><dd>12U</dd><dt>Grade</dt><dd>&mdash;</dd></dl><p class="confidence-note">Classification reflects source-name aliases; &mdash; means no explicit value.</p></section>
+<section class="note team-identity-section"><h2>Team identity</h2><dl class="team-identity"><dt>Club</dt><dd>GOOD 2 GREAT</dd><dt>Team name</dt><dd>&mdash;</dd><dt>Subteam</dt><dd>&mdash;</dd><dt>Circuit</dt><dd>&mdash;</dd><dt>Coach</dt><dd>&mdash;</dd><dt>Age</dt><dd>12U</dd><dt>Grade</dt><dd>&mdash;</dd><dt>Home city/state</dt><dd>Unknown</dd></dl><p class="confidence-note">Classification reflects source-name aliases; &mdash; means no explicit value.</p><p class="confidence-note">No authoritative home city/state has been verified. Tournament cities are not used as hometowns.</p></section>
 
 
 <section class="note"><h2>Titles (0)</h2><ul><li>No titles held.</li></ul></section>
@@ -131,8 +132,8 @@ footer.gen { margin-top: 32px; color: var(--mut); font-size: 12.5px; }
 <section class="note"><h2>Full record (2 scored games, newest first)</h2>
 <p id="history-timezone" class="why-note">Date first, then tip-off time. Times shown in UTC until your browser's timezone is applied. — means no valid timestamp.</p>
 <table class="detail" id="full-record"><thead><tr><th>Date</th><th><button class="time-sort" type="button" data-tipoff-sort aria-label="Latest game first within each date">Time <span data-sort-arrow aria-hidden="true">↓</span></button></th><th>Result</th><th>Opponent</th><th>Rank</th><th>Division</th><th>Event</th></tr></thead>
-<tbody><tr data-utc-ms="1775946000000" data-source-date="2026-04-11" data-known-time="1" data-assumed-pacific="0"><td data-cell="date">04-11</td><td data-cell="tipoff"><time datetime="2026-04-11T22:20:00Z" title="Source clock: 3:20 PM PDT; Timezone: Pacific Standard Time; UTC instant used for timezone conversion">22:20 UTC</time></td><td class="l">L F-L</td><td><a href="east-bay-soldiers-12u.html">EAST BAY SOLDIERS</a></td><td>#76</td><td>12U</td><td><a href="https://basketball.exposureevents.com/258962/mvp-shootout/teams/good-2-great?divisionteamid=5132191">MVP SHOOTOUT - Schedule - Apr 11, 2026</a></td></tr>
-<tr data-utc-ms="1775939400000" data-source-date="2026-04-11" data-known-time="1" data-assumed-pacific="0"><td data-cell="date">04-11</td><td data-cell="tipoff"><time datetime="2026-04-11T20:30:00Z" title="Source clock: 1:30 PM PDT; Timezone: Pacific Standard Time; UTC instant used for timezone conversion">20:30 UTC</time></td><td class="l">L F-L</td><td><a href="pma-knights-white-12u.html">PMA KNIGHTS 12U WHITE</a></td><td>#86</td><td>12U</td><td><a href="https://basketball.exposureevents.com/258962/mvp-shootout/teams/good-2-great?divisionteamid=5132191">MVP SHOOTOUT - Schedule - Apr 11, 2026</a></td></tr></tbody></table></section>
+<tbody><tr data-utc-ms="1775946000000" data-source-date="2026-04-11" data-known-time="1" data-assumed-pacific="0"><td data-cell="date">04-11</td><td data-cell="tipoff"><time datetime="2026-04-11T22:20:00Z" title="Source clock: 3:20 PM PDT; Timezone: Pacific Standard Time; UTC instant used for timezone conversion">22:20 UTC</time></td><td class="l">L F-L</td><td><a href="east-bay-soldiers-12u.html">EAST BAY SOLDIERS</a></td><td>#80</td><td>12U</td><td><a href="https://basketball.exposureevents.com/258962/mvp-shootout/teams/good-2-great?divisionteamid=5132191">MVP SHOOTOUT - Schedule - Apr 11, 2026</a></td></tr>
+<tr data-utc-ms="1775939400000" data-source-date="2026-04-11" data-known-time="1" data-assumed-pacific="0"><td data-cell="date">04-11</td><td data-cell="tipoff"><time datetime="2026-04-11T20:30:00Z" title="Source clock: 1:30 PM PDT; Timezone: Pacific Standard Time; UTC instant used for timezone conversion">20:30 UTC</time></td><td class="l">L F-L</td><td><a href="pma-knights-white-12u.html">PMA KNIGHTS 12U WHITE</a></td><td>#87</td><td>12U</td><td><a href="https://basketball.exposureevents.com/258962/mvp-shootout/teams/good-2-great?divisionteamid=5132191">MVP SHOOTOUT - Schedule - Apr 11, 2026</a></td></tr></tbody></table></section>
 <section class="note"><h2>More Good (4)</h2><ul><li><a href="../../teams/11u/good-2-great-11u.html">good 2 great:11u</a> (11u)</li><li><a href="../../teams/11u/good-shepherd-sierra-5th.html">good shepherd sierra:5th</a> (11u)</li><li><a href="../../teams/14u/good-hoops-2030-8th.html">good hoops 2030:8th</a> (14u)</li><li><a href="../../teams/14u/good-shepherd-14u.html">good shepherd:14u</a> (14u)</li></ul></section>
 <footer class="gen">Source: data/aau.db via rank_teams.py. Window = last 2 games within 365 days; full record below spans all scored games.</footer>
 </div>

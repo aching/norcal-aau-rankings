@@ -23,6 +23,30 @@ class NorCalRegistrationTests(unittest.TestCase):
             resolve("Oakland soldiers Navy", "Jr. EYBL 8th Grade Boys (2031)"),
             (NAVY, "normalized"))
 
+    def test_verified_colorado_home_rejects_travel_games(self):
+        traveling_team = "noco elite 2030:8th"
+        self.assertFalse(norcal_sample_allowed(
+            traveling_team, [game("264028")], set()))
+        self.assertFalse(norcal_sample_allowed(
+            traveling_team, [game("256656")], {"256656"}))
+        self.assertTrue(norcal_sample_allowed(
+            traveling_team, [game("256656")], {"256656"},
+            no_norcal_gate=True))
+        # No inferred program-wide merge into another club or cohort.
+        self.assertTrue(norcal_sample_allowed(
+            "norcal elite allocco:14u", [game("264028")], set()))
+
+    def test_verified_orange_county_stack_squad_is_not_norcal(self):
+        stack = "stack days marshall:14u"
+        self.assertFalse(norcal_sample_allowed(stack, [game("271003")], set()))
+        self.assertFalse(norcal_sample_allowed(
+            stack, [game("271003")], {"271003"}))
+        self.assertTrue(norcal_sample_allowed(
+            stack, [game("271003")], {"271003"}, no_norcal_gate=True))
+        # Only the researched exact identity is excluded.
+        self.assertTrue(norcal_sample_allowed(
+            "stack another squad:13u", [game("264028")], set()))
+
     def test_navy_override_requires_verified_jr_eybl_evidence(self):
         winter = game("279569")
         self.assertTrue(norcal_sample_allowed(

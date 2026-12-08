@@ -123,11 +123,42 @@ def summarize(team_id, rows):
         resolved[field], options = _resolve(records, field)
         if options:
             variations[field] = options
+
+    # The canonical ID can supply a missing display role when raw aliases
+    # disagree on an incidental source label (e.g. BMG / Silicon Soldiers).
+    # Do not invent identity metadata for a team with no aliases at all.
+    if records:
+        canonical = classify(fallback_primary(team_id), "")
+        for field in ("club", "team_name", "subteam"):
+            if resolved[field] is None:
+                resolved[field] = canonical[field]
+
+        # A source alias may put the same word in the team and subteam roles.
+        # Canonical presentation assigns that word once; preserve genuinely
+        # distinct components and any remaining source-role variations.
+        for first, second in (("club", "team_name"),
+                              ("team_name", "subteam"),
+                              ("club", "subteam")):
+            left, right = resolved[first], resolved[second]
+            if not left or not right or _fold(left) != _fold(right):
+                continue
+            resolved[second] = None
+            repeated = _fold(left)
+            variations[second] = [value for value in variations.get(second, [])
+                                  if _fold(value) != repeated]
+            if not variations[second]:
+                del variations[second]
+
     age, grade = _levels(team_id, records, variations)
 
-    primary = " ".join(value for value in
-                       (resolved["club"], resolved["team_name"],
-                        resolved["subteam"]) if value)
+    primary_parts = []
+    seen_components = set()
+    for field in ("club", "team_name", "subteam"):
+        value = resolved[field]
+        if value and _fold(value) not in seen_components:
+            primary_parts.append(value)
+            seen_components.add(_fold(value))
+    primary = " ".join(primary_parts)
     if not primary:
         primary = fallback_primary(team_id)
     meta = []

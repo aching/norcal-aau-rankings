@@ -52,6 +52,8 @@ from rank_confidence import rate_confidence
 from game_time import order_games, payload as game_time_payload
 from team_identity import GIRLS
 from jr_eybl_config import EVENT_IDS as JUNIOR_EYBL_EVENT_IDS
+from jr_eybl_config import OPEN_EVENT_IDS as JUNIOR_EYBL_OPEN_EVENT_IDS
+from team_locations import VERIFIED_NON_NORCAL_TEAMS as NORCAL_HOME_EXCLUSIONS
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
@@ -140,10 +142,14 @@ BAND_ORDER = ["national", "up", "gold", "open", "silver", "bronze", "mix"]
 
 DEFAULT_WINDOW_DAYS = 365
 JR_EYBL_EVENTS = frozenset(JUNIOR_EYBL_EVENT_IDS)
+JR_EYBL_OPEN_EVENTS = frozenset(JUNIOR_EYBL_OPEN_EVENT_IDS)
+JR_EYBL_OPEN_DIVISION = _re.compile(r"\bjr\.?\s+(?:eybl\s+)?open\b", _re.I)
 # Exact squad registration for user-approved NorCal membership on
 # out-of-region Jr. EYBL results (Dec 2026, event 279569 / team 5622844).
 # Not an identity merge, not a score multiplier; other Navy squads stay out.
 NORCAL_TEAM_OVERRIDES = frozenset({"oakland soldiers navy:8th"})
+# Verified program-home exclusions live with their public evidence in
+# config/team_locations.json. Travel is not membership; this is no score penalty.
 
 
 def is_circuit_event_game(game, circuit_event_ids):
@@ -190,6 +196,8 @@ def norcal_sample_allowed(team_id, games, non_norcal_event_ids,
     """
     if no_norcal_gate:
         return True
+    if team_id in NORCAL_HOME_EXCLUSIONS:
+        return False
     participants = games if participant_games is None else participant_games
     if team_id in NORCAL_TEAM_OVERRIDES and any(
             is_circuit_event_game(game, JR_EYBL_EVENTS) for game in participants):
@@ -208,29 +216,55 @@ def jr_eybl_season_eligible(games, jr_eybl_event_ids, non_norcal_event_ids,
         for game in games)
 
 
+def jr_eybl_track(game, jr_eybl_event_ids=JR_EYBL_EVENTS):
+    """Classify curated Jr. EYBL evidence as invite, Open, or non-Jr. EYBL."""
+    if not is_circuit_event_game(game, jr_eybl_event_ids):
+        return None
+    if (str(game[4]) in JR_EYBL_OPEN_EVENTS
+            or JR_EYBL_OPEN_DIVISION.search(game[5] or "")):
+        return "open"
+    return "invite"
+
+
 def apply_circuit_tier(games, circuit_event_ids, jr_eybl_event_ids=frozenset(),
-                       jr_eybl_weight=1.0):
-    """Weight verified circuit games nationally, with a Jr. EYBL premium."""
+                       jr_eybl_weight=1.0, jr_eybl_invite_weight=None):
+    """Weight circuits nationally; distinguish Jr. EYBL invite from Open."""
+    if jr_eybl_invite_weight is None:
+        jr_eybl_invite_weight = jr_eybl_weight
     result = []
     for game in games:
         if is_circuit_event_game(game, circuit_event_ids):
             weight = tier_of("national")[1]
-            if is_circuit_event_game(game, jr_eybl_event_ids):
-                weight *= jr_eybl_weight
+            track = jr_eybl_track(game, jr_eybl_event_ids)
+            if track:
+                weight *= (jr_eybl_invite_weight if track == "invite"
+                           else jr_eybl_weight)
             game = game[:2] + (weight, "national") + game[4:]
         result.append(game)
     return result
 
 
 def participation_floor_score(games, circuit_event_ids, jr_eybl_event_ids,
-                              silver_floor, gold_floor, jr_eybl_floor="gold-midpoint"):
-    """Return a participation floor based on full-window circuit evidence."""
-    if any(is_circuit_event_game(game, jr_eybl_event_ids) for game in games):
-        if jr_eybl_floor == "gold":
+                              silver_floor, gold_floor,
+                              jr_eybl_floor="gold-midpoint",
+                              jr_eybl_invite_floor=None):
+    """Return circuit floors, with invite strictly above Open when possible."""
+    def selected_floor(selection):
+        if selection == "gold":
             return max(gold_floor, silver_floor)
-        if jr_eybl_floor == "gold-midpoint" and gold_floor > silver_floor:
+        if selection == "gold-midpoint" and gold_floor > silver_floor:
             return silver_floor + (gold_floor - silver_floor) / 2
         return silver_floor
+
+    tracks = [jr_eybl_track(game, jr_eybl_event_ids) for game in games]
+    if any(tracks):
+        open_floor = selected_floor(jr_eybl_floor)
+        if "invite" not in tracks:
+            return open_floor
+        selection = jr_eybl_invite_floor or jr_eybl_floor
+        if selection == "upper-gold-midpoint" and gold_floor > open_floor:
+            return open_floor + (gold_floor - open_floor) / 2
+        return max(selected_floor(selection), silver_floor)
     if any(is_circuit_event_game(game, circuit_event_ids) for game in games):
         return silver_floor
     return 0.0
@@ -732,13 +766,23 @@ def main():
                          "a game in a vetted shoe circuit cannot rank "
                          "below the best silver-modal team)")
     ap.add_argument("--jr-eybl-weight", type=float, default=1.25, metavar="MULT",
-                    help="verified Jr. EYBL result premium on top of the "
-                         "circuit national tier (default 1.25; 1 = national only)")
+                    help="Jr. EYBL Open premium on top of the circuit national "
+                         "tier (default 1.25; 1 = national only)")
+    ap.add_argument("--jr-eybl-invite-weight", type=float, default=1.75,
+                    metavar="MULT",
+                    help="Jr. EYBL invite premium on top of the circuit national "
+                         "tier (default 1.75; 1 = national only)")
     ap.add_argument("--jr-eybl-floor", choices=("gold-midpoint", "gold", "silver"),
                     default="gold-midpoint",
-                    help="full-window Jr. EYBL floor: halfway from best silver "
+                    help="full-window Jr. EYBL Open floor: halfway from best silver "
                          "toward best gold (default; never below best silver), "
                          "best gold, or legacy best silver")
+    ap.add_argument("--jr-eybl-invite-floor",
+                    choices=("upper-gold-midpoint", "gold-midpoint", "gold", "silver"),
+                    default="upper-gold-midpoint",
+                    help="full-window Jr. EYBL invite floor: halfway from the Open "
+                         "floor toward best gold (default), Open floor, best gold, "
+                         "or best silver")
     ap.add_argument("--no-jr-eybl-season-entry", action="store_true",
                     help="keep the normal activity cutoff for Jr. EYBL "
                          "participants (default: admit same-cohort season "
@@ -810,6 +854,11 @@ def main():
     # 275133 (Fall 2026 Season, surname house league) is excluded the
     # same way: rec-league games are not club competition at all.
     NON_NORCAL_EVENTS = {
+        # West Winter Circuit (Seal Beach): open-registration travel circuit;
+        # out-of-region evidence, but not a vetted shoe-circuit tier/floor.
+        "256656",
+        "271003",  # West Coast Preview (Seal Beach): not NorCal membership evidence
+        "271015",  # West Coast Shootout (Thousand Oaks): not NorCal membership evidence
         "273271",  # Jr. 3SSB West Open Qualifier (Anaheim, Oct 26)
         "261349",  # 2026 Jr. EYBL - West (spring)
         "279569",  # Jr. EYBL Winter League West (Seal Beach)
@@ -898,7 +947,8 @@ def main():
             continue
         if not args.no_circuit_tier:
             games = apply_circuit_tier(
-                games, CIRCUIT_EVENTS, JR_EYBL_EVENTS, args.jr_eybl_weight)
+                games, CIRCUIT_EVENTS, JR_EYBL_EVENTS, args.jr_eybl_weight,
+                args.jr_eybl_invite_weight)
         team_games[team_id] = games
 
     # Championship + prestige multipliers ("big-event wins count more").
@@ -1129,7 +1179,8 @@ def main():
             og = og[:args.last]
         if not args.no_circuit_tier:
             og = apply_circuit_tier(
-                og, CIRCUIT_EVENTS, JR_EYBL_EVENTS, args.jr_eybl_weight)
+                og, CIRCUIT_EVENTS, JR_EYBL_EVENTS, args.jr_eybl_weight,
+                args.jr_eybl_invite_weight)
         seed.setdefault(oid, seed_of(og, [1.0] * len(og)) * shrink(len(og)))
         # NB: outside-ranked opponents get title_mult=1 (their titles are
         # out-of-scope) but DO get margin_mult via seed_of.
@@ -1359,10 +1410,11 @@ def main():
 
     # Circuit participation is a credential computed from evidence in the
     # full time window, before --last drops older games. Other circuits keep
-    # the original literal-silver-modal floor. The user-requested Dec 2026
-    # Jr. EYBL premium goes halfway from literal silver toward literal gold,
-    # never the much broader open==silver ceiling peer group. It runs AFTER
-    # the tier ceiling and BEFORE local H2H swaps. --no-circuit-floor disables.
+    # the original literal-silver-modal floor. Jr. EYBL Open goes halfway from
+    # literal silver toward literal gold; invite goes halfway from that Open
+    # floor toward best gold. Neither uses the broader open==silver ceiling
+    # peer group. This runs AFTER the tier ceiling and BEFORE local H2H swaps.
+    # --no-circuit-floor disables both.
     CIRCUIT_FLOOR = {}
     if not args.no_circuit_floor and not args.no_sos:
         _pos = {r[5]: i for i, r in enumerate(ranked)}
@@ -1379,14 +1431,15 @@ def main():
                 participation = team_participation.get(tid, games)
                 floor = participation_floor_score(
                     participation, CIRCUIT_EVENTS, JR_EYBL_EVENTS,
-                    _silver_max, _gold_max, args.jr_eybl_floor)
+                    _silver_max, _gold_max, args.jr_eybl_floor,
+                    args.jr_eybl_invite_floor)
                 i = _pos.get(tid)
                 if floor > 0 and i is not None and ranked[i][0] < floor:
                     old = ranked[i][0]
                     ranked[i] = (floor,) + ranked[i][1:]
-                    is_jr = any(is_circuit_event_game(g, JR_EYBL_EVENTS)
-                                for g in participation)
-                    CIRCUIT_FLOOR[tid] = (old, floor, is_jr)
+                    track = next((jr_eybl_track(g) for g in participation
+                                  if jr_eybl_track(g)), None)
+                    CIRCUIT_FLOOR[tid] = (old, floor, track)
             ranked.sort(key=lambda r: (r[0], r[1], r[2], r[3]), reverse=True)
 
     # Head-to-head corrections: close scores exchange within two places.
@@ -1613,9 +1666,11 @@ def main():
             tails.append(f"capped at {_flat(CEIL_INFO[tid][0])}"
                          f" clean-best ({CEIL_INFO[tid][1]:.3f})")
         if tid in CIRCUIT_FLOOR:
-            floor_kind = ("Jr. EYBL" if CIRCUIT_FLOOR[tid][2] else "circuit")
+            floor_kind = {"invite": "Jr. EYBL invite",
+                          "open": "Jr. EYBL Open"}.get(
+                              CIRCUIT_FLOOR[tid][2], "circuit")
             tails.append(f"{floor_kind} floor {CIRCUIT_FLOOR[tid][0]:.3f}"
-                         f"\u2192{CIRCUIT_FLOOR[tid][1]:.3f}")
+                         f"→{CIRCUIT_FLOOR[tid][1]:.3f}")
         if tid in norcal_registrations:
             tails.append("NorCal registration override (Navy squad)")
         if tid in season_qualified:
@@ -1668,8 +1723,9 @@ def main():
           f"title x{args.title_bonus if use_title else 0} on champ-bracket wins "
           f"(runner-up final at half) + prestige x{args.prestige_mult if use_prestige else 0} "
           f"on qualifying big-event wins; "
-          f"Jr. EYBL national-result premium x{1 if args.no_circuit_tier else args.jr_eybl_weight}; "
-          f"Jr. EYBL participation floor {'off' if args.no_circuit_floor else args.jr_eybl_floor}; "
+          f"Jr. EYBL result premiums invite x{1 if args.no_circuit_tier else args.jr_eybl_invite_weight} "
+          f"/ Open x{1 if args.no_circuit_tier else args.jr_eybl_weight}; "
+          f"Jr. EYBL floors {'off' if args.no_circuit_floor else 'invite ' + args.jr_eybl_invite_floor + ' / Open ' + args.jr_eybl_floor}; "
           f"{n_titled} ranked teams hold titles; "
           f"h2h close-score swaps (max 2 places, band {args.h2h_band if H2H else 0}) "
           f"({len(h2h_swaps)} flips: "
@@ -1761,7 +1817,8 @@ def main():
             # scoring engine used the verified circuit's national tier.
             if not args.no_circuit_tier:
                 full = apply_circuit_tier(
-                    full, CIRCUIT_EVENTS, JR_EYBL_EVENTS, args.jr_eybl_weight)
+                    full, CIRCUIT_EVENTS, JR_EYBL_EVENTS, args.jr_eybl_weight,
+                args.jr_eybl_invite_weight)
             # Presentation only: scores/ranks above used the established game
             # ordering. Convert and sort full-record instants for the UI.
             full = order_games(full)

@@ -25,6 +25,11 @@ import re
 SQUAD_ALIASES = {
     ("oakland soldiers camo", "8th grade boys (2030)"):
         "oakland soldiers camo:14u",
+    # Explicit registration evidence (Dec 2026): winter event 279569,
+    # divisionteamid 5622852 is the established Camo 14U squad. Scope only
+    # the exact winter label; other 2031 divisions retain their own cohorts.
+    ("oakland soldiers camo", "jr. eybl 8th grade boys (2031)"):
+        "oakland soldiers camo:14u",
 }
 
 # Provider/event-scoped roster aliases supplied by explicit squad evidence.

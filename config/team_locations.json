@@ -1,0 +1,45 @@
+{
+  "justhoop:14u": {
+    "city": "San Leandro",
+    "state": "CA",
+    "country": "US",
+    "norcal": true,
+    "source_name": "Just Hoop Inc. official contact and training facility",
+    "source_url": "https://www.justhoopinc.com/contact/",
+    "verified_on": "2026-12-07"
+  },
+  "norcal elite allocco:14u": {
+    "city": "Walnut Creek",
+    "state": "CA",
+    "country": "US",
+    "norcal": true,
+    "source_name": "NorCal Elite official program page",
+    "source_url": "https://basketballnationusa.com/norcal-elite/",
+    "corroboration_name": "Official NorCal Elite staff page: Frank Allocco, Jr.",
+    "corroboration_url": "https://basketballnationusa.com/norcal-elite/about/staff/",
+    "verified_on": "2026-12-07"
+  },
+  "stack days marshall:14u": {
+    "city": null,
+    "region": "Orange County",
+    "state": "CA",
+    "country": "US",
+    "norcal": false,
+    "source_name": "Stack Days official Orange County / AAU program page",
+    "source_url": "https://www.gostackdays.com/",
+    "corroboration_name": "Official Stack Days coach bio: founder Sean Marshall Sr.",
+    "corroboration_url": "https://www.gostackdays.com/coaches-dynamic2949/Sean",
+    "verified_on": "2026-12-07"
+  },
+  "noco elite 2030:8th": {
+    "city": "Windsor",
+    "state": "CO",
+    "country": "US",
+    "norcal": false,
+    "source_name": "NoCo Elite Basketball official club profile (Hudl)",
+    "source_url": "https://fan.hudl.com/usa/co/windsor/organization/174502/noco-elite-basketbal",
+    "corroboration_name": "MADE Hoops roster corroboration for NoCo Elite 2030",
+    "corroboration_url": "https://www.madehoops.com/players/Moses-Mabior-Deng-2030/",
+    "verified_on": "2026-12-07"
+  }
+}

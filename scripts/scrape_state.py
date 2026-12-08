@@ -117,7 +117,7 @@ def update_content(source, watermark):
 #   processed  -- loaded into aau.db by build_db (set on rebuild sweep)
 #   empty      -- scraped, 0 games; recheck_after date (schedules fill in)
 #   failed     -- error (throttle/HTTP/parse); retry_after date
-#   gone       -- HTTP 410, terminal; recheck_after ~90d
+#   gone       -- HTTP 410 or explicit API "Event not found"; recheck ~90d
 # Fields: name, city, start, org, status, games, attempts, last_attempt,
 # next_retry (ISO date or ""), detail. Writers: scrapers set
 # downloaded/empty/failed/gone; build_db marks processed; backfill seeds
@@ -143,6 +143,14 @@ def _record_event(state, source, eid, status, games=None, name=None, city=None,
     key = f"{source}:{eid}"
     e = events.get(key, {})
     now = time.strftime("%Y-%m-%dT%H:%M:%S")
+    if status == "processed" and e.get("status") == "gone":
+        # Loading the retained file is not a successful re-download. Preserve
+        # terminal status and its recheck date while recording the DB import.
+        if games is not None:
+            e["games"] = games
+        e["processed_at"] = now
+        events[key] = e
+        return e
     if status != "processed" and count_attempt:
         e["attempts"] = (e.get("attempts") or 0) + 1
         e["last_attempt"] = now

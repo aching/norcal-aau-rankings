@@ -24,6 +24,9 @@ class SiteSearchTests(unittest.TestCase):
                 {"d": "2026-11-07", "w": True, "score": "48-40"},
                 {"d": "2026-11-07", "w": False, "score": "35-42"},
             ],
+            "noco elite 2030:8th": [
+                {"d": "2026-11-07", "w": True, "score": "60-55"},
+            ],
         }
         with tempfile.TemporaryDirectory() as tmp, \
                 patch.object(build_site, "OUT", Path(tmp)), \
@@ -43,11 +46,19 @@ class SiteSearchTests(unittest.TestCase):
         self.assertIsNotNone(match)
         data = {r["team"]: r for r in json.loads(match.group(1))}
         self.assertEqual(set(data), set(logs))
+        self.assertTrue(all("home" in row for row in data.values()))
+        self.assertEqual(data["noco elite 2030:8th"]["home"], "Windsor, CO")
+        self.assertIn("windsor, co", data["noco elite 2030:8th"]["search"].lower())
+        self.assertEqual(data["fury:14u"]["home"], "Unknown")
         self.assertEqual(data["hoop familia guerrero:14u"]["rank"], 0)
         self.assertEqual(
             data["hoop familia guerrero:14u"]["page"],
             "teams/14u/hoop-familia-guerrero-14u.html",
         )
+        self.assertIn('["home", r.home || "Unknown"]', board)
+        self.assertIn('data-k="home">Home city/state</th>', board)
+        self.assertIn("Windsor, CO", unranked)
+        self.assertIn("Unknown", unranked)
         self.assertIn("(needle || r.rank) &&", board)
         self.assertIn('["num", r.rank ? "#" + (ranked ? r.rank : (i + 1)) : "UR"]',
                       board)

@@ -19,7 +19,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from build_site import CSS, club_of, all_pages_map
-from html_utils import esc
+from html_utils import esc, external_link
+from club_contacts import contact_for, instagram_url, website_label
 
 OUT = HERE.parent / "site" / "clubs"
 COHORT_ORDER = ["11u", "12u", "13u", "14u", "15u"]
@@ -51,6 +52,40 @@ def load_boards():
     return info
 
 
+def contact_pair(slug):
+    """Return safe website/Instagram markup, with per-field Unknown fallbacks."""
+    contact = contact_for(slug)
+    website = contact.get("website")
+    website_html = (external_link(website, website_label(website))
+                    if website else "Unknown")
+    handle = contact.get("instagram_handle")
+    instagram_html = (external_link(instagram_url(handle), f"@{handle}")
+                      if handle else "Unknown")
+    return website_html, instagram_html
+
+
+def profile_contacts(slug):
+    """Render contacts and independent link-specific verification evidence."""
+    website, instagram = contact_pair(slug)
+    contact = contact_for(slug)
+    html = (f'<p class="contact-line"><strong>Website:</strong> {website} '
+            f'&middot; <strong>Instagram:</strong> {instagram}</p>')
+    evidence = []
+    if contact.get("website_source_url"):
+        evidence.append(external_link(contact["website_source_url"],
+                                      "website evidence"))
+    if contact.get("instagram_source_url"):
+        evidence.append(external_link(contact["instagram_source_url"],
+                                      "Instagram evidence"))
+    if evidence:
+        html += (f'<p class="count">Verified {esc(contact["verified_on"])} '
+                 f'({" · ".join(evidence)}). Unverified fields are Unknown.</p>')
+    else:
+        html += ('<p class="count">Website and Instagram remain Unknown until '
+                 'an official club link is verified.</p>')
+    return html
+
+
 PAGE = """<!doctype html>
 <html lang="en">
 <head>
@@ -75,6 +110,7 @@ table.hist td {{ padding: 9px 8px; border-bottom: 1px solid var(--line); vertica
 <header class="top">
 <h1>{club}</h1>
 <p>{summary}</p>
+{contact_line}
 <nav class="tabs">{tabs}</nav>
 </header>
 <table class="hist">
@@ -150,6 +186,7 @@ def main():
                    f"({best}) &middot; cross-age links on every squad page.")
         (OUT / f"{slug}.html").write_text(PAGE.format(
             css=CSS, club=esc(club), summary=summary, tabs=tabs,
+            contact_line=profile_contacts(slug),
             rows="\n".join(rows) if rows else
             "<tr><td colspan=6>No ranked squads.</td></tr>",
             unranked_section=unranked_section))
@@ -164,9 +201,11 @@ def main():
         ranks = sorted(info[t]["rank"] for t in tids if t in info)
         cohs = sorted(set(pmap[t][0] for t in tids),
                       key=lambda c: COHORT_ORDER.index(c))
+        website, instagram = contact_pair(slugs[club])
         idx_rows.append(
             f"<tr><td>{len(ranks)}</td>"
             f"<td><a href=\"clubs/{slugs[club]}.html\">{esc(club)}</a></td>"
+            f"<td>{website}</td><td>{instagram}</td>"
             f"<td>{min(ranks) if ranks else '&mdash;'}</td>"
             f"<td>{len(tids)}</td>"
             f"<td>{', '.join(COHORT_LABEL[c] for c in cohs)}</td></tr>")
@@ -197,11 +236,12 @@ table.hist td {{ padding: 9px 8px; border-bottom: 1px solid var(--line); vertica
 <a class="back" href="index.html">&larr; rankings hub</a>
 <header class="top">
 <h1>Clubs</h1>
-<p>{len(clubs)} programs with 2+ squads, ranked by ranked-squad count then best rank.</p>
+<p>{len(clubs)} programs with 2+ squads, ranked by ranked-squad count then best rank.
+Only verified official contact links are shown; Unknown means not verified.</p>
 <nav class="tabs">{idx_tabs}<a href="upcoming.html">Upcoming</a><a href="organizers.html">Organizers</a><a href="clubs.html" class="on">Clubs</a></nav>
 </header>
 <table class="hist">
-<thead><tr><th>Ranked</th><th>Club</th><th>Best</th><th>Squads</th><th>Ages</th></tr></thead>
+<thead><tr><th>Ranked</th><th>Club</th><th>Website</th><th>Instagram</th><th>Best</th><th>Squads</th><th>Ages</th></tr></thead>
 <tbody>
 {"".join(idx_rows)}
 </tbody>
@@ -210,7 +250,8 @@ table.hist td {{ padding: 9px 8px; border-bottom: 1px solid var(--line); vertica
 </body>
 </html>"""
     (HERE.parent / "site" / "clubs.html").write_text(idx_html)
-    json.dump(slugs, open(HERE.parent / "data" / "club_slugs.json", "w"), indent=1)
+    with open(HERE.parent / "data" / "club_slugs.json", "w") as sink:
+        json.dump(slugs, sink, indent=1)
     print(f"wrote {len(slugs)} club pages + index")
 
 

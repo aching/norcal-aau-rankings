@@ -30,6 +30,7 @@ from profile_aliases import profile_aliases, render_aliases
 from rank_teams import DEFAULT_WINDOW_DAYS
 from rank_confidence import render_confidence
 from team_display import summarize, team_displays
+from team_locations import format_location, home_label, location_for
 from upcoming_games import render_upcoming_games, upcoming_by_team
 
 HERE = Path(__file__).resolve().parent
@@ -74,6 +75,7 @@ thead th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 tbody td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 tbody tr:hover td { background: #f7faff; }
 td.team { font-weight: 600; white-space: nowrap; }
+td.home { color: var(--mut); white-space: nowrap; }
 td.team a { color: inherit; }
 td.team a:hover { color: var(--acc); }
 .tbadge { display: inline-block; font-size: 10.5px; font-weight: 700;
@@ -139,12 +141,12 @@ footer.gen { margin-top: 32px; color: var(--mut); font-size: 12.5px; }
   table:not(.detail) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12.5px; }
   table:not(.detail) thead th { top: 0; padding: 7px 6px; }
   table:not(.detail) tbody td { padding: 7px 6px; }
-  table:not(.detail) th:nth-child(6), table:not(.detail) td:nth-child(6),
   table:not(.detail) th:nth-child(7), table:not(.detail) td:nth-child(7),
   table:not(.detail) th:nth-child(8), table:not(.detail) td:nth-child(8),
-  table:not(.detail) th:nth-child(11), table:not(.detail) td:nth-child(11),
+  table:not(.detail) th:nth-child(9), table:not(.detail) td:nth-child(9),
   table:not(.detail) th:nth-child(12), table:not(.detail) td:nth-child(12),
-  table:not(.detail) th:nth-child(13), table:not(.detail) td:nth-child(13) { display: none; }
+  table:not(.detail) th:nth-child(13), table:not(.detail) td:nth-child(13),
+  table:not(.detail) th:nth-child(14), table:not(.detail) td:nth-child(14) { display: none; }
   td.team { white-space: normal; }
   /* team detail tables: scroll sideways */
   table.detail { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12px; }
@@ -200,6 +202,7 @@ function render() {
     const tds = [
       ["num", r.rank ? "#" + (ranked ? r.rank : (i + 1)) : "UR"],
       ["team", ""],
+      ["home", r.home || "Unknown"],
       ["num", r.rank ? r.score.toFixed(3) : "-"],
       ["", r.wl],
       ["", r.tier],
@@ -280,7 +283,8 @@ BOARD_TMPL = """<!DOCTYPE html>
 Tiers nat 1.0 / up .85 / gold .75 / open .5 / silver .5 / bronze .25.
 Title x1.5 champ wins; prestige x1.25 every win at Made Hoops/G365/OGP.
 Ghosts (&lt;9g) give no opponent strength; only prelim top-10 confer credit; scores shrink by n/(n+8).
-[T] = title holder. Search includes unranked teams (marked UR). Click a column header to sort.</p>
+[T] = title holder. Search includes unranked teams (marked UR). Click a column header to sort.
+Home city/state is program evidence, never tournament venue; Unknown means no verified home location.</p>
 <nav class="tabs">{tabs}</nav>
 </header>
 <div class="toolbar">
@@ -291,6 +295,7 @@ Ghosts (&lt;9g) give no opponent strength; only prelim top-10 confer credit; sco
 <table>
 <thead><tr>
 <th class="num" data-k="rank">#</th><th data-k="team">Team</th>
+<th data-k="home">Home city/state</th>
 <th class="num" data-k="score">Score</th><th data-k="wl">W-L</th>
 <th data-k="tier">Tier</th>
 <th class="num" data-k="ppg">PPG</th><th class="num" data-k="oppg">OPP PPG</th>
@@ -710,14 +715,18 @@ def render_team_heading(display):
     return heading
 
 
+def _fold_identity(value):
+    return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
+
+
 def _identity_text(field, value):
     if field == "age":
         return re.sub(r"(?<=\d)u\b", "U", value)
     return value
 
 
-def render_identity_section(display):
-    """Render all structured fields without hiding conflicting aliases."""
+def render_identity_section(display, location=None):
+    """Render source-name identity plus separately sourced home evidence."""
     rows = []
     fields = (("club", "Club"), ("team_name", "Team name"),
               ("subteam", "Subteam"), ("circuit", "Circuit"),
@@ -726,21 +735,44 @@ def render_identity_section(display):
     variations = display.get("variations", {})
     for field, label in fields:
         options = variations.get(field)
-        if options:
+        if options and not identity.get(field):
             value = " / ".join(_identity_text(field, option)
                                for option in options)
-            suffix = '<span class="identity-varies">Varies by source; omitted from the canonical qualifier</span>'
+            suffix = '<span class="identity-varies">Unresolved source-name variations</span>'
         else:
             value = identity.get(field)
             value = _identity_text(field, value) if value else "&mdash;"
             suffix = ""
+            if options:
+                alternates = " / ".join(
+                    _identity_text(field, option) for option in options
+                    if _fold_identity(option) != _fold_identity(identity[field]))
+                if alternates:
+                    suffix = (f'<span class="identity-varies">Source {label.lower()} '
+                              f'aliases: {esc(alternates)}</span>')
         # Already-emitted em dash is intentional; every other value is escaped.
         safe = value if value == "&mdash;" else esc(value)
         rows.append(f"<dt>{esc(label)}</dt><dd>{safe}{suffix}</dd>")
+    location = location or {}
+    rows.append(f'<dt>Home city/state</dt><dd>{esc(format_location(location))}</dd>')
+    if location.get("source_url"):
+        sources = [external_link(location["source_url"],
+                                 location.get("source_name") or "Home source")]
+        if location.get("corroboration_url"):
+            sources.append(external_link(
+                location["corroboration_url"],
+                location.get("corroboration_name") or "Corroborating roster"))
+        location_note = ("Program-home evidence: " + " · ".join(sources) +
+                         "; verified " + esc(location.get("verified_on") or "") +
+                         ". Tournament venues are not used as home locations.")
+    else:
+        location_note = ("No authoritative home city/state has been verified. "
+                         "Tournament cities are not used as hometowns.")
     note = "Classification reflects source-name aliases; &mdash; means no explicit value."
     return ('<section class="note team-identity-section"><h2>Team identity</h2>'
             f'<dl class="team-identity">{"".join(rows)}</dl>'
-            f'<p class="confidence-note">{note}</p></section>')
+            f'<p class="confidence-note">{note}</p>'
+            f'<p class="confidence-note">{location_note}</p></section>')
 
 
 def team_page(cohort, cohort_title, r, gen, page_of, rank_of, upcoming=None,
@@ -890,7 +922,7 @@ def team_page(cohort, cohort_title, r, gen, page_of, rank_of, upcoming=None,
         upcoming_section=upcoming_section,
         scheduled_section=render_upcoming_games(scheduled_games, page_of),
         club_section=club_section,
-        identity_section=render_identity_section(display),
+        identity_section=render_identity_section(display, location_for(r["team"])),
         aliases_section=render_aliases(aliases),
         circuit_section=render_circuit_games(circuit_log),
         gamerows=gamerows, lastn=esc(lastn), window_days=DEFAULT_WINDOW_DAYS,
@@ -967,7 +999,9 @@ def build_board(cohort, title, sub, gen, scheduled_by_team=None, aliases=None,
         r["display"] = disp["label"]
         r["primary"] = disp["primary"]
         r["meta"] = disp["meta"]
-        r["search"] = disp["search"]
+        r["home"] = home_label(r["team"])
+        r["search"] = (disp["search"] +
+                       ("" if r["home"] == "Unknown" else " " + r["home"]))
         wlog = r.pop("wlog", r["log"])
         pf, pa, nw = [], [], 0
         for g in wlog:
@@ -1046,6 +1080,7 @@ def build_board(cohort, title, sub, gen, scheduled_by_team=None, aliases=None,
     if unranked:
         ulist = "\n".join(
             f'<li><a href="{esc(page_of[r["team"]])}">{esc(r["display"])}</a>'
+            f" &middot; {esc(r['home'])}"
             f" ({len(r['log'])}g, latest {esc(r['log'][0]['d'][:10])})</li>"
             for r in sorted(unranked, key=lambda x: x["display"]))
         (OUT / f"{cohort}-unranked.html").write_text(

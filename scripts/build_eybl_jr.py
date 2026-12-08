@@ -65,8 +65,8 @@ def ranking_command(cohort, db=DB):
         "--window-days", "0", "--active-days", "0", "--min-games", "1",
         "--event-ids", ",".join(EVENT_IDS), "--no-norcal-gate",
         "--include-bare", "--boys-only", "--no-decay", "--no-circuit-floor",
-        # The new participation premium targets the cross-event NorCal boards.
-        "--jr-eybl-weight", "1",
+        # Participation premiums target the cross-event NorCal boards only.
+        "--jr-eybl-weight", "1", "--jr-eybl-invite-weight", "1",
     ]
 
 
