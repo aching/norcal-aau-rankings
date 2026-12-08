@@ -18,7 +18,12 @@ level uses the age/grade as played (13u, 14u, 8th...), NOT normalized across
 the grade-up transition: 2026-spring 13u Falcons and 2026-fall 14u Falcons
 are different team_ids linked by successor_of.
 """
+import json
 import re
+from pathlib import Path
+from urllib.parse import urlsplit
+
+REVIEW_CONFIG = Path(__file__).resolve().parent.parent / "config" / "identity_review.json"
 
 # Exact squad/year aliases where age/grade naming splits one squad into two
 # identities. These intentionally do not generalize across grades or years.
@@ -373,6 +378,74 @@ def normalize(name):
             "rank": rank, "key": key}
 
 
+def validate_reviewed_alias(raw, division, target):
+    """Reject ambiguous or cross-cohort/cross-gender approvals loudly.
+
+    A review approval is an exact alias, not a fuzzy program merge, a
+    successor link, or permission to combine otherwise distinct squads.
+    """
+    raw = (raw or "").strip()
+    division = (division or "").strip()
+    target = (target or "").strip()
+    if not raw or not target or target.startswith("prog:"):
+        raise ValueError("an exact source label and non-bare target team are required")
+    if ":" not in target:
+        raise ValueError("target team must have an explicit cohort")
+    source = normalize(raw)
+    cohort = age_cohort(source["age"] or source["grade"]
+                        or division_age(raw) or division_age(division))
+    text = target.split(":", 1)[1].split(" girls")[0]
+    level = re.search(r"(?<!\d)(\d{1,2}u|\d{1,2}(?:th|st|nd|rd))(?!\d)", text, re.I)
+    if cohort is None or not level or age_cohort(level.group(1)) != cohort:
+        raise ValueError("approved alias must stay within its explicit age/grade cohort")
+    source_girls = bool(GIRLS.search(raw) or GIRLS.search(division))
+    if source_girls != target.endswith(" girls"):
+        raise ValueError("approved alias cannot cross gender cohorts")
+
+
+def validate_review_payload(payload):
+    """Validate a decision document before it can replace the current one."""
+    if payload.get("version") != 1 or not isinstance(payload.get("decisions"), list):
+        raise ValueError("identity review config must be version 1 with a decisions list")
+    aliases = {}
+    for decision in payload["decisions"]:
+        if decision.get("status") != "approved":
+            continue
+        if decision.get("action") != "merge_alias":
+            raise ValueError("supported approval action is only merge_alias")
+        raw = decision.get("raw_name")
+        division = decision.get("division_hint") or ""
+        target = decision.get("target_team_id")
+        for field in ("reviewed_by", "note", "candidate_id"):
+            if not str(decision.get(field) or "").strip():
+                raise ValueError(f"approved identity decision missing {field}")
+        if not str(decision.get("reviewed_at") or "").strip():
+            raise ValueError("approved identity decision missing reviewed_at")
+        evidence = decision.get("evidence")
+        if (not isinstance(evidence, list) or not evidence
+                or any(urlsplit(url).scheme not in ("http", "https")
+                       or not urlsplit(url).netloc for url in evidence)):
+            raise ValueError("approved identity decision requires http(s) evidence URLs")
+        validate_reviewed_alias(raw, division, target)
+        key = (WS.sub(" ", raw.strip()).casefold(),
+               WS.sub(" ", division.strip()).casefold())
+        if key in aliases and aliases[key] != target:
+            raise ValueError("conflicting approved aliases for one source label")
+        aliases[key] = target
+    return aliases
+
+
+def load_reviewed_aliases(path=REVIEW_CONFIG):
+    """Load human-reviewed exact aliases with required evidence metadata."""
+    path = Path(path)
+    if not path.exists():
+        return {}
+    return validate_review_payload(json.loads(path.read_text(encoding="utf-8")))
+
+
+REVIEWED_ALIASES = load_reviewed_aliases()
+
+
 def resolve(name, division=""):
     """Return (team_id, confidence) for a raw team name + division string.
 
@@ -383,6 +456,10 @@ def resolve(name, division=""):
     alias_key = (name.strip().casefold(), " ".join((division or "").split()).casefold())
     if alias_key in SQUAD_ALIASES:
         return SQUAD_ALIASES[alias_key], "curated"
+    review_key = (WS.sub(" ", name.strip()).casefold(),
+                  WS.sub(" ", (division or "").strip()).casefold())
+    if review_key in REVIEWED_ALIASES:
+        return REVIEWED_ALIASES[review_key], "curated"
     low = name.lower()
     div_girls = bool(GIRLS.search(division or ""))
     # Girls divisions never hit the boys overrides (user-confirmed Nov

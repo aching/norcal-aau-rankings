@@ -279,15 +279,6 @@ COHORTS = {
     "15u": ("15U/9th Grade", "15u,9th"),
 }
 
-TM_NOTES = {
-    "12u": "TM Griffins (tm:griffins-12u): 32-23 all-time (+1.0), latest 10/24 (21-42 NBBA Turner, 50-57 Ashton). H2H statement over BMG Prospects (63-25, 9/12) but 0-2 in fall gold/silver finals brackets; prestige games 0-2. Separate squad from TM Falcons (14U) -- never blend.",
-    "14u": "TM Falcons (tm:falcons-14u): 17-18 all-time (+2.7), latest 11/7: two 14U Gold losses (33-35 Sportstrong Blue, 27-40 Just Respect) + 10/31 Arsenal/WHPH-style split (Dom 39-30 W, Trust 32-28 W). No titles; the Legree burial (54-22, 10/10) is their best win. Separate squad from TM Griffins (12U) -- never blend.",
-    "11u": "No curated TM squad at 11U -- Bay City Select (#6) and B Bay City Select (#21) are separate squads; never blend. Team United (#7) is the girls-side outlier: 14-1 vs soft fields, fresh 11/7 loss to Team Elite Academy.",
-    "13u": "",
-    "15u": "",
-}
-
-
 def parse_board(path):
     rows, header, footer = [], [], []
     in_board = False
@@ -357,7 +348,14 @@ def build(cohort):
     md.append("")
     md.append("## TM note")
     md.append("")
-    md.append(TM_NOTES[cohort])
+    import sqlite3
+    from current_team_notes import current_note
+    con = sqlite3.connect("data/aau.db")
+    try:
+        note = current_note(cohort, con.cursor())
+    finally:
+        con.close()
+    md.append(note)
     md.append("")
     names = {"11u": "11", "12u": "12", "13u": "13", "14u": "14", "15u": "15"}
     out = Path(f"/tmp/rep{names[cohort]}.md")
@@ -390,6 +388,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true",
                         help="rerun rank_teams and refresh both cache formats")
+    parser.add_argument("--capture-release", action="store_true",
+                        help="after --refresh, save source/code fingerprints and a cohort snapshot")
     parser.add_argument("--cohort", choices=sorted(COHORTS),
                         help="refresh/render just one cohort")
     args = parser.parse_args()
@@ -400,6 +400,12 @@ def main():
         refresh_rankings(selected)
     for cohort in cohorts:
         build(cohort)
+    if args.capture_release:
+        if not args.refresh:
+            parser.error("--capture-release requires --refresh so caches are current")
+        from ranking_release import capture
+        report = capture("data/aau.db", selected)
+        print(f"captured ranking snapshot {report['run_id']}")
 
 
 if __name__ == "__main__":

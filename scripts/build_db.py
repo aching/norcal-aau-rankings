@@ -345,6 +345,10 @@ def main(db_path="data/aau.db"):
                          if c.get("last_event_id") is not None else None,
                          c.get("last_game_date"), c.get("updated_at")))
         n_pairs = build_teams(cur)
+        # Derived audits never edit raw provider rows. Exact duplicate links
+        # and missing/conflicting-winner exclusions are shared with rank_teams.
+        from data_quality import rebuild_audits
+        rebuild_audits(cur, state=state)
         distinct_home_teams = {
             source: cur.execute(
                 f"SELECT COUNT(DISTINCT home_team) FROM {source}_games").fetchone()[0]

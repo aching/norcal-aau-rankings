@@ -48,6 +48,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from upcoming_games import fastbreak_date
+from data_quality import metadata_game_id
 from rank_confidence import rate_confidence
 from game_time import order_games, payload as game_time_payload
 from team_identity import GIRLS
@@ -400,7 +401,7 @@ def _time_key(t):
     return (0, hh * 60 + mm, t or "")
 
 
-def prestige_events(cur):
+def prestige_events(cur, respect_registry=True):
     """Return set of prestige tournament_ids (EE) + prestige BT event_ids.
 
     Made Hoops / Grassroots365 / OGP, matched case-insensitively on org
@@ -437,10 +438,29 @@ def prestige_events(cur):
                 prestige_bt.add(str(eid))
     except Exception:
         pass
+    if not respect_registry:
+        return prestige_ee, prestige_bt
+    # Scoped human reviews may confirm a detected event or suppress its
+    # prestige bonus. A confirmed additional event also requires an override.
+    from ranking_evidence import event_decision, load_registry
+    prestige_ee = {tid for tid in prestige_ee
+                   if event_decision("ee", str(tid), detected=True)["include"]}
+    prestige_bt = {tid for tid in prestige_bt
+                   if event_decision("bt", str(tid), detected=True)["include"]}
+    for key, rule in load_registry()["event_overrides"].items():
+        source, event_id = key.split(":", 1)
+        if source not in ("ee", "bt", "fb"):
+            continue
+        if event_decision(source, event_id, detected=False)["include"]:
+            if source == "ee":
+                prestige_ee.add(str(event_id))
+            elif source == "bt":
+                prestige_bt.add(str(event_id))
     return prestige_ee, prestige_bt
 
 
-def title_events(cur, min_teams=8, prestige_boost=1.5):
+def title_events(cur, min_teams=8, prestige_boost=1.5,
+                 excluded_games=None, as_of="", respect_registry=True):
     """Detect per-team tournament titles from EE games.
 
     Eligible: a (tournament, division) with games on 2+ distinct dates
@@ -453,14 +473,21 @@ def title_events(cur, min_teams=8, prestige_boost=1.5):
     Hoops / Grassroots365 / OGP, matched on org name or title/slug)
     are flagged for the larger bonus.
     """
+    from data_quality import game_key, iso_date, ranking_exclusions
+    excluded_games = (ranking_exclusions(cur) if excluded_games is None
+                      else excluded_games)
     rows = cur.execute(
         """SELECT rowid, tournament_id, division_id, division_name,
                   game_type, date, time, home_team, away_team,
                   home_won, away_won, home_slug, away_slug,
-                  home_dt_id, away_dt_id
+                  home_dt_id, away_dt_id, game_id
            FROM ee_games WHERE status = 'Final'""").fetchall()
     per = {}
     for r in rows:
+        if game_key("ee", r[1], r[14]) in excluded_games:
+            continue
+        if as_of and iso_date("ee", r[5]) > as_of:
+            continue
         per.setdefault((r[1], r[3]), []).append(r)
     prestige, _ = prestige_events(cur)
     titles = {}
@@ -475,6 +502,14 @@ def title_events(cur, min_teams=8, prestige_boost=1.5):
                 fams.setdefault(champ_family(g[4]), []).append(g)
         if not fams:
             continue
+        if respect_registry:
+            from ranking_evidence import title_decision
+            review = title_decision("ee", str(tid), div)
+            if not review["include"]:
+                continue
+            review_status, review_basis = review["status"], review["basis"]
+        else:
+            review_status, review_basis = "inferred", "heuristic bracket detection"
         for fam, fg in fams.items():
             fg.sort(key=lambda g: (g[5], _time_key(g[6])))
             last = fg[-1]
@@ -505,19 +540,30 @@ def title_events(cur, min_teams=8, prestige_boost=1.5):
                         "prestige": tid in prestige,
                         "date": last[5],
                         "slug": slug, "dt": dt,
+                        "final_game_id": last[14],
+                        "evidence_status": review_status,
+                        "evidence_basis": review_basis,
                     })
     return titles
 
 
-def games_for_team(cur, team_id, region_cities, gender_filter):
+def games_for_team(cur, team_id, region_cities, gender_filter,
+                   excluded_games=None, as_of=""):
     """Return list of (date_iso, won_bool, weight, band, tid, div, self,
     opp, pf, pa, game_type). game_type is None for BT games (no bracket
-    labels there). EE game_type marks pool vs championship-bracket play."""
+    labels there). EE game_type marks pool vs championship-bracket play.
+
+    Quality exclusions and an optional historical cutoff apply consistently
+    to local activity, opponent strength and exports, not just the board.
+    """
     # Explicit girls squads stay off boys boards even when a source division
     # is mixed or omits its gender marker. The girls-only/mixed CLI paths keep
     # the same source records; no data are removed or relabeled.
     if gender_filter == "boys" and team_id.lower().endswith(" girls"):
         return []
+    from data_quality import game_key, ranking_exclusions
+    excluded_games = (ranking_exclusions(cur) if excluded_games is None
+                      else excluded_games)
     names = cur.execute(
         "SELECT raw_name, division_hint FROM team_names WHERE team_id = ?",
         (team_id,)).fetchall()
@@ -563,9 +609,9 @@ def games_for_team(cur, team_id, region_cities, gender_filter):
                         iso = f"{y}-{int(m):02d}-{int(dd):02d}"
                     except Exception:
                         iso = "0000-00-00"
-                    _xtra = {"source": "ee", "slug": hslug if is_home else aslug,
-                             "dt": hdt if is_home else adt,
-                             "divid": divid, "gid": gid,
+                    _xtra = {"source": "ee", "gid": gid,
+                             "slug": hslug if is_home else aslug,
+                             "dt": hdt if is_home else adt, "divid": divid,
                              "tipoff": tipoff, "time_zone": source_zone}
                     # ID INVARIANT: g[4] is always str (EE tournament_id may
                     # be int or str on disk depending on scraper vintage;
@@ -604,7 +650,7 @@ def games_for_team(cur, team_id, region_cities, gender_filter):
                 rows = cur.execute(
                     """SELECT g.date, g.home_team, g.away_team, g.home_score,
                               g.away_score, g.home_won, g.away_won, g.status,
-                              g.event_id, g.division_name, g.pool, e.start_date, g.time
+                              g.event_id, g.division_name, g.pool, e.start_date, g.time, g.game_id
                        FROM fb_games g LEFT JOIN fb_events e
                          ON e.event_id = g.event_id
                        WHERE g.status = 'FINAL'
@@ -612,7 +658,7 @@ def games_for_team(cur, team_id, region_cities, gender_filter):
                            OR (g.away_team = ? AND g.division_name = ?))""",
                     (raw, div, raw, div)).fetchall()
                 for (d, ht, at, hs, aws, hw, aw, st,
-                        eid, divname, pool, sdate, tipoff) in rows:
+                        eid, divname, pool, sdate, tipoff, gid) in rows:
                     # Do not turn missing scores, draws, or unclear winner
                     # flags into an automatic loss.
                     if hs is None or aws is None or bool(hw) == bool(aw):
@@ -632,7 +678,13 @@ def games_for_team(cur, team_id, region_cities, gender_filter):
                     out.append((iso, won, weight, band, f"fb{eid}",
                                 divname, ht if is_home else at,
                                 at if is_home else ht, pf, pa, gtype,
-                                {"tipoff": tipoff}))
+                                {"source": "fb", "event": str(eid),
+                                 "gid": gid, "tipoff": tipoff}))
+    if as_of:
+        out = [g for g in out if not g[0][:10] or g[0][:10] <= as_of]
+    out = [g for g in out if game_key(
+        g[11].get("source", "ee"), g[4],
+        metadata_game_id(g[11])) not in excluded_games]
     # region filter on tournament city
     if region_cities is not None:
         out = [g for g in out if region_cities.get(g[4])]
@@ -711,9 +763,14 @@ def main():
     g.add_argument("--boys-only", action="store_true")
     g.add_argument("--girls-only", action="store_true")
     ap.add_argument("--db", default=str(DB))
+    ap.add_argument("--as-of", default="",
+                    help="historical audit date YYYY-MM-DD: exclude later games and use this date for recency/activity")
     ap.add_argument("--dump-games", action="store_true",
                     help="emit per-team window game logs as JSON lines "
                          "(for build_site.py) instead of the board")
+    ap.add_argument("--dump-scores", action="store_true",
+                    help="emit ranked composite scores and exact per-game "
+                         "scoring components as JSON lines instead of the board")
     ap.add_argument("--no-decay", action="store_true",
                     help="disable recency decay (default: games older than "
                          "~90 days count half, fade to zero by ~1 year)")
@@ -797,8 +854,12 @@ def main():
     args = ap.parse_args()
 
     from datetime import date as _date, timedelta as _td
-    today = _date.today().isoformat()
-    cutoff = ((_date.today() - _td(days=args.active_days)).isoformat()
+    today = args.as_of or _date.today().isoformat()
+    try:
+        audit_day = _date.fromisoformat(today)
+    except ValueError:
+        ap.error("--as-of must be an ISO date: YYYY-MM-DD")
+    cutoff = ((audit_day - _td(days=args.active_days)).isoformat()
               if args.active_days else "0000-00-00")
 
     def decay(iso):
@@ -819,6 +880,8 @@ def main():
               "girls" if args.girls_only else None)
     con = sqlite3.connect(args.db)
     cur = con.cursor()
+    from data_quality import ranking_exclusions
+    exclusions = ranking_exclusions(cur)
 
     levels = [lv.strip().lower() for lv in args.level.split(",") if lv.strip()]
     # Levels in the DB include curated compounds (falcons-14u, mike-8th)
@@ -902,7 +965,7 @@ def main():
     season_qualified = set()  # Jr. EYBL + local evidence, exact cohort only
     norcal_registrations = set()  # Explicit user-approved membership exceptions
     for team_id, program, conf in teams:
-        games = games_for_team(cur, team_id, region_cities, gender)
+        games = games_for_team(cur, team_id, region_cities, gender, exclusions, today)
         team_participation[team_id] = scope_games(
             games, event_ids, 0, window_floor)
         games = scope_games(games, event_ids, args.last, window_floor)
@@ -916,7 +979,7 @@ def main():
             # activity is a property of the TEAM: check the unfiltered
             # latest game, not the regional slice (a team active in
             # Rocklin but idle near Palo Alto is active, just unsampled).
-            allg = games_for_team(cur, team_id, None, gender)
+            allg = games_for_team(cur, team_id, None, gender, exclusions, today)
             latest_any = allg[0][0] if allg else ""
             if (not args.no_jr_eybl_season_entry and jr_eybl_season_eligible(
                     team_participation[team_id], JR_EYBL_EVENTS,
@@ -965,7 +1028,8 @@ def main():
     if use_title or use_prestige:
         if use_title:
             title_map = filter_title_events(
-                title_events(cur, min_teams=args.min_title_teams), event_ids)
+                title_events(cur, min_teams=args.min_title_teams,
+                             excluded_games=exclusions, as_of=today), event_ids)
         prestige_ee, prestige_bt = prestige_events(cur) if use_prestige else (set(), set())
         TB = args.title_bonus
         PM = args.prestige_mult
@@ -1089,7 +1153,7 @@ def main():
 
     def opponent_games(oid, regional=False):
         games = games_for_team(cur, oid, region_cities if regional else None,
-                               gender)
+                               gender, exclusions, today)
         # Preserve the generic boards' historical all-evidence ghost/count
         # behavior. Explicit event boards are isolated in every evidence path.
         return (scope_games(games, event_ids, args.last, window_floor)
@@ -1198,6 +1262,8 @@ def main():
     # ungated -- a direct win is still shown, flips within its +-2 band,
     # subject to the bounded close-band correction below.
     # --ranked-win-top 0 disables (single pass, old behavior).
+    _trace_passes = {}
+
     def run_board(credit):
         """credit: None = every ranked opp score counts (pass 1);
         otherwise only team_ids in the set read nonzero (pass 2)."""
@@ -1205,33 +1271,64 @@ def main():
             return ({tid: seed[tid] for tid in team_games},
                     {tid: 0.0 for tid in team_games})
         _score = dict(seed)
+        final_pass = max(0, args.sos_iters) - 1
+        _last_trace = {}
         for _ in range(max(0, args.sos_iters)):
             nxt = {}
             for tid, games in team_games.items():
                 tot = 0.0
+                trace = []
                 mults = title_mult.get(tid, [1.0] * len(games))
-                for g, o, m in zip(games, opp_ids[tid], mults):
+                for game_index, (g, o, m) in enumerate(zip(games, opp_ids[tid], mults)):
                     if credit is None:
                         opp = _score.get(o, seed.get(o, 0.0))
                     else:
                         opp = _score.get(o, 0.0) if o in credit else 0.0
-                    base = (g[2] * decay(g[0]) * m
-                            * margin_mult(g, o is None))
+                    tier = g[2]
+                    recency = decay(g[0])
+                    margin = margin_mult(g, o is None)
+                    base = tier * recency * m * margin
+                    step_up = (not g[1] and o is not None and o in modal
+                               and tid in modal and _flat(modal[o]) in CEIL_ORD
+                               and _flat(modal[tid]) in CEIL_ORD
+                               and CEIL_ORD.index(_flat(modal[o])) > CEIL_ORD.index(_flat(modal[tid])))
                     if g[1]:
                         # Ghost wins (unresolvable / <9g opponents) prove
                         # little: halve the base on top of the margin cap
                         # (user-confirmed Nov 2026, JavStep/Bay City
                         # pattern). Ranked wins are untouched.
                         _wb = WIN_BASE * (0.5 if o is None else 1.0)
-                        tot += base * (_wb + WIN_OPP * opp)
-                    elif o is not None and o in modal and tid in modal and _flat(modal[o]) in CEIL_ORD and _flat(modal[tid]) in CEIL_ORD and CEIL_ORD.index(_flat(modal[o])) > CEIL_ORD.index(_flat(modal[tid])):
-                        tot += base * LOSS_OPP_UP * opp
+                        opponent_factor = _wb + WIN_OPP * opp
+                    elif step_up:
+                        opponent_factor = LOSS_OPP_UP * opp
                     else:
-                        tot += base * LOSS_OPP * opp
+                        opponent_factor = LOSS_OPP * opp
+                    points = base * opponent_factor
+                    tot += points
+                    if _ == final_pass:
+                        x = g[11] if len(g) > 11 and isinstance(g[11], dict) else {}
+                        trace.append({
+                            "date": g[0], "event_id": str(g[4]),
+                            "source": x.get("source", "ee"),
+                            "game_id": str(metadata_game_id(x)),
+                            "opponent": g[7], "opponent_id": o, "won": bool(g[1]),
+                            "division": g[5], "band": g[3].split(":")[0],
+                            "tier_weight": tier, "decay": recency,
+                            "margin_multiplier": margin,
+                            "title_prestige_multiplier": m,
+                            "opponent_strength_in_pass": opp,
+                            "opponent_factor": opponent_factor,
+                            "base_without_opponent": base, "points": points,
+                            "step_up_consolation": step_up,
+                            "game_type": g[10] if len(g) > 10 else None,
+                            "source_detail": x,
+                        })
                 nxt[tid] = tot / len(games) if games else 0.0
+                _last_trace[tid] = trace
             for oid in need:
                 nxt.setdefault(oid, seed.get(oid, 0.0))
             _score = nxt
+        _trace_passes["full" if credit is None else "gated"] = _last_trace
         _final = _score
         _sos = {}
         for tid in team_games:
@@ -1286,6 +1383,8 @@ def main():
     CEIL_ON = not args.no_tier_ceiling and not args.no_sos
     CEIL_N = 0
     CEIL_INFO = {}
+    CEIL_LIMIT = {}
+    iterated_pre_ceiling = dict(final)
     if CEIL_ON:
         # Cross-tier ceiling, correct scale (user-confirmed Nov 2026):
         # a bronze team's PUBLISHED score cannot exceed the best
@@ -1341,7 +1440,9 @@ def main():
                 pub[cid] = cap
                 CEIL_N += 1
                 CEIL_INFO[cid] = (CEIL_ORD[ni], xw)
+                CEIL_LIMIT[cid] = cap
 
+    score_components = {}
     for team_id, games in team_games.items():
         w = sum(1 for g in games if g[1])
         # tier-weighted seed: each win worth its tier weight (national 1.0
@@ -1365,6 +1466,9 @@ def main():
         # has <3 games. Disable with --no-winpct (keeps shrink +
         # ceiling only).
         tscore = final[team_id] * shrink(len(games))
+        _iteration_shrunk = tscore
+        _winpct_multiplier = 1.0
+        _wpct_value = None
         if not args.no_winpct:
             _bands = Counter(g[3].split(":")[0] for g in games)
             _mod = max(_bands, key=lambda b: (_bands[b], BAND_ORDER.index(b) if b in BAND_ORDER else 99))
@@ -1380,7 +1484,30 @@ def main():
             # not 0.5 when SOS is barren -- 8-0 vs ghosts keeps 76% of
             # the winpct factor instead of 84%. Real schedules
             # (scale = 1.0) are untouched.
-            tscore *= 0.5 + 0.5 * _wpct * (0.25 + 0.75 * _sos_scale)
+            _winpct_multiplier = 0.5 + 0.5 * _wpct * (0.25 + 0.75 * _sos_scale)
+            tscore *= _winpct_multiplier
+            _wpct_value = _wpct
+        score_components[team_id] = {
+            "model": "form_and_resume_composite", "as_of": today,
+            "seed": seed[team_id], "iterated_pre_ceiling": iterated_pre_ceiling[team_id],
+            "iteration_after_shrinking": _iteration_shrunk,
+            "sos": sos_map[team_id], "shrink_factor": shrink(len(games)),
+            "modality_win_pct": _wpct_value, "win_pct_multiplier": _winpct_multiplier,
+            "ceiling": ({"next_tier": CEIL_INFO[team_id][0],
+                         "cross_tier_wins": CEIL_INFO[team_id][1],
+                         "limit": CEIL_LIMIT[team_id]}
+                        if team_id in CEIL_INFO else None),
+            "score_before_floors": tscore,
+            "score_after_all_adjustments": tscore,
+            "circuit_floor": {"applied": False},
+            "per_game": (_trace_passes.get(
+                "gated" if args.ranked_win_top > 0 else "full", {}).get(team_id)
+                if not args.no_sos else None),
+            "per_game_basis": ("exact credit in the final scoring iteration, "
+                               "consolidated before shrinking/ceilings/floors"
+                               if not args.no_sos else "no iterative opponent pass"),
+            "window_record": {"games": len(games), "wins": w, "losses": len(games) - w},
+        }
         h2h = h2h_map[team_id]
         scored = [(g[8], g[9]) for g in games
                   if g[8] is not None and g[9] is not None]
@@ -1440,6 +1567,9 @@ def main():
                     track = next((jr_eybl_track(g) for g in participation
                                   if jr_eybl_track(g)), None)
                     CIRCUIT_FLOOR[tid] = (old, floor, track)
+                    score_components[tid]["score_after_all_adjustments"] = floor
+                    score_components[tid]["circuit_floor"] = {
+                        "applied": True, "from": old, "to": floor, "track": track}
             ranked.sort(key=lambda r: (r[0], r[1], r[2], r[3]), reverse=True)
 
     # Head-to-head corrections: close scores exchange within two places.
@@ -1461,7 +1591,7 @@ def main():
             return any(rx.search(d) for rx in _lvl_res)
         # h2h evidence must be fresh: same active window as the board
         from datetime import date as _d2, timedelta as _td2
-        _cut = ((_d2.today() - _td2(days=args.active_days)).isoformat()
+        _cut = ((_d2.fromisoformat(today) - _td2(days=args.active_days)).isoformat()
                 if args.active_days else "0000-00-00")
         _wins = defaultdict(int)
         for tid, games in team_games.items():
@@ -1705,11 +1835,23 @@ def main():
         why_map[_tid] = why_bullets(_tid, team_games[_tid], opp_ids[_tid])
     h2h_map = {tid: [] for tid in team_games}
 
+    if args.dump_scores:
+        import json as _json
+        for index, row in enumerate(ranked, 1):
+            tid = row[5]
+            print(_json.dumps({
+                "rank": index, "team": tid, "score": row[0],
+                "published_win_pct": row[1], "margin": row[2], "latest": row[7],
+                "why": why_map.get(tid, []),
+                "components": score_components[tid],
+            }))
+        return
+
     scope = f"level={args.level} last={args.last}"
     if args.region:
         scope += f" within {args.miles:g}mi of {args.region} (by tournament city)"
     n_titled = sum(1 for t in team_games if title_map.get(t))
-    print(f"# ranking: {scope}  (min {args.min_games} games)")
+    print(f"# ranking: {scope}  (min {args.min_games} games; as-of {today})")
     print(f"# score = per-game credit x opponent strength "
           f"(win: tier x decay x margin x title x prestige x (0.25 + 0.75xopp); "
           f"loss: tier x decay x margin x title x 0.25xopp), "
@@ -1806,13 +1948,13 @@ def main():
         for t, _p, _c in teams:
             if t in _ranked_ids or t.startswith("prog:"):
                 continue
-            if games_for_team(cur, t, None, gender):
+            if games_for_team(cur, t, None, gender, exclusions, today):
                 _dump_ids.append(t)
         for i, tid in enumerate(_dump_ids, 1):
             rank = i if tid in _ranked_ids else 0
             # full record: every scored game in the DB, newest first
             # (window slice team_games[tid] is what the score used)
-            full = games_for_team(cur, tid, None, gender)
+            full = games_for_team(cur, tid, None, gender, exclusions, today)
             # Don't show a generic open band in the detail log when the
             # scoring engine used the verified circuit's national tier.
             if not args.no_circuit_tier:
@@ -1840,8 +1982,14 @@ def main():
             confidence = (rate_confidence(team_games[tid], opp_ids[tid],
                                            team_games, today)
                           if tid in _ranked_ids else None)
+            breakdown = None
+            if tid in _ranked_ids:
+                breakdown = dict(score_components[tid])
+                breakdown["published_score"] = next(row[0] for row in ranked if row[5] == tid)
+                breakdown["published_rank"] = rank
             print(_json.dumps({"rank": rank, "team": tid,
-                               "confidence": confidence, "games": log}))
+                               "confidence": confidence, "games": log,
+                               "score_components": breakdown}))
         return
     print("| # | team_id | score | W-L (last N) | tier | sos | vs ranked | avg margin | latest | why |")
     print("|---|---------|-------|--------------|------|-----|-----------|------------|--------|-----|")

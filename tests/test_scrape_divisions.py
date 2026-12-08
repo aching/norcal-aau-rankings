@@ -52,8 +52,13 @@ class DivisionMergeTests(unittest.TestCase):
                  mock.patch.object(scraper, "get", return_value=html), \
                  mock.patch.object(scraper, "post_xhr", side_effect=response) as post, \
                  mock.patch.object(scraper.time, "sleep"), \
+                 mock.patch("scrape_state.record_throttle") as throttle, \
                  mock.patch.object(scraper, "_note"), redirect_stdout(io.StringIO()):
                 payload = scraper.scrape_tournament(99, "slug", tmp, {1, 2})
+            throttle.assert_has_calls([
+                mock.call("ee", "tournament:99", note="429/5xx on division 2")
+            ] * 3)
+            self.assertEqual(3, throttle.call_count)
             self.assertEqual(post.call_count, 5)
             self.assertEqual([g["Id"] for g in payload["games"]], [20, 100])
             saved = json.loads(path.read_text())
