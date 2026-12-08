@@ -29,6 +29,7 @@ from game_time import order_games, payload as game_time_payload
 from profile_aliases import profile_aliases, render_aliases
 from rank_teams import DEFAULT_WINDOW_DAYS
 from rank_confidence import render_confidence
+from score_explanation import render_score_explanation
 from team_display import summarize, team_displays
 from team_locations import format_location, home_label, location_for
 from upcoming_games import render_upcoming_games, upcoming_by_team
@@ -113,6 +114,9 @@ dl.team-identity dt { color: var(--mut); }
 dl.team-identity dd { margin: 0; }
 .identity-varies { display: block; color: var(--mut); font-size: 12px; }
 table.detail { font-size: 13.5px; }
+.score-trace { overflow-x: auto; }
+.score-explanation summary { cursor: pointer; }
+.score-summary { margin: 10px 0 16px; }
 button.time-sort { background: none; border: 0; padding: 0; font: inherit;
                    color: inherit; text-decoration: underline; cursor: pointer; }
 button.time-sort:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
@@ -536,7 +540,8 @@ def game_logs(level_arg, cohort, with_metadata=False):
         try:
             o = json.loads(line)
             logs[o["team"]] = (
-                {"games": o["games"], "confidence": o.get("confidence")}
+                {"games": o["games"], "confidence": o.get("confidence"),
+                 "score_components": o.get("score_components")}
                 if with_metadata else o["games"])
         except Exception:
             continue
@@ -847,7 +852,8 @@ def team_page(cohort, cohort_title, r, gen, page_of, rank_of, upcoming=None,
         tabs += f'<a href="../../{c}.html">{t}</a>'
     tabs += ('<a href="../../upcoming.html">Upcoming</a>'
              '<a href="../../organizers.html">Organizers</a>'
-             '<a href="../../clubs.html">Clubs</a>')
+             '<a href="../../clubs.html">Clubs</a>'
+             '<a href="../../data-quality.html">Data quality</a>')
     if circuit_log:
         tabs += f'<a href="#circuit-games">Circuits ({len(circuit_log)})</a>'
     if scheduled_games:
@@ -917,7 +923,8 @@ def team_page(cohort, cohort_title, r, gen, page_of, rank_of, upcoming=None,
                   if r["ppg"] is not None else "no scored window games"),
         tier=tier_disp, wl=esc(r["wl"]),
         sos=f"{r['sos']:.3f}" if r.get("rank") else "-",
-        gen=esc(gen), why=why, why_section=why_html, ngames=len(log),
+        gen=esc(gen), why=why, ngames=len(log),
+        why_section=why_html + render_score_explanation(r.get("score_components")),
         titlelist=titlelist, ntitles=len(_titles),
         upcoming_section=upcoming_section,
         scheduled_section=render_upcoming_games(scheduled_games, page_of),
@@ -942,6 +949,7 @@ def build_board(cohort, title, sub, gen, scheduled_by_team=None, aliases=None,
     for tid, item in logs.items():
         log = item["games"] if isinstance(item, dict) else item
         confidence = item.get("confidence") if isinstance(item, dict) else None
+        score_components = item.get("score_components") if isinstance(item, dict) else None
         # ranked teams carry the board row; unranked teams (rank 0 in
         # the dump) get a page from the log alone, using the same
         # window/stat math with the full log as the window.
@@ -969,6 +977,7 @@ def build_board(cohort, title, sub, gen, scheduled_by_team=None, aliases=None,
                 "wlog": wlog,
                 "titlelist": team_titles.get(tid, []),
                 "confidence": confidence,
+                "score_components": score_components,
             })
         else:
             wlog = log
@@ -989,6 +998,7 @@ def build_board(cohort, title, sub, gen, scheduled_by_team=None, aliases=None,
                 "wlog": wlog,
                 "titlelist": team_titles.get(tid, []),
                 "confidence": confidence,
+                "score_components": score_components,
             })
     # shared stat math over the chosen window slice (wlog was set per
     # team in the build loop above: ranked = last-N slice, unranked =
@@ -1039,6 +1049,7 @@ def build_board(cohort, title, sub, gen, scheduled_by_team=None, aliases=None,
     tabs += '<a href="upcoming.html">Upcoming</a>'
     tabs += '<a href="organizers.html">Organizers</a>'
     tabs += '<a href="clubs.html">Clubs</a>'
+    tabs += '<a href="data-quality.html">Data quality</a>'
     titles_html = "".join(f"<li>{esc(t)}</li>" for t in titles) or "<li>None</li>"
     upcoming = upcoming_rosters()
     # team detail pages: two passes (slugs first so opponent links
@@ -1090,7 +1101,8 @@ def build_board(cohort, title, sub, gen, scheduled_by_team=None, aliases=None,
     n_ranked = sum(1 for r in data if r["rank"])
     # Ranked rows fill the board by default; unranked rows stay embedded so
     # the same search box can find them and link to their game logs.
-    slim = [{k: v for k, v in r.items() if k != "log"} for r in data]
+    slim = [{k: v for k, v in r.items()
+             if k not in ("log", "score_components")} for r in data]
     js = JS.replace("__DATA__", json_for_script(slim))
     page = BOARD_TMPL.format(
         title=esc(title), sub=esc(sub), gen=esc(gen), css=CSS, tabs=tabs,
@@ -1142,9 +1154,25 @@ def main():
     cards += ('<a href="circuits/"><h2>Circuits 2026</h2>'
               '<p class="big">UAA &middot; EYBL &middot; 3SSB</p>'
               '<p>Schedules and results</p></a>')
+    cards += ('<a href="data-quality.html"><h2>Corpus transparency</h2>'
+              '<p class="big">Data quality</p>'
+              '<p>Results, identity review, scoring evidence and release history</p></a>')
     (OUT / "index.html").write_text(
         INDEX_TMPL.format(css=CSS, gen=esc(gen), cards=cards))
     print("wrote index.html")
+    quality_report = REPO / "data/quality_reports/latest.json"
+    if quality_report.exists():
+        from build_quality_site import build_quality_pages
+        build_quality_pages(
+            quality_report, OUT,
+            evidence_path=REPO / "data/quality_reports/ranking_evidence.json")
+        evaluation = REPO / "data/quality_reports/ranking_evaluation.md"
+        if evaluation.exists():
+            (OUT / "ranking_evaluation.md").write_bytes(evaluation.read_bytes())
+    release = REPO / "data/ranking_releases/latest.json"
+    if release.exists():
+        from ranking_release import build_release_site
+        build_release_site(release, OUT / "ranking-releases.html")
 
 
 if __name__ == "__main__":

@@ -34,7 +34,11 @@ python3 -m unittest discover -s tests -v
 # Refresh all five BOYS rankings and synchronize JSON/Markdown caches
 # Website ranking runs explicitly use --boys-only: girls-only squads/divisions
 # stay in the corpus but never enter boys ratings or generated boys profiles.
-python3 scripts/build_reports.py --refresh
+python3 scripts/build_reports.py --refresh --capture-release
+# Refresh derived result/coverage/identity audits and evidence without editing raw provider JSON
+python3 scripts/data_quality.py
+python3 scripts/build_ranking_evidence.py
+python3 scripts/build_quality_site.py
 python3 scripts/build_site.py
 # Also refresh dependent organizer/club pages after identity or ranking changes
 python3 scripts/build_organizers.py

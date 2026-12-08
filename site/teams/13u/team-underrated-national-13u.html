@@ -72,6 +72,9 @@ dl.team-identity dt { color: var(--mut); }
 dl.team-identity dd { margin: 0; }
 .identity-varies { display: block; color: var(--mut); font-size: 12px; }
 table.detail { font-size: 13.5px; }
+.score-trace { overflow-x: auto; }
+.score-explanation summary { cursor: pointer; }
+.score-summary { margin: 10px 0 16px; }
 button.time-sort { background: none; border: 0; padding: 0; font: inherit;
                    color: inherit; text-decoration: underline; cursor: pointer; }
 button.time-sort:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
@@ -119,10 +122,10 @@ footer.gen { margin-top: 32px; color: var(--mut); font-size: 12.5px; }
 <body>
 <div class="wrap">
 <a class="back" href="../../13u.html">&larr; 13U/7th Grade board</a>
-<nav class="tabs"><a href="../../11u.html">11U</a><a href="../../12u.html">12U/6th Grade</a><a href="../../13u.html">13U/7th Grade</a><a href="../../14u.html">14U/8th Grade</a><a href="../../15u.html">15U/9th Grade</a><a href="../../upcoming.html">Upcoming</a><a href="../../organizers.html">Organizers</a><a href="../../clubs.html">Clubs</a></nav>
+<nav class="tabs"><a href="../../11u.html">11U</a><a href="../../12u.html">12U/6th Grade</a><a href="../../13u.html">13U/7th Grade</a><a href="../../14u.html">14U/8th Grade</a><a href="../../15u.html">15U/9th Grade</a><a href="../../upcoming.html">Upcoming</a><a href="../../organizers.html">Organizers</a><a href="../../clubs.html">Clubs</a><a href="../../data-quality.html">Data quality</a></nav>
 <div class="detail-head">
 <h2>Unranked Team Underrated National</h2>
-<p class="sub">unranked &middot; 0-2 all-time &middot; 29.0 PPG / 33.5 OPP / -4.5 DIFF / L2 STRK / 0-2 L10 &middot; tier mix open2 &middot; window 0-2 (last 2) &middot; SOS - &middot; 2026-12-07</p>
+<p class="sub">unranked &middot; 0-2 all-time &middot; 29.0 PPG / 33.5 OPP / -4.5 DIFF / L2 STRK / 0-2 L10 &middot; tier mix open2 &middot; window 0-2 (last 2) &middot; SOS - &middot; 2026-12-08</p>
 </div>
 <section class="note team-identity-section"><h2>Team identity</h2><dl class="team-identity"><dt>Club</dt><dd>Team Underrated National</dd><dt>Team name</dt><dd>&mdash;</dd><dt>Subteam</dt><dd>&mdash;</dd><dt>Circuit</dt><dd>&mdash;</dd><dt>Coach</dt><dd>&mdash;</dd><dt>Age</dt><dd>13U</dd><dt>Grade</dt><dd>&mdash;</dd><dt>Home city/state</dt><dd>Unknown</dd></dl><p class="confidence-note">Classification reflects source-name aliases; &mdash; means no explicit value.</p><p class="confidence-note">No authoritative home city/state has been verified. Tournament cities are not used as hometowns.</p></section>
 
@@ -133,8 +136,8 @@ footer.gen { margin-top: 32px; color: var(--mut); font-size: 12.5px; }
 <p id="history-timezone" class="why-note">Date first, then tip-off time. Times shown in UTC until your browser's timezone is applied. — means no valid timestamp.</p>
 <table class="detail" id="full-record"><thead><tr><th>Date</th><th><button class="time-sort" type="button" data-tipoff-sort aria-label="Latest game first within each date">Time <span data-sort-arrow aria-hidden="true">↓</span></button></th><th>Result</th><th>Opponent</th><th>Rank</th><th>Division</th><th>Event</th></tr></thead>
 <tbody><tr data-utc-ms="1796498400000" data-source-date="2026-12-05" data-known-time="1" data-assumed-pacific="1"><td data-cell="date">12-05</td><td data-cell="tipoff"><time datetime="2026-12-05T19:20:00Z" title="Source clock: 11:20; Timezone: America/Los_Angeles; Pacific was assumed (America/Los_Angeles); UTC instant used for timezone conversion">19:20 UTC</time></td><td class="l">L 22-24</td><td><a href="team-locked-in-black-13u.html">Team Locked In Black</a></td><td>-</td><td>13u Boys East (SAT)</td><td><a href="https://bracketteam.com/event/8869/schedules/schedule?division_id=69424">Winter Invitational</a></td></tr>
-<tr data-utc-ms="1796495400000" data-source-date="2026-12-05" data-known-time="1" data-assumed-pacific="1"><td data-cell="date">12-05</td><td data-cell="tipoff"><time datetime="2026-12-05T18:30:00Z" title="Source clock: 10:30; Timezone: America/Los_Angeles; Pacific was assumed (America/Los_Angeles); UTC instant used for timezone conversion">18:30 UTC</time></td><td class="l">L 36-43</td><td><a href="4th-qtr-bta-13u.html">4th Qtr BTA</a></td><td>#105</td><td>13u Boys East (SAT)</td><td><a href="https://bracketteam.com/event/8869/schedules/schedule?division_id=69424">Winter Invitational</a></td></tr></tbody></table></section>
-<section class="note"><h2>More Team Underrated (4)</h2><ul><li><a href="team-underrated-13u.html">team underrated:13u</a> (same age)</li><li><a href="../../teams/14u/team-underrated-black-14u.html">team underrated black:14u</a> (14u)</li><li><a href="../../teams/14u/team-underrated-national-14u.html">team underrated national:14u</a> (14u)</li><li><a href="../../teams/14u/team-underrated-14u.html">team underrated:14u</a> (14u)</li></ul></section>
+<tr data-utc-ms="1796495400000" data-source-date="2026-12-05" data-known-time="1" data-assumed-pacific="1"><td data-cell="date">12-05</td><td data-cell="tipoff"><time datetime="2026-12-05T18:30:00Z" title="Source clock: 10:30; Timezone: America/Los_Angeles; Pacific was assumed (America/Los_Angeles); UTC instant used for timezone conversion">18:30 UTC</time></td><td class="l">L 36-43</td><td><a href="4th-qtr-bta-13u.html">4th Qtr BTA</a></td><td>#106</td><td>13u Boys East (SAT)</td><td><a href="https://bracketteam.com/event/8869/schedules/schedule?division_id=69424">Winter Invitational</a></td></tr></tbody></table></section>
+<section class="note"><h2>More <a href="../../clubs/team-underrated.html">Team Underrated</a> (4)</h2><ul><li><a href="team-underrated-13u.html">team underrated:13u</a> (same age)</li><li><a href="../../teams/14u/team-underrated-black-14u.html">team underrated black:14u</a> (14u)</li><li><a href="../../teams/14u/team-underrated-national-14u.html">team underrated national:14u</a> (14u)</li><li><a href="../../teams/14u/team-underrated-14u.html">team underrated:14u</a> (14u)</li></ul></section>
 <footer class="gen">Source: data/aau.db via rank_teams.py. Window = last 2 games within 365 days; full record below spans all scored games.</footer>
 </div>
 <script src="../../game_sort.js" defer></script>

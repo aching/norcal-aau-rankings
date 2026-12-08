@@ -72,6 +72,9 @@ dl.team-identity dt { color: var(--mut); }
 dl.team-identity dd { margin: 0; }
 .identity-varies { display: block; color: var(--mut); font-size: 12px; }
 table.detail { font-size: 13.5px; }
+.score-trace { overflow-x: auto; }
+.score-explanation summary { cursor: pointer; }
+.score-summary { margin: 10px 0 16px; }
 button.time-sort { background: none; border: 0; padding: 0; font: inherit;
                    color: inherit; text-decoration: underline; cursor: pointer; }
 button.time-sort:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
@@ -119,11 +122,11 @@ footer.gen { margin-top: 32px; color: var(--mut); font-size: 12.5px; }
 <body>
 <div class="wrap">
 <a class="back" href="13u.html">&larr; 13U/7th Grade board</a>
-<nav class="tabs"><a href="11u.html">11U</a><a href="12u.html">12U/6th Grade</a><a href="13u.html" class="on">13U/7th Grade</a><a href="14u.html">14U/8th Grade</a><a href="15u.html">15U/9th Grade</a><a href="upcoming.html">Upcoming</a><a href="organizers.html">Organizers</a><a href="clubs.html">Clubs</a></nav>
+<nav class="tabs"><a href="11u.html">11U</a><a href="12u.html">12U/6th Grade</a><a href="13u.html" class="on">13U/7th Grade</a><a href="14u.html">14U/8th Grade</a><a href="15u.html">15U/9th Grade</a><a href="upcoming.html">Upcoming</a><a href="organizers.html">Organizers</a><a href="clubs.html">Clubs</a><a href="data-quality.html">Data quality</a></nav>
 <header class="top">
-<h1>13U/7th Grade &mdash; unranked teams (1608)</h1>
+<h1>13U/7th Grade &mdash; unranked teams (1603)</h1>
 <p>Every team with at least one scored game but no board rank (too few
-games, inactive, or out-of-region). Generated 2026-12-07.</p>
+games, inactive, or out-of-region). Generated 2026-12-08.</p>
 </header>
 <ul><li><a href="teams/13u/1-norcal-elite-t-french-7th.html">1. NorCal Elite · Coach T. French</a> &middot; Unknown (1g, latest 2026-11-01)</li>
 <li><a href="teams/13u/1-st-joan-of-arc-shosalimov-loo-7th.html">1. St. Joan of Arc · Coach Shosalimov/Loo</a> &middot; Unknown (2g, latest 2026-11-28)</li>
@@ -156,7 +159,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/24-8-blue-13u.html">24/8 Blue</a> &middot; Unknown (4g, latest 2026-10-11)</li>
 <li><a href="teams/13u/24-8-blue-davion-13u.html">24/8 Blue Davion</a> &middot; Unknown (2g, latest 2026-05-16)</li>
 <li><a href="teams/13u/2tuff-12-13u.html">2tuff 12</a> &middot; Unknown (2g, latest 2026-11-21)</li>
-<li><a href="teams/13u/3-point-swish-7th.html">3 Point Swish</a> &middot; Unknown (5g, latest 2026-11-01)</li>
+<li><a href="teams/13u/3-point-swish-7th.html">3 Point Swish</a> &middot; Unknown (4g, latest 2026-11-01)</li>
 <li><a href="teams/13u/3-santa-maria-stock-7th.html">3. Santa Maria · Coach Stock</a> &middot; Unknown (3g, latest 2026-11-29)</li>
 <li><a href="teams/13u/3-st-joan-of-arc-shi-7th.html">3. St. Joan of Arc · Coach Shi</a> &middot; Unknown (3g, latest 2026-11-29)</li>
 <li><a href="teams/13u/4-8thyr-7th.html">4. 8THYR</a> &middot; Unknown (2g, latest 2026-10-31)</li>
@@ -178,7 +181,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/6-san-joaquin-mavericks-7th.html">6. San Joaquin Mavericks</a> &middot; Unknown (2g, latest 2026-10-31)</li>
 <li><a href="teams/13u/6-st-perpetua-bruzzone-7th.html">6. St. Perpetua · Coach Bruzzone</a> &middot; Unknown (3g, latest 2026-11-29)</li>
 <li><a href="teams/13u/6-st-vincent-s-7th.html">6. St. Vincent&#x27;s</a> &middot; Unknown (3g, latest 2026-11-29)</li>
-<li><a href="teams/13u/6zer02-sports-2031-7th.html">6zer02 Sports 2031</a> &middot; Unknown (12g, latest 2026-02-28)</li>
+<li><a href="teams/13u/6zer02-sports-2031-7th.html">6zer02 Sports 2031</a> &middot; Unknown (9g, latest 2026-02-28)</li>
 <li><a href="teams/13u/7-queen-of-all-saints-7th.html">7. Queen of All Saints</a> &middot; Unknown (3g, latest 2026-11-29)</li>
 <li><a href="teams/13u/7-santa-maria-warriors-lewis-7th.html">7. Santa Maria · Coach Lewis</a> &middot; Unknown (2g, latest 2026-11-29)</li>
 <li><a href="teams/13u/707-premier-13u.html">707 Premier</a> &middot; Unknown (10g, latest 2025-11-01)</li>
@@ -201,13 +204,12 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/94feetofgame-ca-13u.html">94FEETOFGAME</a> &middot; Unknown (3g, latest 2026-05-10)</li>
 <li><a href="teams/13u/94ft-elite-7th.html">94ft elite</a> &middot; Unknown (6g, latest 2026-05-31)</li>
 <li><a href="teams/13u/a1-13u.html">A1</a> &middot; Unknown (1g, latest 2025-12-13)</li>
-<li><a href="teams/13u/a11-7th.html">A11</a> &middot; Unknown (10g, latest 2026-01-24)</li>
-<li><a href="teams/13u/a12-7th.html">A12</a> &middot; Unknown (6g, latest 2026-01-25)</li>
+<li><a href="teams/13u/a11-7th.html">A11</a> &middot; Unknown (6g, latest 2026-01-24)</li>
+<li><a href="teams/13u/a12-7th.html">A12</a> &middot; Unknown (3g, latest 2026-01-25)</li>
 <li><a href="teams/13u/a2-13u.html">A2</a> &middot; Unknown (1g, latest 2026-09-05)</li>
-<li><a href="teams/13u/a2-7th.html">A2</a> &middot; Unknown (14g, latest 2025-12-28)</li>
+<li><a href="teams/13u/a2-7th.html">A2</a> &middot; Unknown (9g, latest 2025-12-28)</li>
 <li><a href="teams/13u/a4-13u.html">A4</a> &middot; Unknown (1g, latest 2026-05-23)</li>
-<li><a href="teams/13u/a6-7th.html">A6</a> &middot; Unknown (4g, latest 2025-12-07)</li>
-<li><a href="teams/13u/a7-7th.html">A7</a> &middot; Unknown (7g, latest 2025-12-28)</li>
+<li><a href="teams/13u/a7-7th.html">A7</a> &middot; Unknown (4g, latest 2025-12-28)</li>
 <li><a href="teams/13u/a9-7th.html">A9</a> &middot; Unknown (2g, latest 2025-12-28)</li>
 <li><a href="teams/13u/abo-elite-13u.html">ABO Elite</a> &middot; Unknown (4g, latest 2025-12-20)</li>
 <li><a href="teams/13u/adadvantage-basketball-7th.html">ADAdvantage Basketball</a> &middot; Unknown (2g, latest 2026-05-09)</li>
@@ -223,7 +225,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/ayb-ball-boyz-yellow-7th-7th-13u.html">AYB Ball Boyz Yellow</a> &middot; Unknown (3g, latest 2026-09-20)</li>
 <li><a href="teams/13u/ayb-leopards-7th-13u.html">AYB Leopards</a> &middot; Unknown (6g, latest 2026-05-03)</li>
 <li><a href="teams/13u/az-phenoms-7th.html">AZ PHENOMS</a> &middot; Unknown (8g, latest 2026-05-17)</li>
-<li><a href="teams/13u/az-phenoms-2031-7th.html">AZ Phenoms 2031</a> &middot; Unknown (12g, latest 2026-03-01)</li>
+<li><a href="teams/13u/az-phenoms-2031-7th.html">AZ Phenoms 2031</a> &middot; Unknown (11g, latest 2026-03-01)</li>
 <li><a href="teams/13u/az-unity-seb-7th.html">AZ Unity SEB</a> &middot; Unknown (9g, latest 2026-05-17)</li>
 <li><a href="teams/13u/az-unity-seb-splash-2031-7th.html">AZ Unity SEB Splash 2031</a> &middot; Unknown (13g, latest 2026-03-01)</li>
 <li><a href="teams/13u/about-skills-13u.html">About Skills</a> &middot; Unknown (6g, latest 2025-10-05)</li>
@@ -268,12 +270,11 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/as-one-family-13u.html">As One Family</a> &middot; Unknown (5g, latest 2025-08-23)</li>
 <li><a href="teams/13u/at-dub-13u.html">At-Dub</a> &middot; Unknown (2g, latest 2025-07-19)</li>
 <li><a href="teams/13u/auburn-canyon-basketball-7th.html">Auburn Canyon Basketball</a> &middot; Unknown (2g, latest 2026-10-31)</li>
-<li><a href="teams/13u/az-unity-x-fr-hlich-sports-2031-7th.html">Az Unity x Fröhlich Sports 2031</a> &middot; Unknown (13g, latest 2026-03-01)</li>
+<li><a href="teams/13u/az-unity-x-fr-hlich-sports-2031-7th.html">Az Unity x Fröhlich Sports 2031</a> &middot; Unknown (11g, latest 2026-03-01)</li>
 <li><a href="teams/13u/aztecs-7th.html">Aztecs</a> &middot; Unknown (3g, latest 2026-03-29)</li>
-<li><a href="teams/13u/b2-7th.html">B2</a> &middot; Unknown (4g, latest 2025-12-07)</li>
 <li><a href="teams/13u/b2b-elite-13u.html">B2B Elite</a> &middot; Unknown (4g, latest 2026-03-14)</li>
-<li><a href="teams/13u/b5-7th.html">B5</a> &middot; Unknown (8g, latest 2026-01-25)</li>
-<li><a href="teams/13u/b6-7th.html">B6</a> &middot; Unknown (5g, latest 2025-12-07)</li>
+<li><a href="teams/13u/b5-7th.html">B5</a> &middot; Unknown (3g, latest 2026-01-25)</li>
+<li><a href="teams/13u/b6-7th.html">B6</a> &middot; Unknown (2g, latest 2025-12-07)</li>
 <li><a href="teams/13u/ba-blue-devils-13u.html">BA Blue Devils</a> &middot; Unknown (2g, latest 2026-11-14)</li>
 <li><a href="teams/13u/ba-bombers-13u.html">BA Bombers</a> &middot; Unknown (9g, latest 2026-03-14)</li>
 <li><a href="teams/13u/ba-bombers-7th.html">BA Bombers</a> &middot; Unknown (3g, latest 2025-10-12)</li>
@@ -342,7 +343,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/bay-area-rebels-a-7th.html">Bay Area Rebels A</a> &middot; Unknown (2g, latest 2026-10-17)</li>
 <li><a href="teams/13u/bay-area-rebels-jhune-13u.html">Bay Area Rebels jhune</a> &middot; Unknown (2g, latest 2025-09-07)</li>
 <li><a href="teams/13u/bay-area-rise-7th-7th-13u.html">Bay Area Rise</a> &middot; Unknown (2g, latest 2026-09-19)</li>
-<li><a href="teams/13u/bay-area-roaddawgs-13u.html">Bay Area RoadDawgs</a> &middot; Unknown (8g, latest 2025-08-23)</li>
+<li><a href="teams/13u/bay-area-roaddawgs-13u.html">Bay Area RoadDawgs</a> &middot; Unknown (7g, latest 2025-08-23)</li>
 <li><a href="teams/13u/bay-area-roaddawgz-13u.html">Bay Area RoadDawgz</a> &middot; Unknown (8g, latest 2025-08-10)</li>
 <li><a href="teams/13u/bay-area-sonics-13u.html">Bay Area Sonics</a> &middot; Unknown (3g, latest 2026-04-26)</li>
 <li><a href="teams/13u/bay-area-stars-x-hits-academy-13u.html">Bay Area Stars X Hits Academy</a> &middot; Unknown (2g, latest 2026-10-10)</li>
@@ -353,7 +354,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/bay-city-13u.html">Bay City</a> &middot; Unknown (2g, latest 2026-11-14)</li>
 <li><a href="teams/13u/bay-city-2030-13u.html">Bay City</a> &middot; Unknown (7g, latest 2025-07-06)</li>
 <li><a href="teams/13u/bay-city-2030-7th.html">Bay City</a> &middot; Unknown (4g, latest 2025-06-22)</li>
-<li><a href="teams/13u/bay-city-2031-13u.html">Bay City</a> &middot; Unknown (23g, latest 2026-05-24)</li>
+<li><a href="teams/13u/bay-city-2031-13u.html">Bay City</a> &middot; Unknown (22g, latest 2026-05-24)</li>
 <li><a href="teams/13u/bay-city-2031-7th.html">Bay City</a> &middot; Unknown (18g, latest 2026-03-22)</li>
 <li><a href="teams/13u/bay-city-2031-ca-13u.html">Bay City</a> &middot; Unknown (6g, latest 2026-05-10)</li>
 <li><a href="teams/13u/bay-city-2032-7th-13u.html">Bay City</a> &middot; Unknown (2g, latest 2026-11-21)</li>
@@ -575,6 +576,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/ema-l-e-a-d-e-r-s-white-13u.html">EMA L.E.A.D.E.R.S White</a> &middot; Unknown (16g, latest 2026-05-24)</li>
 <li><a href="teams/13u/ema-leaders-13u.html">EMA Leaders</a> &middot; Unknown (8g, latest 2025-10-05)</li>
 <li><a href="teams/13u/ema-leaders-7th.html">EMA Leaders</a> &middot; Unknown (3g, latest 2025-10-12)</li>
+<li><a href="teams/13u/ema-leaders-blue-13u.html">EMA Leaders Blue</a> &middot; Unknown (6g, latest 2026-11-07)</li>
 <li><a href="teams/13u/ema-leaders-gold-13u.html">EMA Leaders Gold</a> &middot; Unknown (9g, latest 2025-12-07)</li>
 <li><a href="teams/13u/east-bay-athletic-black-13u.html">East Bay Athletic Black</a> &middot; Unknown (2g, latest 2026-05-02)</li>
 <li><a href="teams/13u/east-bay-athletics-13u.html">East Bay Athletics</a> &middot; Unknown (14g, latest 2026-08-02)</li>
@@ -653,7 +655,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/force-13u.html">Force</a> &middot; Unknown (4g, latest 2026-04-19)</li>
 <li><a href="teams/13u/fresno-wildcats-13u.html">Fresno Wildcats</a> &middot; Unknown (16g, latest 2026-04-12)</li>
 <li><a href="teams/13u/fresno-wildcats-elite-13u.html">Fresno Wildcats Elite</a> &middot; Unknown (9g, latest 2026-05-25)</li>
-<li><a href="teams/13u/fresno-wildcats-elite-2031-7th.html">Fresno Wildcats Elite 2031</a> &middot; Unknown (13g, latest 2026-03-01)</li>
+<li><a href="teams/13u/fresno-wildcats-elite-2031-7th.html">Fresno Wildcats Elite 2031</a> &middot; Unknown (12g, latest 2026-03-01)</li>
 <li><a href="teams/13u/fresno-wildcats-gold-7th.html">Fresno Wildcats Gold</a> &middot; Unknown (4g, latest 2025-11-02)</li>
 <li><a href="teams/13u/frohlich-sports-academy-13u.html">Frohlich Sports Academy</a> &middot; Unknown (5g, latest 2025-10-05)</li>
 <li><a href="teams/13u/frohlich-sports-academy-7th.html">Frohlich Sports Academy</a> &middot; Unknown (5g, latest 2026-04-19)</li>
@@ -684,9 +686,9 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/gamespeed-academy-7th.html">Gamespeed Academy</a> &middot; Unknown (7g, latest 2026-11-01)</li>
 <li><a href="teams/13u/gamespeed-academy-7th-7th.html">Gamespeed Academy</a> &middot; Unknown (4g, latest 2025-11-02)</li>
 <li><a href="teams/13u/genesis-basketball-7th.html">Genesis Basketball</a> &middot; Unknown (11g, latest 2026-12-06)</li>
-<li><a href="teams/13u/genesis-basketball-2031-7th.html">Genesis Basketball 2031</a> &middot; Unknown (10g, latest 2026-01-25)</li>
+<li><a href="teams/13u/genesis-basketball-2031-7th.html">Genesis Basketball 2031</a> &middot; Unknown (9g, latest 2026-01-25)</li>
 <li><a href="teams/13u/genesis-blue-7th.html">Genesis Blue</a> &middot; Unknown (4g, latest 2026-12-06)</li>
-<li><a href="teams/13u/genesis-canada-2031-7th.html">Genesis Canada 2031</a> &middot; Unknown (10g, latest 2026-01-25)</li>
+<li><a href="teams/13u/genesis-canada-2031-7th.html">Genesis Canada 2031</a> &middot; Unknown (8g, latest 2026-01-25)</li>
 <li><a href="teams/13u/genesis-yeg-7th.html">Genesis YEG</a> &middot; Unknown (4g, latest 2026-12-06)</li>
 <li><a href="teams/13u/get-better-hoops-7th.html">Get Better Hoops</a> &middot; Unknown (4g, latest 2026-11-01)</li>
 <li><a href="teams/13u/get-better-hoops-black-7th.html">Get Better Hoops Black</a> &middot; Unknown (4g, latest 2026-11-01)</li>
@@ -707,14 +709,14 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/hoopsphere-bronze-bruce-13u.html">HOOPSPHERE Bronze · Coach Bruce</a> &middot; Unknown (4g, latest 2025-06-28)</li>
 <li><a href="teams/13u/hoopsphere-next-gen-steve-12-13u.html">HOOPSPHERE NEXT GEN</a> &middot; Unknown (2g, latest 2026-04-11)</li>
 <li><a href="teams/13u/hott-city-7th.html">HOTT CITY</a> &middot; Unknown (6g, latest 2026-04-19)</li>
-<li><a href="teams/13u/handlelife-7th.html">Handlelife</a> &middot; Unknown (5g, latest 2026-11-01)</li>
+<li><a href="teams/13u/handlelife-7th.html">Handlelife</a> &middot; Unknown (4g, latest 2026-11-01)</li>
 <li><a href="teams/13u/harden-13u.html">Harden</a> &middot; Unknown (2g, latest 2025-11-29)</li>
 <li><a href="teams/13u/hayward-monarchs-7th.html">Hayward Monarchs</a> &middot; Unknown (2g, latest 2026-10-11)</li>
 <li><a href="teams/13u/hayward-panthers-13u.html">Hayward Panthers</a> &middot; Unknown (20g, latest 2026-08-23)</li>
 <li><a href="teams/13u/hayward-panthers-black-13u.html">Hayward Panthers Black</a> &middot; Unknown (10g, latest 2026-08-08)</li>
 <li><a href="teams/13u/hayward-panthers-blue-13u.html">Hayward Panthers Blue</a> &middot; Unknown (5g, latest 2026-08-08)</li>
 <li><a href="teams/13u/high-desert-elite-13u.html">High Desert Elite</a> &middot; Unknown (3g, latest 2025-10-05)</li>
-<li><a href="teams/13u/high-desert-elite-2031-7th.html">High Desert Elite 2031</a> &middot; Unknown (12g, latest 2026-03-01)</li>
+<li><a href="teams/13u/high-desert-elite-2031-7th.html">High Desert Elite 2031</a> &middot; Unknown (11g, latest 2026-03-01)</li>
 <li><a href="teams/13u/highlands-christian-schools-natividad-7th.html">Highlands Christian schools · Coach Natividad</a> &middot; Unknown (3g, latest 2026-01-04)</li>
 <li><a href="teams/13u/hoop-elite-13u.html">Hoop Elite</a> &middot; Unknown (16g, latest 2026-08-30)</li>
 <li><a href="teams/13u/hoop-elite-white-13u.html">Hoop Elite White</a> &middot; Unknown (2g, latest 2026-08-15)</li>
@@ -748,7 +750,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/hoopsphere-rising-steve-13u.html">Hoopsphere Rising · Coach Steve</a> &middot; Unknown (2g, latest 2026-08-22)</li>
 <li><a href="teams/13u/hott-city-13u.html">Hott City</a> &middot; Unknown (14g, latest 2026-04-12)</li>
 <li><a href="teams/13u/houston-hoops-atx-dewitty-7th.html">Houston Hoops ATX</a> &middot; Unknown (4g, latest 2026-05-31)</li>
-<li><a href="teams/13u/hunter-s-elite-2031-7th.html">Hunter&#x27;s Elite 2031</a> &middot; Unknown (13g, latest 2026-03-01)</li>
+<li><a href="teams/13u/hunter-s-elite-2031-7th.html">Hunter&#x27;s Elite 2031</a> &middot; Unknown (11g, latest 2026-03-01)</li>
 <li><a href="teams/13u/huskies-black-13u.html">Huskies Black</a> &middot; Unknown (3g, latest 2026-11-08)</li>
 <li><a href="teams/13u/huskies-purple-13u.html">Huskies Purple</a> &middot; Unknown (3g, latest 2026-11-08)</li>
 <li><a href="teams/13u/hustle-hoops-7th-13u.html">Hustle Hoops</a> &middot; Unknown (2g, latest 2025-10-25)</li>
@@ -815,9 +817,9 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/justhoop-rise-sia-7th-13u.html">JustHoop Rise · Coach Sia</a> &middot; Unknown (3g, latest 2026-11-22)</li>
 <li><a href="teams/13u/justhoop-t-13u.html">JustHoop · Coach T</a> &middot; Unknown (2g, latest 2025-08-30)</li>
 <li><a href="teams/13u/justrespect-7th-7th-13u.html">JustRespect</a> &middot; Unknown (2g, latest 2026-11-22)</li>
-<li><a href="teams/13u/justhoop-black-coach-t-13u.html">Justhoop Black-Coach T</a> &middot; Unknown (6g, latest 2026-01-11)</li>
+<li><a href="teams/13u/justhoop-black-coach-t-13u.html">Justhoop Black-Coach T</a> &middot; Unknown (5g, latest 2026-01-10)</li>
 <li><a href="teams/13u/justhoop-elite-rondu-7th-13u.html">Justhoop Elite · Coach Rondu</a> &middot; Unknown (3g, latest 2026-11-22)</li>
-<li><a href="teams/13u/justhoop-national-coach-t-13u.html">Justhoop National-Coach T</a> &middot; Unknown (3g, latest 2026-01-11)</li>
+<li><a href="teams/13u/justhoop-national-coach-t-13u.html">Justhoop National-Coach T</a> &middot; Unknown (2g, latest 2026-01-10)</li>
 <li><a href="teams/13u/justhoop-north-joel-7th-13u.html">Justhoop North · Coach Joel</a> &middot; Unknown (3g, latest 2026-11-22)</li>
 <li><a href="teams/13u/justhoop-coach-t-13u.html">Justhoop-Coach T</a> &middot; Unknown (2g, latest 2025-12-13)</li>
 <li><a href="teams/13u/kapatid-7th.html">KAPATID</a> &middot; Unknown (2g, latest 2026-11-14)</li>
@@ -826,7 +828,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/kj-13u.html">KJ</a> &middot; Unknown (1g, latest 2026-11-21)</li>
 <li><a href="teams/13u/kekela-2031-hi-13u.html">Kekela 2031</a> &middot; Unknown (3g, latest 2026-03-15)</li>
 <li><a href="teams/13u/kidlat-13u.html">Kidlat</a> &middot; Unknown (4g, latest 2026-08-15)</li>
-<li><a href="teams/13u/komplex-jb-elite-7th.html">Komplex/ JB Elite</a> &middot; Unknown (5g, latest 2026-11-01)</li>
+<li><a href="teams/13u/komplex-jb-elite-7th.html">Komplex/ JB Elite</a> &middot; Unknown (4g, latest 2026-11-01)</li>
 <li><a href="teams/13u/kraken-13u.html">Kraken</a> &middot; Unknown (11g, latest 2026-05-02)</li>
 <li><a href="teams/13u/krucial-13u.html">Krucial</a> &middot; Unknown (2g, latest 2026-01-17)</li>
 <li><a href="teams/13u/krucial-sat-only-13u.html">Krucial SAT ONLY</a> &middot; Unknown (2g, latest 2025-12-06)</li>
@@ -902,7 +904,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/mba-triple-threat-cisneros-13u.html">MBA Triple Threat · Coach Cisneros</a> &middot; Unknown (5g, latest 2026-05-03)</li>
 <li><a href="teams/13u/mba-triple-threat-alex-13u.html">MBA Triple Threat-Alex</a> &middot; Unknown (3g, latest 2025-10-12)</li>
 <li><a href="teams/13u/mba-triple-threat-phelps-13u.html">MBA Triple Threat-Phelps</a> &middot; Unknown (7g, latest 2025-10-12)</li>
-<li><a href="teams/13u/mbc-7th.html">MBC</a> &middot; Unknown (5g, latest 2026-11-01)</li>
+<li><a href="teams/13u/mbc-7th.html">MBC</a> &middot; Unknown (4g, latest 2026-11-01)</li>
 <li><a href="teams/13u/mbc-ca-13u.html">MBC</a> &middot; Unknown (3g, latest 2026-03-15)</li>
 <li><a href="teams/13u/mbc-13u.html">MBC</a> &middot; Unknown (3g, latest 2026-10-04)</li>
 <li><a href="teams/13u/mbc-elite-13u.html">MBC Elite</a> &middot; Unknown (3g, latest 2025-10-05)</li>
@@ -989,7 +991,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/nc-rush-jason-7th.html">NC Rush Jason</a> &middot; Unknown (4g, latest 2025-06-15)</li>
 <li><a href="teams/13u/next-level-13u.html">NEXT LEVEL</a> &middot; Unknown (8g, latest 2025-09-06)</li>
 <li><a href="teams/13u/next-level-academy-13u.html">NEXT LEVEL ACADEMY</a> &middot; Unknown (5g, latest 2026-08-22)</li>
-<li><a href="teams/13u/nlb-2031-7th.html">NLB 2031</a> &middot; Unknown (13g, latest 2026-03-01)</li>
+<li><a href="teams/13u/nlb-2031-7th.html">NLB 2031</a> &middot; Unknown (12g, latest 2026-03-01)</li>
 <li><a href="teams/13u/np-force-13u.html">NP Force</a> &middot; Unknown (4g, latest 2026-04-04)</li>
 <li><a href="teams/13u/nt2c-stallions-13-black-13u.html">NT2C Stallions 13 Black</a> &middot; Unknown (2g, latest 2025-06-28)</li>
 <li><a href="teams/13u/nw-magic-7th-purple-7th.html">NW MAGIC Purple</a> &middot; Unknown (5g, latest 2026-05-17)</li>
@@ -1063,7 +1065,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/ola-7-7th.html">OLA 7</a> &middot; Unknown (2g, latest 2026-02-07)</li>
 <li><a href="teams/13u/otd-13u.html">OTD</a> &middot; Unknown (4g, latest 2025-06-08)</li>
 <li><a href="teams/13u/otd-7th.html">OTD</a> &middot; Unknown (9g, latest 2025-12-21)</li>
-<li><a href="teams/13u/otd-7th-7th.html">OTD</a> &middot; Unknown (3g, latest 2025-10-19)</li>
+<li><a href="teams/13u/otd-7th-7th.html">OTD</a> &middot; Unknown (2g, latest 2025-10-18)</li>
 <li><a href="teams/13u/otd-black-13u.html">OTD Black</a> &middot; Unknown (3g, latest 2025-10-26)</li>
 <li><a href="teams/13u/outlaws-aziel-13u.html">OUTLAWS</a> &middot; Unknown (2g, latest 2025-11-22)</li>
 <li><a href="teams/13u/oakland-rebels-13u.html">Oakland Rebels</a> &middot; Unknown (21g, latest 2026-04-26)</li>
@@ -1076,7 +1078,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/oakland-soldiers-13s-13u.html">Oakland Soldiers</a> &middot; Unknown (5g, latest 2025-09-07)</li>
 <li><a href="teams/13u/oakland-soldiers-14s-13u.html">Oakland Soldiers</a> &middot; Unknown (2g, latest 2025-08-30)</li>
 <li><a href="teams/13u/oakland-soldiers-camo-larry-13u.html">Oakland Soldiers</a> &middot; Unknown (3g, latest 2026-08-30)</li>
-<li><a href="teams/13u/oakland-soldiers-navy-2031-7th.html">Oakland Soldiers</a> &middot; Unknown (13g, latest 2026-03-01)</li>
+<li><a href="teams/13u/oakland-soldiers-navy-2031-7th.html">Oakland Soldiers</a> &middot; Unknown (12g, latest 2026-03-01)</li>
 <li><a href="teams/13u/oakland-soldiers-blue-7th.html">Oakland Soldiers Blue</a> &middot; Unknown (4g, latest 2026-12-06)</li>
 <li><a href="teams/13u/oakland-soldiers-camo-7th.html">Oakland Soldiers Camo</a> &middot; Unknown (11g, latest 2026-12-06)</li>
 <li><a href="teams/13u/oakland-soldiers-gray-13u.html">Oakland Soldiers Grey</a> &middot; Unknown (3g, latest 2025-09-28)</li>
@@ -1138,9 +1140,9 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/paul-george-elite-7th.html">Paul George Elite</a> &middot; Unknown (8g, latest 2026-05-17)</li>
 <li><a href="teams/13u/paul-george-elite-jr-eybl-2031-7th.html">Paul George Elite 2031 · Jr EYBL</a> &middot; Unknown (13g, latest 2026-03-01)</li>
 <li><a href="teams/13u/paul-george-elite-blue-7th.html">Paul George Elite Blue</a> &middot; Unknown (11g, latest 2026-12-06)</li>
-<li><a href="teams/13u/paul-george-elite-norcal-7th.html">Paul George Elite NorCal</a> &middot; Unknown (4g, latest 2026-12-06)</li>
+<li><a href="teams/13u/paul-george-elite-norcal-7th.html">Paul George Elite NorCal</a> &middot; Unknown (3g, latest 2026-12-06)</li>
 <li><a href="teams/13u/paul-george-elite-red-7th.html">Paul George Elite Red</a> &middot; Unknown (3g, latest 2026-12-06)</li>
-<li><a href="teams/13u/payton-s-place-2031-7th.html">Payton&#x27;s Place 2031</a> &middot; Unknown (12g, latest 2026-03-01)</li>
+<li><a href="teams/13u/payton-s-place-2031-7th.html">Payton&#x27;s Place 2031</a> &middot; Unknown (10g, latest 2026-03-01)</li>
 <li><a href="teams/13u/payton-s-place-2032-13u.html">Payton&#x27;s Place 2032</a> &middot; Unknown (3g, latest 2025-12-21)</li>
 <li><a href="teams/13u/payton-s-place-2032-ca-13u.html">Payton&#x27;s Place 2032</a> &middot; Unknown (3g, latest 2026-10-04)</li>
 <li><a href="teams/13u/payton-s-place-elite-2032-13u.html">Payton&#x27;s Place Elite 2032</a> &middot; Unknown (3g, latest 2026-08-09)</li>
@@ -1153,7 +1155,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/peninsula-gold-ua-future-13u.html">Peninsula Gold · UA Future</a> &middot; Unknown (16g, latest 2026-10-04)</li>
 <li><a href="teams/13u/pennisula-gold-ua-future-13u.html">Pennisula Gold · UA Future</a> &middot; Unknown (3g, latest 2025-09-28)</li>
 <li><a href="teams/13u/phoenix-united-7th.html">Phoenix United</a> &middot; Unknown (3g, latest 2026-12-06)</li>
-<li><a href="teams/13u/phoenix-united-2031-7th.html">Phoenix United 2031</a> &middot; Unknown (10g, latest 2026-01-25)</li>
+<li><a href="teams/13u/phoenix-united-2031-7th.html">Phoenix United 2031</a> &middot; Unknown (9g, latest 2026-01-25)</li>
 <li><a href="teams/13u/pluto-prospects-7th.html">Pluto Prospects</a> &middot; Unknown (11g, latest 2026-12-06)</li>
 <li><a href="teams/13u/port-city-13u.html">Port City</a> &middot; Unknown (13g, latest 2025-12-14)</li>
 <li><a href="teams/13u/presidio-middle-school-ching-7th.html">Presidio Middle School · Coach Ching</a> &middot; Unknown (3g, latest 2026-01-04)</li>
@@ -1212,7 +1214,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/sbc-grey-7th.html">SBC Grey</a> &middot; Unknown (4g, latest 2025-11-02)</li>
 <li><a href="teams/13u/sc-premier-13u.html">SC Premier</a> &middot; Unknown (2g, latest 2025-08-09)</li>
 <li><a href="teams/13u/scholars-12-13u.html">SCHOLARS 12</a> &middot; Unknown (4g, latest 2025-08-16)</li>
-<li><a href="teams/13u/sd-relentless-2031-7th.html">SD Relentless 2031</a> &middot; Unknown (12g, latest 2026-02-28)</li>
+<li><a href="teams/13u/sd-relentless-2031-7th.html">SD Relentless 2031</a> &middot; Unknown (9g, latest 2026-02-28)</li>
 <li><a href="teams/13u/sd-sharks-elite-7th.html">SD Sharks Elite</a> &middot; Unknown (4g, latest 2026-04-19)</li>
 <li><a href="teams/13u/sd-sharks-elite-2031-13u.html">SD Sharks Elite 2031</a> &middot; Unknown (3g, latest 2025-10-05)</li>
 <li><a href="teams/13u/sf-champions-13u.html">SF Champions</a> &middot; Unknown (14g, latest 2026-12-05)</li>
@@ -1376,7 +1378,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/sports-strong-gold-13u.html">Sports strong Gold</a> &middot; Unknown (3g, latest 2025-10-05)</li>
 <li><a href="teams/13u/sports-strong-white-13u.html">Sports strong White</a> &middot; Unknown (7g, latest 2025-12-21)</li>
 <li><a href="teams/13u/sportsstrong-red-13u.html">Sportsstrong Red</a> &middot; Unknown (3g, latest 2025-12-21)</li>
-<li><a href="teams/13u/sportstrong-black-13u.html">Sportstrong Black</a> &middot; Unknown (9g, latest 2026-05-03)</li>
+<li><a href="teams/13u/sportstrong-black-13u.html">Sportstrong Black</a> &middot; Unknown (8g, latest 2026-05-02)</li>
 <li><a href="teams/13u/sportstrong-gray-13u.html">Sportstrong Grey</a> &middot; Unknown (7g, latest 2026-02-15)</li>
 <li><a href="teams/13u/sportstrong-red-13u.html">Sportstrong Red</a> &middot; Unknown (19g, latest 2026-07-26)</li>
 <li><a href="teams/13u/sportstrong-white-13u.html">Sportstrong White</a> &middot; Unknown (9g, latest 2025-12-14)</li>
@@ -1396,7 +1398,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/stack-days-marshall-ca-13u.html">Stack Days Marshall</a> &middot; Unknown (3g, latest 2026-10-04)</li>
 <li><a href="teams/13u/stampede-13u.html">Stampede</a> &middot; Unknown (2g, latest 2025-12-20)</li>
 <li><a href="teams/13u/stan-elite-13u.html">Stan Elite</a> &middot; Unknown (28g, latest 2026-03-01)</li>
-<li><a href="teams/13u/stan-elite-hagos-13u.html">Stan Elite Hagos</a> &middot; Unknown (3g, latest 2026-08-16)</li>
+<li><a href="teams/13u/stan-elite-hagos-13u.html">Stan Elite Hagos</a> &middot; Unknown (2g, latest 2026-08-15)</li>
 <li><a href="teams/13u/stockton-bulls-13u.html">Stockton Bulls</a> &middot; Unknown (34g, latest 2026-08-29)</li>
 <li><a href="teams/13u/stockton-hawks-7th-13u.html">Stockton Hawks</a> &middot; Unknown (5g, latest 2025-11-30)</li>
 <li><a href="teams/13u/stockton-mavericks-13u.html">Stockton Mavericks</a> &middot; Unknown (12g, latest 2025-11-02)</li>
@@ -1450,7 +1452,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/team-415-12-13-13u.html">Team 415 12/13</a> &middot; Unknown (3g, latest 2025-11-09)</li>
 <li><a href="teams/13u/team-aari-6-7-7th.html">Team Aari 6/7</a> &middot; Unknown (4g, latest 2026-01-18)</li>
 <li><a href="teams/13u/team-arsenal-13u.html">Team Arsenal</a> &middot; Unknown (12g, latest 2025-11-02)</li>
-<li><a href="teams/13u/team-arsenal-black-13u.html">Team Arsenal Black</a> &middot; Unknown (3g, latest 2026-05-03)</li>
+<li><a href="teams/13u/team-arsenal-black-13u.html">Team Arsenal Black</a> &middot; Unknown (2g, latest 2026-05-02)</li>
 <li><a href="teams/13u/team-arsenal-black-kareem-13u.html">Team Arsenal Black · Coach Kareem</a> &middot; Unknown (2g, latest 2025-12-20)</li>
 <li><a href="teams/13u/team-arsenal-elite-13u.html">Team Arsenal Elite</a> &middot; Unknown (12g, latest 2026-01-18)</li>
 <li><a href="teams/13u/team-arsenal-national-kp-13u.html">Team Arsenal National</a> &middot; Unknown (2g, latest 2025-12-20)</li>
@@ -1475,7 +1477,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/team-daily-red-coach-vic-13u.html">Team Daily Red</a> &middot; Unknown (2g, latest 2026-11-07)</li>
 <li><a href="teams/13u/team-daily-red-cartier-13u.html">Team Daily Red · Coach Cartier</a> &middot; Unknown (4g, latest 2026-08-08)</li>
 <li><a href="teams/13u/team-daily-select-13u.html">Team Daily Select</a> &middot; Unknown (4g, latest 2025-07-12)</li>
-<li><a href="teams/13u/team-develop-7th.html">Team Develop</a> &middot; Unknown (4g, latest 2026-12-06)</li>
+<li><a href="teams/13u/team-develop-7th.html">Team Develop</a> &middot; Unknown (3g, latest 2026-12-06)</li>
 <li><a href="teams/13u/team-elite-7th.html">Team Elite</a> &middot; Unknown (8g, latest 2025-11-16)</li>
 <li><a href="teams/13u/team-elite-academy-7th.html">Team Elite Academy</a> &middot; Unknown (7g, latest 2026-05-03)</li>
 <li><a href="teams/13u/team-esface-13u.html">Team Esface</a> &middot; Unknown (8g, latest 2026-08-01)</li>
@@ -1576,12 +1578,12 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/trust-basketball-7th.html">Trust Basketball</a> &middot; Unknown (8g, latest 2025-11-16)</li>
 <li><a href="teams/13u/trust-basketball-silver-13u.html">Trust Basketball Silver</a> &middot; Unknown (2g, latest 2025-11-09)</li>
 <li><a href="teams/13u/trust-white-13u.html">Trust White</a> &middot; Unknown (2g, latest 2025-08-24)</li>
-<li><a href="teams/13u/tumakbo-cv-boys-2031-7th.html">Tumakbo CV 2031</a> &middot; Unknown (13g, latest 2026-03-01)</li>
+<li><a href="teams/13u/tumakbo-cv-boys-2031-7th.html">Tumakbo CV 2031</a> &middot; Unknown (12g, latest 2026-03-01)</li>
 <li><a href="teams/13u/tumakbo-boys-d1-13u.html">Tumakbo d1</a> &middot; Unknown (4g, latest 2025-09-01)</li>
 <li><a href="teams/13u/ufo-boyz-2031-co-13u.html">UFO Boyz 2031</a> &middot; Unknown (3g, latest 2026-03-15)</li>
 <li><a href="teams/13u/uneqld-13u.html">UNEQLD</a> &middot; Unknown (2g, latest 2026-11-14)</li>
 <li><a href="teams/13u/uplay-west-7th.html">UPLAY West</a> &middot; Unknown (11g, latest 2026-12-06)</li>
-<li><a href="teams/13u/utah-prospects-2031-7th.html">UTAH PROSPECTS 2031</a> &middot; Unknown (10g, latest 2026-01-25)</li>
+<li><a href="teams/13u/utah-prospects-2031-7th.html">UTAH PROSPECTS 2031</a> &middot; Unknown (9g, latest 2026-01-25)</li>
 <li><a href="teams/13u/underated-13u.html">Underated</a> &middot; Unknown (3g, latest 2025-10-12)</li>
 <li><a href="teams/13u/underdogs-7th.html">Underdogs</a> &middot; Unknown (4g, latest 2025-09-14)</li>
 <li><a href="teams/13u/underdogs-13u.html">Underdogs</a> &middot; Unknown (3g, latest 2026-09-13)</li>
@@ -1613,7 +1615,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/vegas-elite-7th.html">Vegas Elite</a> &middot; Unknown (11g, latest 2026-12-06)</li>
 <li><a href="teams/13u/vegas-elite-2031-13u.html">Vegas Elite 2031</a> &middot; Unknown (4g, latest 2026-05-25)</li>
 <li><a href="teams/13u/vegas-elite-7-blue-7th.html">Vegas Elite 7 Blue</a> &middot; Unknown (13g, latest 2026-03-01)</li>
-<li><a href="teams/13u/vegas-elite-7-gold-7th.html">Vegas Elite 7 Gold</a> &middot; Unknown (10g, latest 2026-01-25)</li>
+<li><a href="teams/13u/vegas-elite-7-gold-7th.html">Vegas Elite 7 Gold</a> &middot; Unknown (7g, latest 2026-01-25)</li>
 <li><a href="teams/13u/vegas-elite-blue-7th.html">Vegas Elite Blue</a> &middot; Unknown (4g, latest 2026-12-06)</li>
 <li><a href="teams/13u/vegas-elite-gold-13u.html">Vegas Elite Gold</a> &middot; Unknown (3g, latest 2026-05-24)</li>
 <li><a href="teams/13u/vegas-elite-gold-7th.html">Vegas Elite Gold</a> &middot; Unknown (4g, latest 2026-05-17)</li>
@@ -1636,7 +1638,6 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/vista-talons-13u.html">Vista Talons</a> &middot; Unknown (6g, latest 2026-02-07)</li>
 <li><a href="teams/13u/vista-talons-blue-13u.html">Vista Talons Blue</a> &middot; Unknown (2g, latest 2026-05-16)</li>
 <li><a href="teams/13u/w1-championship-13u.html">W1</a> &middot; Unknown (1g, latest 2026-11-22)</li>
-<li><a href="teams/13u/w1-championship-playoff-13u.html">W1 Championship Playoff</a> &middot; Unknown (1g, latest 2026-05-17)</li>
 <li><a href="teams/13u/warriors-gold-13u.html">WARRIORS Gold</a> &middot; Unknown (2g, latest 2026-11-14)</li>
 <li><a href="teams/13u/we-x-swish-13u.html">WE x Swish</a> &middot; Unknown (8g, latest 2026-03-01)</li>
 <li><a href="teams/13u/whph-13u.html">WHPH</a> &middot; Unknown (12g, latest 2026-03-22)</li>
@@ -1687,7 +1688,7 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/yba-7th.html">YBA</a> &middot; Unknown (5g, latest 2025-12-21)</li>
 <li><a href="teams/13u/yba-black-7th.html">YBA Black</a> &middot; Unknown (9g, latest 2026-05-17)</li>
 <li><a href="teams/13u/yba-elite-rize-13u.html">YBA Elite Rize</a> &middot; Unknown (3g, latest 2026-11-29)</li>
-<li><a href="teams/13u/yba-elite-rize-2031-7th.html">YBA Elite Rize 2031</a> &middot; Unknown (12g, latest 2026-02-28)</li>
+<li><a href="teams/13u/yba-elite-rize-2031-7th.html">YBA Elite Rize 2031</a> &middot; Unknown (11g, latest 2026-02-28)</li>
 <li><a href="teams/13u/yba-elite-rize-team-rize-13u.html">YBA Elite Rize/Team Rize</a> &middot; Unknown (4g, latest 2026-08-09)</li>
 <li><a href="teams/13u/yba-noa-13u.html">YBA Noa</a> &middot; Unknown (2g, latest 2025-12-06)</li>
 <li><a href="teams/13u/yba-pink-7th.html">YBA Pink</a> &middot; Unknown (4g, latest 2026-05-17)</li>
@@ -1711,11 +1712,8 @@ games, inactive, or out-of-region). Generated 2026-12-07.</p>
 <li><a href="teams/13u/hoopsphere-bronze-chima-13u.html">hoopsphere bronze chima Bronze · Coach Chima</a> &middot; Unknown (2g, latest 2025-07-19)</li>
 <li><a href="teams/13u/hoopsphere-rising-bruce-13u.html">hoopsphere rising bruce · Coach Bruce</a> &middot; Unknown (14g, latest 2026-08-15)</li>
 <li><a href="teams/13u/iskill-13u.html">iSkill</a> &middot; Unknown (2g, latest 2025-12-20)</li>
-<li><a href="teams/13u/1st-in-a-13u.html">in A</a> &middot; Unknown (1g, latest 2026-05-17)</li>
-<li><a href="teams/13u/2nd-in-a-13u.html">in A</a> &middot; Unknown (1g, latest 2026-05-17)</li>
-<li><a href="teams/13u/3rd-in-a-13u.html">in A</a> &middot; Unknown (2g, latest 2026-09-13)</li>
+<li><a href="teams/13u/3rd-in-a-13u.html">in A</a> &middot; Unknown (1g, latest 2026-09-13)</li>
 <li><a href="teams/13u/3rd-in-a-7th.html">in A</a> &middot; Unknown (1g, latest 2025-10-19)</li>
-<li><a href="teams/13u/3rd-in-b-7th.html">in B</a> &middot; Unknown (1g, latest 2025-10-19)</li>
 <li><a href="teams/13u/javstep-hakim-13u.html">javstep hakim · Coach Hakim</a> &middot; Unknown (8g, latest 2026-08-01)</li>
 <li><a href="teams/13u/justhoop-black-laolu-13u.html">justhoop black laolu Black · Coach Laolu</a> &middot; Unknown (8g, latest 2026-05-03)</li>
 <li><a href="teams/13u/justhoop-black-t-13u.html">justhoop black t Black · Coach T</a> &middot; Unknown (6g, latest 2025-11-02)</li>
