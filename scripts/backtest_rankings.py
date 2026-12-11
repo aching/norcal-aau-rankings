@@ -29,10 +29,12 @@ LEVELS = {"11u": "11u,5th", "12u": "12u,6th", "13u": "13u,7th",
           "14u": "14u,8th", "15u": "15u,9th"}
 
 
-def export_cutoff(db, level, cutoff, args=()):
+def export_cutoff(db, level, cutoff, args=(), gender="boys"):
+    if gender not in ("boys", "girls"):
+        raise ValueError("gender must be boys or girls")
     command = [sys.executable, str(ROOT / "scripts/rank_teams.py"),
                "--db", str(db), "--level", level, "--last", "15",
-               "--boys-only", "--as-of", cutoff, "--dump-scores", *args]
+               f"--{gender}-only", "--as-of", cutoff, "--dump-scores", *args]
     result = subprocess.run(command, cwd=ROOT, check=True,
                             stdout=subprocess.PIPE, text=True)
     exports = []

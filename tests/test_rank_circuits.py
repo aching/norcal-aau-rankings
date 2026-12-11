@@ -10,8 +10,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_reports import refresh_rankings
 from rank_teams import (
-    DEFAULT_WINDOW_DAYS, apply_circuit_tier, filter_event_games,
-    filter_title_events, jr_eybl_season_eligible, jr_eybl_track,
+    CIRCUIT_EVENTS, DEFAULT_WINDOW_DAYS, JR_EYBL_EVENTS, apply_circuit_tier,
+    filter_event_games, filter_title_events, jr_eybl_season_eligible, jr_eybl_track,
     participation_floor_score, scope_games, tier_of,
 )
 
@@ -39,6 +39,29 @@ class CircuitTierTests(unittest.TestCase):
             original = self.game(event_id)
             changed = apply_circuit_tier([original], {"261349"})
             self.assertEqual(changed, [original])
+
+    def test_production_allowlist_excludes_unvetted_travel_events(self):
+        for event_id in ("256656", "271003", "271015", "275133", "264028"):
+            with self.subTest(event_id=event_id):
+                original = self.game(event_id)
+                self.assertNotIn(event_id, CIRCUIT_EVENTS)
+                self.assertEqual(
+                    apply_circuit_tier(
+                        [original], CIRCUIT_EVENTS, JR_EYBL_EVENTS),
+                    [original])
+                self.assertEqual(participation_floor_score(
+                    [original], CIRCUIT_EVENTS, JR_EYBL_EVENTS, .04, .08), 0)
+
+    def test_production_allowlist_keeps_vetted_circuit_benefits(self):
+        self.assertTrue(CIRCUIT_EVENTS)
+        for event_id in sorted(CIRCUIT_EVENTS):
+            with self.subTest(event_id=event_id):
+                original = self.game(event_id)
+                weighted = apply_circuit_tier(
+                    [original], CIRCUIT_EVENTS, JR_EYBL_EVENTS)
+                self.assertEqual(weighted[0][3], "national")
+                self.assertGreater(participation_floor_score(
+                    [original], CIRCUIT_EVENTS, JR_EYBL_EVENTS, .04, .08), 0)
 
     def test_string_id_boundary_does_not_drop_numeric_event_ids(self):
         changed = apply_circuit_tier([self.game(261349)], {"261349"})[0]

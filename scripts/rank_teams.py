@@ -48,7 +48,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from upcoming_games import fastbreak_date
-from data_quality import metadata_game_id
+from data_quality import game_key, metadata_game_id
 from rank_confidence import rate_confidence
 from game_time import order_games, payload as game_time_payload
 from team_identity import GIRLS
@@ -144,6 +144,26 @@ BAND_ORDER = ["national", "up", "gold", "open", "silver", "bronze", "mix"]
 DEFAULT_WINDOW_DAYS = 365
 JR_EYBL_EVENTS = frozenset(JUNIOR_EYBL_EVENT_IDS)
 JR_EYBL_OPEN_EVENTS = frozenset(JUNIOR_EYBL_OPEN_EVENT_IDS)
+# Only vetted shoe circuits earn national-tier results and participation
+# floors. Keep this separate from the non-NorCal location gate: travel events
+# such as 256656, 271003, and 271015 are out of region, not shoe circuits.
+CIRCUIT_EVENTS = frozenset(JR_EYBL_EVENTS | {
+    # adidas 3SSB / 3Stripes West events
+    "273271",  # Jr. 3SSB West Open Qualifier (Anaheim, Oct 3-4 2026)
+    "250214",  # Jr. 3SSB West Tip-Off (Oct 2025)
+    "250243",  # Jr. 3SSB West Open Qualifier (May 26)
+    "250228",  # Jr. 3SSB West & Mountain Super Regional
+    "238739",  # 3Stripes Gold Earn Your Stripes / Encore
+    "238740",  # 3Stripes Gold West Championship / Final Act
+    "259191",  # 3Stripes Gold West Sessions I & II (2026)
+    "259194",  # 3Stripes Gold West Open Qualifier (May 26)
+    "259196",  # 3Stripes Gold West Championships (Finals)
+    "261856",  # Earn Your Stripes West Girls
+    # NOT circuit: Made Hoops events (264028 Norcal Clash, 264307
+    # West Live Finale) are open-registration big tournaments, not
+    # vetted selection -- prestige multiplier only. 278985 ABCD
+    # camp has no bracket games (skipped per policy).
+})
 JR_EYBL_OPEN_DIVISION = _re.compile(r"\bjr\.?\s+(?:eybl\s+)?open\b", _re.I)
 # Exact squad registration for user-approved NorCal membership on
 # out-of-region Jr. EYBL results (Dec 2026, event 279569 / team 5622844).
@@ -939,17 +959,7 @@ def main():
     # set. Selection itself also carries a separate circuit floor when an
     # eligible silver-modal score exists. This is a uniform event-level rule,
     # not a team-specific score adjustment.
-    CIRCUIT_EVENTS = (NON_NORCAL_EVENTS - {"275133"}) | {
-        "273271",  # Jr. 3SSB West Open Qualifier (Anaheim, Oct 3-4 2026)
-        "250214",  # Jr. 3SSB West Tip-Off (Oct 2025)
-        "238739",  # 3Stripes Gold Earn Your Stripes / Encore
-        "238740",  # 3Stripes Gold West Championship / Final Act
-        "259191",  # 3Stripes Gold West Sessions I & II (2026)
-        # NOT circuit: Made Hoops events (264028 Norcal Clash, 264307
-        # West Live Finale) are open-registration big tournaments, not
-        # vetted selection -- prestige multiplier only. 278985 ABCD
-        # camp has no bracket games (skipped per policy).
-    }
+
     event_ids = {value.strip() for value in args.event_ids.split(",")
                  if value.strip()}
     # Hard recency floor: older games are out before the --last slice.
@@ -1973,12 +1983,17 @@ def main():
                     score = "W-F" if g[1] else "F-L"
                 _ename, _eurl = _ev(g[4], g)
                 _oppid = resolve_opp(g[7], g[5], g[4])
-                log.append({"d": g[0][:10], "w": bool(g[1]),
-                            "score": score, "self": g[6], "opp": g[7],
-                            "opp_id": _oppid,
-                            "div": g[5], "band": g[3].split(":")[0],
-                            "event": _ename, "event_url": _eurl,
-                            "tipoff": game_time_payload(g)})
+                log.append({
+                    "d": g[0][:10], "w": bool(g[1]),
+                    "score": score, "self": g[6], "opp": g[7],
+                    "opp_id": _oppid,
+                    "div": g[5], "band": g[3].split(":")[0],
+                    "event": _ename, "event_url": _eurl,
+                    "game_key": list(game_key(
+                        g[11].get("source", "ee"), g[4],
+                        metadata_game_id(g[11]))),
+                    "tipoff": game_time_payload(g),
+                })
             confidence = (rate_confidence(team_games[tid], opp_ids[tid],
                                            team_games, today)
                           if tid in _ranked_ids else None)
