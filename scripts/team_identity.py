@@ -298,6 +298,12 @@ EXACT_TEAM_OVERRIDES = {
     (("nbba ua future", "8th"), "nbba:14u"),
     (("nbba ua future 14u", "14u"), "nbba:14u"),
     (("nbba ua future 14u", "8th"), "nbba:14u"),
+    # Bare TM Griffins in a 12U/6th division (user-confirmed Dec 2026): the
+    # Jr. 3SSB West Open Qualifier II registration (EE 273269,
+    # divisionteamid 5709053) is the established Griffins 12U squad. Bare
+    # 10U/11U Griffins labels keep their own season cohorts.
+    (("tm griffins", "12u"), "tm:griffins-12u"),
+    (("tm griffins", "6th"), "tm:griffins-12u"),
 }
 
 # team_id -> successor team_id (grade-up / rename continuity)
