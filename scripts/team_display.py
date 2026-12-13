@@ -58,6 +58,10 @@ def _resolve(records, field):
         # A junior team's bare and Jr labels are specificity variants, not a
         # claim that two different squads should share one canonical circuit.
         return "Jr 3SSB", []
+    if field == "circuit" and set(variants) == {"ua", "uafuture"}:
+        # UA is the Under Armour league tag (user-confirmed Dec 2026); "UA
+        # Future" is that league's registration label, not a second circuit.
+        return "UA", []
     return None, _variant_names(variants)
 
 
