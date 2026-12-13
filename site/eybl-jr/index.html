@@ -30,6 +30,7 @@ thead th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 tbody td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 tbody tr:hover td { background: #f7faff; }
 td.team { font-weight: 600; white-space: nowrap; }
+td.home { color: var(--mut); white-space: nowrap; }
 td.team a { color: inherit; }
 td.team a:hover { color: var(--acc); }
 .tbadge { display: inline-block; font-size: 10.5px; font-weight: 700;
@@ -67,6 +68,9 @@ dl.team-identity dt { color: var(--mut); }
 dl.team-identity dd { margin: 0; }
 .identity-varies { display: block; color: var(--mut); font-size: 12px; }
 table.detail { font-size: 13.5px; }
+.score-trace { overflow-x: auto; }
+.score-explanation summary { cursor: pointer; }
+.score-summary { margin: 10px 0 16px; }
 button.time-sort { background: none; border: 0; padding: 0; font: inherit;
                    color: inherit; text-decoration: underline; cursor: pointer; }
 button.time-sort:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
@@ -95,12 +99,12 @@ footer.gen { margin-top: 32px; color: var(--mut); font-size: 12.5px; }
   table:not(.detail) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12.5px; }
   table:not(.detail) thead th { top: 0; padding: 7px 6px; }
   table:not(.detail) tbody td { padding: 7px 6px; }
-  table:not(.detail) th:nth-child(6), table:not(.detail) td:nth-child(6),
   table:not(.detail) th:nth-child(7), table:not(.detail) td:nth-child(7),
   table:not(.detail) th:nth-child(8), table:not(.detail) td:nth-child(8),
-  table:not(.detail) th:nth-child(11), table:not(.detail) td:nth-child(11),
+  table:not(.detail) th:nth-child(9), table:not(.detail) td:nth-child(9),
   table:not(.detail) th:nth-child(12), table:not(.detail) td:nth-child(12),
-  table:not(.detail) th:nth-child(13), table:not(.detail) td:nth-child(13) { display: none; }
+  table:not(.detail) th:nth-child(13), table:not(.detail) td:nth-child(13),
+  table:not(.detail) th:nth-child(14), table:not(.detail) td:nth-child(14) { display: none; }
   td.team { white-space: normal; }
   /* team detail tables: scroll sideways */
   table.detail { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12px; }
@@ -118,7 +122,7 @@ table.rankings th{cursor:default;position:static}table.rankings td:nth-child(1),
 .source-list li{margin:5px 0}.method{margin:18px 0}.method summary{cursor:pointer;color:var(--fg);font-weight:600}
 @media(max-width:700px){.board-tools{align-items:flex-start;flex-direction:column}.board-tools input{width:100%;flex:auto}.coverage{gap:8px}}
 </style></head><body><div class="wrap"><nav class="tabs"><a href="../index.html">NorCal Rankings</a><a href="./" class="on">Jr. EYBL West</a><a href="11u.html">11U / 5th</a><a href="12u.html">12U / 6th</a><a href="13u.html">13U / 7th</a><a href="14u.html">14U / 8th</a><a href="../circuits/">Circuit Results</a></nav><main><header class="top">
-<h1>2026 Jr. EYBL West Rankings</h1><p>Separate 11U / 12U / 13U / 14U boys boards · every eligible West participant · generated 2026-12-07</p></header>
+<h1>2026 Jr. EYBL West Rankings</h1><p>Separate 11U / 12U / 13U / 14U boys boards · every eligible West participant · generated 2026-12-12</p></header>
 <details class="method" open><summary>Coverage &amp; methodology</summary>
 <p>These are <strong>2026 Jr. EYBL West rankings, not nationwide rankings</strong>.
 Every boys team with at least one final in the selected events is included in its age group;
