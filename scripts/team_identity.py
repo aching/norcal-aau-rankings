@@ -289,6 +289,15 @@ EXACT_TEAM_OVERRIDES = {
     # Explicit younger cohorts and color-qualified squads stay separate.
     (("barnstormers", "8th"), "barnstormers:14u"),
     (("barnstormers", "14u"), "barnstormers:14u"),
+    # NBBA UA Future in a 14U/8th division (user-confirmed Dec 2026): the
+    # Jingle Jam registration label (EE 275769, 14u Division 1,
+    # divisionteamid 5708974) is the same 14U squad as bare NBBA and the
+    # K. Winter label in OVERRIDES. The 11U/12U/13U UA Future entries
+    # registered at the same event stay separate.
+    (("nbba ua future", "14u"), "nbba:14u"),
+    (("nbba ua future", "8th"), "nbba:14u"),
+    (("nbba ua future 14u", "14u"), "nbba:14u"),
+    (("nbba ua future 14u", "8th"), "nbba:14u"),
 }
 
 # team_id -> successor team_id (grade-up / rename continuity)
