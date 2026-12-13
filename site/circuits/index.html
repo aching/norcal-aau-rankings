@@ -31,6 +31,7 @@ thead th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 tbody td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 tbody tr:hover td { background: #f7faff; }
 td.team { font-weight: 600; white-space: nowrap; }
+td.home { color: var(--mut); white-space: nowrap; }
 td.team a { color: inherit; }
 td.team a:hover { color: var(--acc); }
 .tbadge { display: inline-block; font-size: 10.5px; font-weight: 700;
@@ -68,6 +69,9 @@ dl.team-identity dt { color: var(--mut); }
 dl.team-identity dd { margin: 0; }
 .identity-varies { display: block; color: var(--mut); font-size: 12px; }
 table.detail { font-size: 13.5px; }
+.score-trace { overflow-x: auto; }
+.score-explanation summary { cursor: pointer; }
+.score-summary { margin: 10px 0 16px; }
 button.time-sort { background: none; border: 0; padding: 0; font: inherit;
                    color: inherit; text-decoration: underline; cursor: pointer; }
 button.time-sort:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
@@ -96,12 +100,12 @@ footer.gen { margin-top: 32px; color: var(--mut); font-size: 12.5px; }
   table:not(.detail) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12.5px; }
   table:not(.detail) thead th { top: 0; padding: 7px 6px; }
   table:not(.detail) tbody td { padding: 7px 6px; }
-  table:not(.detail) th:nth-child(6), table:not(.detail) td:nth-child(6),
   table:not(.detail) th:nth-child(7), table:not(.detail) td:nth-child(7),
   table:not(.detail) th:nth-child(8), table:not(.detail) td:nth-child(8),
-  table:not(.detail) th:nth-child(11), table:not(.detail) td:nth-child(11),
+  table:not(.detail) th:nth-child(9), table:not(.detail) td:nth-child(9),
   table:not(.detail) th:nth-child(12), table:not(.detail) td:nth-child(12),
-  table:not(.detail) th:nth-child(13), table:not(.detail) td:nth-child(13) { display: none; }
+  table:not(.detail) th:nth-child(13), table:not(.detail) td:nth-child(13),
+  table:not(.detail) th:nth-child(14), table:not(.detail) td:nth-child(14) { display: none; }
   td.team { white-space: normal; }
   /* team detail tables: scroll sideways */
   table.detail { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12px; }
@@ -129,7 +133,7 @@ details{margin:18px 0;line-height:1.6}details p,details li{color:var(--mut)}
 <h1>2026 Circuit Schedules &amp; Results</h1>
 <p class="intro">UAA / Rise, Nike EYBL / EYCL / PIT, Junior EYBL, and West 3SSB.
 <strong>8,704 games</strong>; 8,515 finals and 189 scheduled or unscored rows.
-Generated 2026-12-07.</p>
+Generated 2026-12-12.</p>
 <p class="intro"><strong>7,927 of 17,408 team appearances</strong> match an AAU identity in the same age/grade cohort;
 <strong>4,395</strong> link directly to an existing AAU team profile.</p>
 <div class="circuit-stats"><span><strong>3SSB</strong> 2,131 games</span><span><strong>EYBL</strong> 2,696 games</span><span><strong>UAA</strong> 3,877 games</span></div>
