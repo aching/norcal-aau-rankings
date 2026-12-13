@@ -84,6 +84,17 @@ class TeamDisplayTests(unittest.TestCase):
         self.assertEqual(display["identity"]["grade"], "8th")
         self.assertEqual(display["variations"], {})
 
+    def test_ua_future_label_resolves_to_the_under_armour_league_tag(self):
+        # UA is the Under Armour league tag; "UA Future" is that league's
+        # registration label, so the pair is not a circuit conflict.
+        display = summarize("nbba:14u", [
+            classified_row("NBBA 8th UA (K. Winter) 8th/14U", "14u Gold"),
+            classified_row("NBBA UA Future", "14u Division 1"),
+        ])
+        self.assertEqual(display["identity"]["circuit"], "UA")
+        self.assertEqual(display["variations"], {})
+        self.assertIn("UA", display["meta"])
+
     def test_conflicting_coaches_are_visible_but_not_arbitrarily_selected(self):
         display = summarize("lakeshow merged:14u", [
             classified_row("Lakeshow (Fuca) 14U"),
