@@ -22,6 +22,22 @@ class LakeshowIdentityTests(unittest.TestCase):
         team_id, _ = resolve("Lakeshow 14U Fuca 8th/14U", "14u Gold")
         self.assertEqual(team_id, CANONICAL)
 
+    def test_circuit_california_suffix_uses_established_identity(self):
+        for division in ("14U/8th Grade SELECT", "8th Grade Boys"):
+            with self.subTest(division=division):
+                team_id, confidence = resolve("Lakeshow Fuca (CA)", division)
+                self.assertEqual(team_id, CANONICAL)
+                self.assertEqual(confidence, "override")
+
+    def test_california_alias_is_age_and_gender_scoped(self):
+        self.assertNotEqual(resolve("Lakeshow Fuca (CA)", "13U/7th Grade")[0],
+                            CANONICAL)
+        team_id, confidence = resolve(
+            "Lakeshow Fuca (CA)", "14U/8th Grade Girls")
+        self.assertNotEqual(team_id, CANONICAL)
+        self.assertNotEqual(confidence, "override")
+        self.assertTrue(team_id.endswith(" girls"))
+
     def test_other_lakeshow_cohorts_stay_separate(self):
         self.assertEqual(resolve("Lakeshow 13U Fuca", "13u Gold")[0],
                          "lakeshow fuca:13u")
