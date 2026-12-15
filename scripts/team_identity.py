@@ -298,6 +298,13 @@ EXACT_TEAM_OVERRIDES = {
     (("nbba ua future", "8th"), "nbba:14u"),
     (("nbba ua future 14u", "14u"), "nbba:14u"),
     (("nbba ua future 14u", "8th"), "nbba:14u"),
+    # Payton's Place 2031 (CA) in the 14U/8th-grade Jr. 3SSB qualifiers
+    # (user-confirmed Dec 2026) is the current bare Payton's Place 14U squad.
+    # The class-of-2031 circuit label and bare label have complementary
+    # schedules and never appear as separate teams at the same event. Keep
+    # this exact-label merge away from Elite squads and all other cohorts.
+    (("payton's place 2031 ca", "14u"), "payton's place:14u"),
+    (("payton's place 2031 ca", "8th"), "payton's place:14u"),
     # Bare TM Griffins in a 12U/6th division (user-confirmed Dec 2026): the
     # Jr. 3SSB West Open Qualifier II registration (EE 273269,
     # divisionteamid 5709053) is the established Griffins 12U squad. Bare
