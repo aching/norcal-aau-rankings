@@ -298,6 +298,13 @@ EXACT_TEAM_OVERRIDES = {
     (("nbba ua future", "8th"), "nbba:14u"),
     (("nbba ua future 14u", "14u"), "nbba:14u"),
     (("nbba ua future 14u", "8th"), "nbba:14u"),
+    # Lakeshow Fuca (CA) in the 14U/8th-grade Jr. 3SSB West Open Qualifier II
+    # (user-confirmed Dec 2026; EE 273269, divisionteamid 5709081) is the
+    # established Lakeshow Fuca 14U squad. CA is the circuit's California
+    # suffix, not a separate subteam. Keep this exact alias away from every
+    # other Lakeshow cohort rather than globally stripping state suffixes.
+    (("lakeshow fuca ca", "14u"), "lakeshow fuca:14u"),
+    (("lakeshow fuca ca", "8th"), "lakeshow fuca:14u"),
     # Payton's Place 2031 (CA) in the 14U/8th-grade Jr. 3SSB qualifiers
     # (user-confirmed Dec 2026) is the current bare Payton's Place 14U squad.
     # The class-of-2031 circuit label and bare label have complementary
