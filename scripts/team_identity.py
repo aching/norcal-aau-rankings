@@ -376,6 +376,11 @@ def normalize(name):
     if m:
         rank = m.group(0).strip()
         raw = raw[m.end():]
+    # Circuit registrations annotate California with a parenthesized CA,
+    # sometimes before a real qualifier such as "Gold" or "- S". Remove that
+    # location tag after exact curated aliases have run; preserve the actual
+    # label, ages, graduation years, unparenthesized CA, and standalone "(CA)".
+    raw = re.sub(r"(?<=\S)\s*\(\s*CA\s*\)", "", raw, flags=re.I).strip()
     girls = bool(GIRLS.search(raw))
     age, grade = None, None
     m = PAREN_AGE.search(raw)

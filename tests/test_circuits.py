@@ -140,7 +140,7 @@ class CircuitIdentityTests(unittest.TestCase):
             {"raw_name": "TM Falcons", "division_hint": "14U",
              "team_id": "tm:falcons-14u", "resolution": "override"},
             {"raw_name": "FRO 13u (CA)", "division_hint": "14U",
-             "team_id": "fro ca:13u", "resolution": "normalized"},
+             "team_id": "fro:13u", "resolution": "normalized"},
         ]
         games = [
             {"circuit": "EYBL", "division": "8th Grade Boys (2031)",
@@ -168,7 +168,7 @@ class CircuitIdentityTests(unittest.TestCase):
                 path.write_text("profile")
             page_of = {camo8: ("14u", "camo8.html"), camo6: ("12u", "camo6.html"),
                        "tm:falcons-14u": ("14u", "tm.html"),
-                       "fro ca:13u": ("14u", "fro.html")}
+                       "fro:13u": ("14u", "fro.html")}
             appearances = Counter({("Oakland Soldiers Camo", "8th Grade Boys (2031)"): 37})
             report = enrich_games(games, entries, page_of, appearances, site_root=tmp)
 
