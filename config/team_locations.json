@@ -41,5 +41,15 @@
     "corroboration_name": "MADE Hoops roster corroboration for NoCo Elite 2030",
     "corroboration_url": "https://www.madehoops.com/players/Moses-Mabior-Deng-2030/",
     "verified_on": "2026-12-07"
+  },
+  "nextup alaska:14u": {
+    "city": null,
+    "region": "Alaska",
+    "state": "AK",
+    "country": "US",
+    "norcal": false,
+    "source_name": "Exposure Events exact NEXTUP ALASKA registration; non-NorCal status user-confirmed",
+    "source_url": "https://basketball.exposureevents.com/273269/jr-3ssb-west-open-qualifier-ii/teams/nextup-alaska?divisionteamid=5709092",
+    "verified_on": "2026-12-14"
   }
 }

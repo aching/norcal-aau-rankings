@@ -43,6 +43,17 @@ class TeamLocationRegistryTests(unittest.TestCase):
                          "Orange County, CA (city unknown)")
         self.assertIn("stack days marshall:14u", VERIFIED_NON_NORCAL_TEAMS)
 
+    def test_nextup_alaska_is_verified_non_norcal(self):
+        team_id = "nextup alaska:14u"
+        location = location_for(team_id)
+        self.assertIsNone(location["city"])
+        self.assertEqual(location["region"], "Alaska")
+        self.assertEqual(location["state"], "AK")
+        self.assertEqual(home_label(team_id), "Alaska, AK (city unknown)")
+        self.assertEqual(location["norcal"], False)
+        self.assertIn(team_id, VERIFIED_NON_NORCAL_TEAMS)
+        self.assertIn("divisionteamid=5709092", location["source_url"])
+
     def test_unverified_identity_is_explicitly_unknown(self):
         location = location_for("some team without research:14u")
         self.assertIsNone(location["city"])
