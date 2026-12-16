@@ -1,4 +1,7 @@
-data/
+# Keep the source corpus and derived caches local, but publish the SQLite
+# database explicitly requested by the project owner.
+data/*
+!data/aau.db
 *.log
 __pycache__/
 *.pyc
