@@ -39,6 +39,17 @@ class ScoreExplanationTests(unittest.TestCase):
         self.assertNotIn("javascript:", html)
         self.assertEqual("", render_score_explanation(None))
 
+    def test_floor_h2h_explanation_preserves_scores_and_escapes_ids(self):
+        data = components()
+        data["placement_overrides"] = [{
+            "kind": "fresh_series_over_floor", "winner": "winner:14u",
+            "loser": "<loser>&:14u", "winner_wins": 1, "loser_wins": 0}]
+        html = render_score_explanation(data)
+        self.assertIn("Placement correction", html)
+        self.assertIn("1-0", html)
+        self.assertIn("numerical scores below remain unchanged", html)
+        self.assertNotIn("<loser>", html)
+
     def test_source_links_use_known_provider_metadata_only(self):
         for source in ("fb", "unknown", "ee"):
             with self.subTest(source=source):
