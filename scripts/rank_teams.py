@@ -753,6 +753,114 @@ def h2h_reorder(ranked, wins, band):
     return [ranked[i] for i in order], swaps
 
 
+def fresh_series_counts(games_by_team, opponent_ids, same_level, cutoff):
+    """Count directed ranked-team wins across a complete common scope.
+
+    games_by_team must contain the full window (team_participation), not the
+    independent --last form slices. Otherwise one side of a split can vanish.
+    Level/freshness checks match the ordinary H2H caller; ties resolve later.
+    """
+    counts = defaultdict(int)
+    for tid, games in games_by_team.items():
+        for game, opponent in zip(games, opponent_ids.get(tid, ())):
+            if (game[1] and opponent is not None
+                    and opponent in games_by_team and opponent != tid
+                    and same_level(game[5]) and (game[0] or "") >= cutoff):
+                counts[(tid, opponent)] += 1
+    return dict(counts)
+
+
+def floor_h2h_reorder(ranked, wins, pre_floor_scores, floor_teams,
+                      floor_positions):
+    """Repair actual direct-result inversions caused by participation floors.
+
+    wins comes from the complete fresh, same-level window. Only a strict
+    series winner qualifies, the loser must have an actual applied floor,
+    and floor_positions must be the ordering immediately after floors but
+    before ANY H2H. In particular, an ordinary swap alone never qualifies.
+
+    Required edges point from higher pre-floor scores to lower ones, so they
+    form a DAG. Stably top-sort each component by its post-ordinary-H2H
+    positions into the same slots. That respects the required corrections
+    without needlessly undoing ordinary H2H or moving unrelated teams.
+    Numerical scores never change. Return rows, moved pairs, and their proof.
+    """
+    order = list(range(len(ranked)))
+    positions = {ranked[i][5]: i for i in order}
+    series = defaultdict(lambda: [0, 0])
+    for (first, second), count in wins.items():
+        if count <= 0:
+            continue
+        pair = tuple(sorted((first, second)))
+        series[pair][0 if first == pair[0] else 1] += count
+
+    eligible = {}
+    adjacency = defaultdict(set)
+    outgoing = defaultdict(set)
+    for pair, counts in series.items():
+        if counts[0] == counts[1]:
+            continue
+        winner, loser = (pair if counts[0] > counts[1] else pair[::-1])
+        if (loser not in floor_teams
+                or winner not in positions or loser not in positions
+                or winner not in pre_floor_scores
+                or loser not in pre_floor_scores
+                or winner not in floor_positions or loser not in floor_positions
+                # This MUST be an inversion created by the floor itself.
+                or floor_positions[winner] <= floor_positions[loser]
+                or pre_floor_scores[loser] >= pre_floor_scores[winner]):
+            continue
+        eligible[(winner, loser)] = {
+            "winner_wins": max(counts), "loser_wins": min(counts)}
+        adjacency[winner].add(loser)
+        adjacency[loser].add(winner)
+        outgoing[winner].add(loser)
+
+    visited = set()
+    for team in sorted(adjacency, key=positions.__getitem__):
+        if team in visited:
+            continue
+        component = set()
+        pending = [team]
+        while pending:
+            current = pending.pop()
+            if current in component:
+                continue
+            component.add(current)
+            visited.add(current)
+            pending.extend(adjacency[current] - component)
+        slots = sorted(positions[t] for t in component)
+        indegree = {t: 0 for t in component}
+        for winner, losers in outgoing.items():
+            for loser in losers & component:
+                indegree[loser] += 1
+        available = sorted((t for t, degree in indegree.items() if degree == 0),
+                           key=positions.__getitem__, reverse=True)
+        repair = []
+        while available:
+            current = available.pop()
+            repair.append(current)
+            for loser in outgoing[current]:
+                if loser not in indegree:
+                    continue
+                indegree[loser] -= 1
+                if indegree[loser] == 0:
+                    available.append(loser)
+                    available.sort(key=positions.__getitem__, reverse=True)
+        if len(repair) != len(component):
+            raise RuntimeError("contradictory floor-H2H correction graph")
+        for slot, member in zip(slots, repair):
+            order[slot] = positions[member]
+
+    result = [ranked[i] for i in order]
+    final_positions = {row[5]: i for i, row in enumerate(result)}
+    evidence = {pair: evidence for pair, evidence in eligible.items()
+                if positions[pair[0]] > positions[pair[1]]
+                and final_positions[pair[0]] < final_positions[pair[1]]}
+    swaps = sorted(evidence, key=lambda pair: final_positions[pair[0]])
+    return result, swaps, evidence
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--level", required=True,
@@ -812,7 +920,7 @@ def main():
                          "on title-clinching wins.")
     ap.add_argument("--h2h-band", type=float, default=0.01, metavar="GAP",
                                          help="close head-to-head tiebreak: exchange by at most 2 places when scores "
-                                         "are within GAP; no unlimited-distance swaps "
+                                         "are within GAP; floor-inversion exception allowed"
                                          "(default 0.01; 0 disables).")
     ap.add_argument("--no-title", action="store_true",
                     help="disable the tournament-title + prestige bonuses")
@@ -1582,11 +1690,13 @@ def main():
                         "applied": True, "from": old, "to": floor, "track": track}
             ranked.sort(key=lambda r: (r[0], r[1], r[2], r[3]), reverse=True)
 
-    # Head-to-head corrections: close scores exchange within two places.
-    # No unlimited-distance swaps (user-approved Nov 2026): a direct win
-    # still contributes to the model, but cannot replace a whole resume.
+    # Ordinary H2H corrections retain the approved two-place/close-score
+    # bounds. A separate Dec 2026 exception overrides a participation-floor
+    # inversion with a strict fresh series win, without changing scores.
     H2H = args.h2h_band
     h2h_swaps = []
+    floor_h2h_swaps = []
+    floor_h2h_evidence = {}
     if H2H and H2H > 0:
         # winner -> set of losers (ranked teams only, in-window games).
         # ONLY same-level games count: curated ids sweep multiple ages
@@ -1610,12 +1720,44 @@ def main():
                         and o != tid and _same_level(g[5])
                         and (g[0] or "") >= _cut):
                     _wins[(tid, o)] += 1
-        # Preserve only the bounded, close-score head-to-head correction.
+        floor_positions = {r[5]: i for i, r in enumerate(ranked)}
         ranked, h2h_swaps = h2h_reorder(ranked, _wins, H2H)
-    else:
-        h2h_swaps = []
+        if CIRCUIT_FLOOR:
+            # Complete fresh series, not the independent --last scoring
+            # slices used by the legacy close-score correction above.
+            complete_histories = {tid: team_participation[tid]
+                                  for tid in team_games}
+            complete_opponents = {
+                tid: [resolve_opp(g[7], g[5], g[4])
+                      for g in complete_histories[tid]]
+                for tid in team_games}
+            series_wins = fresh_series_counts(
+                complete_histories, complete_opponents, _same_level, _cut)
+            pre_floor = {tid: score_components[tid]["score_before_floors"]
+                         for tid in team_games}
+            ranked, floor_h2h_swaps, floor_h2h_evidence = floor_h2h_reorder(
+                ranked, series_wins, pre_floor, set(CIRCUIT_FLOOR),
+                floor_positions)
 
-    # post-swap ranks for the vs column (reflect the flips above)
+    # Keep placement evidence separate from the unchanged numerical scores.
+    override_positions = {r[5]: i + 1 for i, r in enumerate(ranked)}
+    for winner, loser in floor_h2h_swaps:
+        evidence = floor_h2h_evidence[(winner, loser)]
+        for tid, opponent in ((winner, loser), (loser, winner)):
+            score_components[tid].setdefault("placement_overrides", []).append({
+                "kind": "fresh_series_over_floor",
+                "winner": winner, "loser": loser,
+                "opponent": opponent,
+                "winner_wins": evidence["winner_wins"],
+                "loser_wins": evidence["loser_wins"],
+                "winner_score_before_floors": pre_floor[winner],
+                "loser_score_before_floors": pre_floor[loser],
+                "winner_rank": override_positions[winner],
+                "loser_rank": override_positions[loser],
+                "scores_changed": False,
+            })
+
+    # post-swap ranks for the vs column (reflect both correction passes)
     rank_of = {r[5]: i + 1 for i, r in enumerate(ranked)}
 
     def opp_short(oid, g):
@@ -1824,6 +1966,11 @@ def main():
                 tails.append(f"fresh {_mdy(games[0][0])}")
         except ValueError:
             tails.append(f"latest {games[0][0][:10]}")
+        for a, b in floor_h2h_swaps:
+            if tid in (a, b):
+                evidence = floor_h2h_evidence[(a, b)]
+                tails.append(f"direct-result floor override vs {b if tid == a else a}"
+                             f" (series {evidence['winner_wins']}-{evidence['loser_wins']})")
         for a, b in h2h_swaps:
             if tid in (a, b):
                 tails.append(f"h2h swap vs {b if tid == a else a}")
@@ -1881,7 +2028,9 @@ def main():
           f"{n_titled} ranked teams hold titles; "
           f"h2h close-score swaps (max 2 places, band {args.h2h_band if H2H else 0}) "
           f"({len(h2h_swaps)} flips: "
-          f"{', '.join(f'{a}>={b}' for a, b in h2h_swaps[:8]) or 'none'})")
+          f"{', '.join(f'{a}>={b}' for a, b in h2h_swaps[:8]) or 'none'}; "
+          f"direct-series floor swaps ({len(floor_h2h_swaps)} flips: "
+          f"{', '.join(f'{a}>={b}' for a, b in floor_h2h_swaps[:8]) or 'none'}))")
     print(f"# {len(ranked)} ranked "
           f"({sum(t in team_games for t in season_qualified)} Jr. EYBL season entries), "
           f"{len(thin)} below min-games, "

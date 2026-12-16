@@ -71,13 +71,27 @@ def render_score_explanation(components):
              "<th>Date</th><th>Opponent</th><th>Result</th><th>Tier</th><th>Decay</th>"
              "<th>Margin</th><th>Title/prestige</th><th>Opp. strength</th><th>Points</th><th>Source</th>"
              "</tr></thead><tbody>" + "".join(game_rows) + "</tbody></table></div>")
-    ceiling_note = ("; tier ceiling applied to a higher division" if ceiling else "")
+    ceiling_note = (f"; tier ceiling applied to a higher division" if ceiling else "")
     location = (floor.get("track") if floor.get("applied") else "")
+    placement_notes = []
+    for override in components.get("placement_overrides") or []:
+        if override.get("kind") != "fresh_series_over_floor":
+            continue
+        placement_notes.append(
+            '<p class="why-note"><strong>Placement correction:</strong> '
+            f'{esc(override["winner"])} leads the fresh head-to-head series vs '
+            f'{esc(override["loser"])} '
+            f'{override["winner_wins"]}-{override["loser_wins"]}, so a participation '
+            'floor cannot reverse their pre-floor order. Only placements changed; '
+            'the numerical scores below remain unchanged.</p>')
     return ('<details class="note score-explanation"><summary><strong>How this composite score was built</strong></summary>'
-            '<p>This preserves the composite form/résumé model: form, margin, opponent strength, '
+            '<p>This preserves the composite form/resume model: form, margin, opponent strength, '
             'championship/prestige evidence, sample size and any participation floor. '
             + esc(ceiling_note + (" " + location if location else "")) +
             ' H2H can reorder nearby teams without changing the score below. '
+            'A strict fresh series can also correct a floor-caused direct-result '
+            'inversion, likewise without changing the score. '
             'Per-game points are from the final opponent-strength pass, before multiplying sample, '
             'win-percentage and floor adjustments. They are not calibrated probabilities.</p>'
+            f'{"".join(placement_notes)}'
             f'<table class="detail score-summary">{rows}</table>{games}</details>')

@@ -35,7 +35,8 @@ win at a Made Hoops / Grassroots365 / OGP event earns MULT x, pool
 included; stacks with title bonus),
 `--min-title-teams N` (default 8: min teams for title detection),
 `--h2h-band GAP` (default 0.01: a lower team that directly beat a
-higher team jumps them when scores are within GAP; 0 disables),
+higher team jumps them when scores are within GAP; 0 disables both ordinary
+H2H and the narrow post-floor correction),
 `--db` path.
 ## What it answers
 
@@ -102,13 +103,18 @@ changes propagation rounds (default 15, converged).
    match — a team whose games were all in Rocklin/Sacramento drops out
    of a Palo Alto-50 ranking silently. If a known team is missing,
    check whether its tournaments geocode before concluding anything.
-2. **Head-to-head is a tiebreak, not a recount.** A direct win swaps
-   two close ranks (default: scores within 0.01, at most 2 spots apart)
-   — same-level games only (a 10U result never moves a 14U rank), fresh
-   evidence only (inside the active window). Nobody else moves. The
-   flip list prints in the header (`h2h tiebreak ±0.01 (N flips: ...)`). Gaps beyond the
-   band don't flip: losing badly to everyone else still sinks you.
-   `--h2h-band 0` disables.
+2. **Head-to-head placement is not a score recount.** The ordinary rule
+   swaps two close ranks (default: scores within 0.01, at most 2 spots apart),
+   using same-level games inside the fresh activity window only. A separate
+   Dec 2026 exception overrides actual **participation-floor inversions**:
+   when a lifted team ranked below its opponent before floors, a strict fresh
+   series winner goes ahead even outside the ordinary band/distance. Verify
+   the inversion immediately after floors, before any H2H, and use the full
+   common fresh window rather than independently truncated --last form slices.
+   Split series don't flip, scores never change, ordinary order is preserved
+   wherever possible, and unrelated teams keep their slots.
+   Other distant wins still cannot replace a whole resume. Report both kinds.
+   `--h2h-band 0` disables both passes.
 3. **Exclude `bare` rows by default, and gate on team activity.**
    `prog:*` team_ids are ambiguous program labels merged across
    divisions — never rank them unless the user explicitly asks
