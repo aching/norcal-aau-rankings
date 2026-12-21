@@ -241,7 +241,7 @@ def _watermark(label, calculate):
 
 def _run_ee(since, today, interactive=True):
     from list_events import main as discover
-    from batch_scrape import is_norcal, is_circuit
+    from batch_scrape import is_norcal_event
     from scrape_tournament import scrape_tournament
 
     pipeline_started = time.monotonic()
@@ -261,11 +261,11 @@ def _run_ee(since, today, interactive=True):
     have = {Path(p).stem for p in glob.glob(str(DATA / "[0-9]*.json"))}
     evs = json.load(open(DATA / snap))
     new = [e for e in evs
-           if (is_norcal(e.get("City")) or is_circuit(e.get("Name")))
+           if is_norcal_event(e)
            and (e.get("StartDate") or "") <= today
            and str(e["Id"]) not in have]
     have_in_progress = [e for e in evs
-           if (is_norcal(e.get("City")) or is_circuit(e.get("Name")))
+           if is_norcal_event(e)
            and (e.get("StartDate") or "") <= today
            and (e.get("EndDate") or "") >= today
            and str(e["Id"]) in have]

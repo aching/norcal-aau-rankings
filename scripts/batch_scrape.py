@@ -23,7 +23,10 @@ NORCAL_SUBSTR = [
     "novato","petaluma","marin","monterey","salinas","santa cruz","watsonville","gilroy",
     "morgan hill","los gatos","los altos","menlo park","burlingame","belmont","foster city",
     "danville","san carlos","cupertino","saratoga","campbell","east palo alto","tri-valley",
-    "bay area",
+    "bay area","east bay","pittsburg","rocklin","pinole","el cerrito","el dorado hills",
+    "auburn","hollister","san pablo","hercules","martinez","pleasant hill","lafayette",
+    "orinda","moraga","oakley","brentwood","benicia","davis","woodland","vacaville",
+    "dixon","west sacramento","rohnert park","sonoma","redding","chico","yuba city",
 ]
 
 
@@ -51,10 +54,18 @@ def is_circuit(name):
     return any(s in low for s in CIRCUIT_SUBSTR)
 
 
+def is_norcal_event(event):
+    """Match discovery rows without admitting same-named out-of-state cities."""
+    state = (event.get("State") or "").strip().lower()
+    california = not state or state in {"california", "ca"}
+    return ((california and is_norcal(event.get("City")))
+            or is_circuit(event.get("Name")))
+
+
 def main(events_file="data/events_ca_past12mo.json", out_dir="data"):
     events = json.load(open(events_file))
     # Filter NorCal past
-    norcal = [e for e in events if is_norcal(e.get("City")) and e.get("EndDate") and e["EndDate"] < "2026-05-30"]
+    norcal = [e for e in events if is_norcal_event(e) and e.get("EndDate") and e["EndDate"] < "2026-05-30"]
     norcal.sort(key=lambda e: e["EndDate"], reverse=True)  # most-recent first
 
     progress = Path(out_dir) / "_batch_progress.log"
